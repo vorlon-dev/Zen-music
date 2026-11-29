@@ -1,5 +1,6 @@
 // ZenMusic · vorlon-dev
 
+import 'package:zenmusic/mobile/widgets/phone_page_transition.dart';
 import 'package:flutter/material.dart';
 
 import 'm3_palette.dart';
@@ -179,6 +180,7 @@ class ZenM3Theme {
 
     return ThemeData(
       useMaterial3: true,
+      pageTransitionsTheme: zenPageTransitionsTheme(),
       brightness: cs.brightness,
       colorScheme: cs,
       scaffoldBackgroundColor: Colors.transparent,

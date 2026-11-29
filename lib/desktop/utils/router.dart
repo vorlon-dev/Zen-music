@@ -1,6 +1,7 @@
 // ZenMusic · vorlon-dev
 
 import 'dart:io' show Platform;
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
@@ -408,23 +409,41 @@ class MyPageView extends StatefulWidget {
 }
 
 class MyPageViewViewState extends State<MyPageView>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   final PageController controller = PageController(initialPage: 0);
 
-  // Phones: a tab switch JUMPS to the target page and plays a short
-  // fade + rise on it. The old animateToPage slid through every page in
-  // between (building each one lazily = the black frames between tabs, and
-  // Home → Settings dragged Search/Discover/Saved across the screen).
-  late final AnimationController _fx = AnimationController(
+  // Phones: Mornye's Material fade-through between top-level tabs
+  // (github.com/mornyeapp/Mornye, lib/screens/main_shell.dart). The page
+  // shown fades out fast (90 ms, accelerate), the tab swaps while nothing is
+  // visible, then the new page fades in while growing from 92 % (decelerate).
+  // A tap made mid-fade only renames the destination, so quick taps never
+  // flash a page in from nothing.
+  late final AnimationController _exit = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 240),
+    duration: const Duration(milliseconds: 90),
     value: 1,
   );
-  double _dir = 1;
+  late final AnimationController _enter = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 260),
+    value: 1,
+  );
+  static const Curve _accelerate = Cubic(0.3, 0.0, 1.0, 1.0);
+  static const Curve _decelerate = Cubic(0.0, 0.0, 0.0, 1.0);
+
+  late int _shown = widget.currentIndex;
+  bool _leaving = false;
+
+  bool get _usesFadeThrough =>
+      (Platform.isAndroid || Platform.isIOS) && !widget.swipeable;
+
+  double get _opacityNow =>
+      math.min(_decelerate.transform(_enter.value), _exit.value);
 
   @override
   void dispose() {
-    _fx.dispose();
+    _exit.dispose();
+    _enter.dispose();
     controller.dispose();
     super.dispose();
   }
@@ -449,43 +468,57 @@ class MyPageViewViewState extends State<MyPageView>
   void didUpdateWidget(covariant MyPageView oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.currentIndex == widget.currentIndex) return;
-    final mobile = Platform.isAndroid || Platform.isIOS;
-    if (mobile && !widget.swipeable) {
-      _dir = widget.currentIndex >= oldWidget.currentIndex ? 1 : -1;
-      _fx.forward(from: 0);
-    } else {
+    if (!_usesFadeThrough) {
       controller.animateToPage(widget.currentIndex,
           duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
+      return;
     }
+    if (_leaving) return; // destination renamed; the fade-out reads it
+    final shown = _opacityNow;
+    _enter.stop();
+    if (shown <= 0.01) {
+      _swapAndFadeIn();
+      return;
+    }
+    _leaving = true;
+    _exit.value = shown;
+    _exit
+        .animateTo(0,
+            duration: _exit.duration! * shown, curve: _accelerate)
+        .whenCompleteOrCancel(() {
+      if (mounted && _leaving) _swapAndFadeIn();
+    });
+  }
+
+  void _swapAndFadeIn() {
+    _leaving = false;
+    setState(() => _shown = widget.currentIndex);
+    _exit.value = 1;
+    _enter.forward(from: 0);
   }
 
   @override
   Widget build(BuildContext context) {
-    if ((Platform.isAndroid || Platform.isIOS) && !widget.swipeable) {
-      // Phones: an IndexedStack shows ONLY the selected tab (the same thing
-      // go_router's default container does) — no PageView position to get
-      // out of sync, and hidden tabs keep their state and stop painting.
+    if (_usesFadeThrough) {
       return AnimatedBuilder(
-        animation: _fx,
+        animation: Listenable.merge([_exit, _enter]),
         child: IndexedStack(
-          index: widget.currentIndex,
+          index: _shown,
           sizing: StackFit.expand,
           children: widget.children,
         ),
         builder: (context, child) {
-          final t = Curves.easeOutCubic.transform(_fx.value);
-          if (t >= 1) return child!;
+          final o = _opacityNow;
+          if (o >= 1 && _enter.value >= 1) return child!;
+          final scale = 0.92 + 0.08 * _decelerate.transform(_enter.value);
           return Opacity(
-            opacity: 0.35 + 0.65 * t,
-            child: Transform.translate(
-              offset: Offset(_dir * 22 * (1 - t), 0),
-              child: child,
-            ),
+            opacity: o.clamp(0.0, 1.0),
+            child: Transform.scale(scale: scale, child: child),
           );
         },
       );
     }
-    final view = NotificationListener<ScrollNotification>(
+    return NotificationListener<ScrollNotification>(
       onNotification: _onScrollNotification,
       child: PageView(
         scrollDirection: Axis.horizontal,
@@ -496,6 +529,5 @@ class MyPageViewViewState extends State<MyPageView>
         children: widget.children,
       ),
     );
-    return view;
   }
 }

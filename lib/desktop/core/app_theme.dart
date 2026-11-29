@@ -1,5 +1,6 @@
 // ZenMusic · vorlon-dev
 
+import 'package:zenmusic/mobile/widgets/phone_page_transition.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
@@ -36,12 +37,7 @@ class AppTheme {
         unselectedLabelTextStyle:
         TextStyle(color: Colors.black.withValues(alpha: 0.6), fontSize: 11),
       ),
-      pageTransitionsTheme: PageTransitionsTheme(
-        builders: Map<TargetPlatform, PageTransitionsBuilder>.fromIterable(
-          TargetPlatform.values,
-          value: (_) => const FadeForwardsPageTransitionsBuilder(),
-        ),
-      ),
+      pageTransitionsTheme: zenPageTransitionsTheme(),
     );
   }
 
@@ -85,12 +81,7 @@ class AppTheme {
         unselectedLabelTextStyle:
         TextStyle(color: Colors.black.withValues(alpha: 0.6), fontSize: 11),
       ),
-      pageTransitionsTheme: PageTransitionsTheme(
-        builders: Map<TargetPlatform, PageTransitionsBuilder>.fromIterable(
-          TargetPlatform.values,
-          value: (_) => const FadeForwardsPageTransitionsBuilder(),
-        ),
-      ),
+      pageTransitionsTheme: zenPageTransitionsTheme(),
     );
   }
 }
