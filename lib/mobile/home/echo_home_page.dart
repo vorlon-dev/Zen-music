@@ -956,14 +956,43 @@ class _EchoGridCard extends StatelessWidget {
               child: SizedBox(
                 width: _kGridItemSize,
                 height: _kGridItemSize,
-                child: url.isNotEmpty
-                    ? CachedNetworkImage(
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    if (url.isNotEmpty)
+                      CachedNetworkImage(
                         imageUrl: url,
                         fit: BoxFit.cover,
                         placeholder: (_, __) => const SizedBox.expand(),
                         errorWidget: (_, __, ___) => const SizedBox.expand(),
-                      )
-                    : const SizedBox.expand(),
+                      ),
+                    // Reference look: round "more" badge on the artwork.
+                    if (!isArtist)
+                      Positioned(
+                        top: 8,
+                        right: 8,
+                        child: GestureDetector(
+                          onTap: () {
+                            if (item['videoId'] != null) {
+                              Modals.showSongBottomModal(context, item);
+                            } else if (item['playlistId'] != null) {
+                              Modals.showPlaylistBottomModal(context, item);
+                            }
+                          },
+                          child: Container(
+                            width: 30,
+                            height: 30,
+                            decoration: const BoxDecoration(
+                              color: Color(0x99000000),
+                              shape: BoxShape.circle,
+                            ),
+                            child: const Icon(Icons.more_horiz_rounded,
+                                size: 18, color: Colors.white),
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -975,7 +1004,7 @@ class _EchoGridCard extends StatelessWidget {
             style: Theme.of(context)
                 .textTheme
                 .bodyMedium
-                ?.copyWith(height: 1.25, fontWeight: FontWeight.w500),
+                ?.copyWith(height: 1.25, fontSize: 15, fontWeight: FontWeight.w500),
           ),
           const SizedBox(height: 1),
           Text(
