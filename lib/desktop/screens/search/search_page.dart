@@ -23,6 +23,9 @@ import 'package:loading_indicator_m3e/loading_indicator_m3e.dart';
 
 const double _kContentWidth = 960;
 
+/// Apple Music-style search chrome is phone-only; desktop keeps its layout.
+final bool _kAppleSearch = Platform.isAndroid || Platform.isIOS;
+
 class SearchPage extends StatelessWidget {
   const SearchPage({super.key, this.endpoint, this.isMore = false});
   final Map<String, dynamic>? endpoint;
@@ -97,7 +100,9 @@ class _SearchPageState extends State<_SearchPage> {
         }
       },
       child: Scaffold(
-        appBar: PreferredSize(
+        appBar: (_kAppleSearch && widget.title == null)
+            ? null
+            : PreferredSize(
           preferredSize: const AdaptiveAppBar().preferredSize,
           child: LayoutBuilder(builder: (context, constraints) {
             return AdaptiveAppBar(
@@ -122,6 +127,11 @@ class _SearchPageState extends State<_SearchPage> {
         ),
         body: Column(
           children: [
+            if (_kAppleSearch && widget.title == null)
+              _AppleSearchHeader(
+                onSubmit: onSubmit,
+                onControllerReady: (c) => _textEditingController = c,
+              ),
             if (widget.title == null)
               _FilterTabs(selected: _filter, onChanged: _pickFilter),
             Expanded(
@@ -156,7 +166,7 @@ class _SearchPageState extends State<_SearchPage> {
                               const BoxConstraints(maxWidth: _kContentWidth),
                               child: Padding(
                                 padding:
-                                const EdgeInsets.fromLTRB(16, 4, 16, 32),
+                                EdgeInsets.fromLTRB(16, 4, 16, _kAppleSearch ? 170 : 32),
                                 child: Column(
                                   children: [
                                     for (final s in state.sections)
@@ -187,6 +197,50 @@ class _SearchPageState extends State<_SearchPage> {
 }
 
 
+/// Apple Music's Search header: huge "Search" title over a rounded field.
+class _AppleSearchHeader extends StatelessWidget {
+  const _AppleSearchHeader({
+    required this.onSubmit,
+    required this.onControllerReady,
+  });
+  final Future<void> Function(String) onSubmit;
+  final ValueChanged<TextEditingController> onControllerReady;
+
+  @override
+  Widget build(BuildContext context) {
+    final top = MediaQuery.paddingOf(context).top;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(16, top + 14, 16, 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(left: 4, bottom: 12),
+            child: Text(
+              'Search'.tr,
+              style: TextStyle(
+                fontSize: 32,
+                height: 1.1,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.8,
+                color: Theme.of(context).colorScheme.onSurface,
+              ),
+            ),
+          ),
+          Material(
+            color: Colors.transparent,
+            child: SearchSuggestField(
+              onSubmit: onSubmit,
+              onPick: onSubmit,
+              onControllerReady: onControllerReady,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _FilterTabs extends StatelessWidget {
   const _FilterTabs({required this.selected, required this.onChanged});
   final SearchFilter selected;
@@ -195,6 +249,45 @@ class _FilterTabs extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    if (_kAppleSearch) {
+      Widget pill(String label, SearchFilter f) {
+        final sel = selected == f;
+        return GestureDetector(
+          onTap: () => onChanged(f),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 160),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            decoration: BoxDecoration(
+              color: sel ? cs.onSurface : cs.surfaceContainerHigh,
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Text(
+              label,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: FontWeight.w600,
+                color: sel ? cs.surface : cs.onSurface,
+              ),
+            ),
+          ),
+        );
+      }
+
+      return Padding(
+        padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+        child: Align(
+          alignment: Alignment.centerLeft,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              pill('All'.tr, SearchFilter.all),
+              const SizedBox(width: 8),
+              pill('Videos'.tr, SearchFilter.videos),
+            ],
+          ),
+        ),
+      );
+    }
     Widget tab(String label, IconData off, IconData on, SearchFilter f) {
       final sel = selected == f;
       final color = sel ? cs.onSurface : cs.onSurfaceVariant;
@@ -564,7 +657,7 @@ class _ResultTile extends StatelessWidget {
           : null,
       leading: hasThumb
           ? ClipRRect(
-        borderRadius: BorderRadius.circular(round ? 28 : 6),
+        borderRadius: BorderRadius.circular(round ? 28 : (_kAppleSearch ? 8 : 6)),
         child: SizedBox(
           width: 52,
           height: 52,
@@ -819,11 +912,14 @@ class _SearchSuggestFieldState extends State<SearchSuggestField> {
         maxLines: 1,
         autofocus: true,
         textInputAction: TextInputAction.search,
-        fillColor: cs.surfaceContainerHighest,
+        fillColor:
+            _kAppleSearch ? cs.surfaceContainerHigh : cs.surfaceContainerHighest,
         contentPadding:
         const EdgeInsets.symmetric(vertical: 12, horizontal: 16),
-        borderRadius: BorderRadius.circular(28),
-        hintText: 'Search songs, artists, videos'.tr,
+        borderRadius: BorderRadius.circular(_kAppleSearch ? 14 : 28),
+        hintText: _kAppleSearch
+            ? 'Artists, Songs, Videos'.tr
+            : 'Search songs, artists, videos'.tr,
         prefix: Padding(
           padding: const EdgeInsets.only(right: 8),
           child: Icon(FluentIcons.search_24_regular,
