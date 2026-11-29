@@ -413,6 +413,7 @@ class _ZenMobileShellState extends State<ZenMobileShell>
               entries: _navEntries,
               onSelect: _goBranch,
               onExpand: () => _chromeHidden.value = false,
+              glass: GetIt.I<SettingsManager>().liquidGlass,
             ),
             if (song != null) _buildPlayer(mq, song, c, v),
           ],
@@ -432,8 +433,11 @@ class _ZenMobileShellState extends State<ZenMobileShell>
     final radius = (cap.height / 2) * (1 - _smoothstep(0.55, 1.0, v));
     // Goes dark quickly: the page backdrop may not have painted yet, and a
     // grey slab around the growing artwork looked like a glitch.
-    final surface = Color.lerp(
-        cs.surfaceContainerHigh, cs.surface, _smoothstep(0.0, 0.12, v))!;
+    final glass = GetIt.I<SettingsManager>().liquidGlass;
+    // Frosted glass only at rest; any movement uses a solid, cheap surface.
+    final glassNow = glass && v <= 0.001;
+    final surface =
+        Color.lerp(zenSolid(cs), cs.surface, _smoothstep(0.0, 0.12, v))!;
     // Collapsed circle: the artwork fills it edge to edge, wavy progress on
     // its border. [circleA] is 1 only while collapsed and closed.
     final circleA = (1 - _smoothstep(0.15, 0.7, c)) * (1 - _smoothstep(0.0, 0.2, v));
@@ -462,8 +466,14 @@ class _ZenMobileShellState extends State<ZenMobileShell>
               Positioned.fill(
                   key: const ValueKey('surface'),
                   // Transparent in the collapsed cookie state: only the cookie shows.
-                  child: ColoredBox(
-                      color: surface.withValues(alpha: 1 - circleA))),
+                  child: glassNow
+                      ? (circleA > 0.5
+                          ? const SizedBox.shrink()
+                          : ZenGlass(
+                              radius: cap.height / 2,
+                              child: const SizedBox.expand()))
+                      : ColoredBox(
+                          color: surface.withValues(alpha: 1 - circleA))),
               if (!_sheetBuilt)
                 const Positioned(
                     key: ValueKey('nopage'), width: 0, height: 0, child: SizedBox())
@@ -529,7 +539,9 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                   child: IgnorePointer(
                     ignoring: v > 0.05,
                     child: ColoredBox(
-                      color: surface.withValues(alpha: miniA),
+                      color: glassNow
+                          ? Colors.transparent
+                          : surface.withValues(alpha: miniA),
                       child: Opacity(opacity: miniA, child: mini),
                     ),
                   ),

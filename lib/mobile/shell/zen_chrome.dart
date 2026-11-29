@@ -17,6 +17,7 @@
 // travel. Opening, dragging and closing are therefore the same motion.
 
 import 'dart:math' as math;
+import 'dart:ui' show ImageFilter;
 
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
@@ -55,6 +56,42 @@ Rect zenCapsuleRect(Size size, double inset, double c) {
 double zenChromeReserve(double inset, bool hasSong) =>
     inset + kChromeBottom + kChromeNavHeight + (hasSong ? 64 + kChromeGap : 0) + 12;
 
+/// Opaque version of a theme's (possibly translucent) container colour. The
+/// Liquid theme's containers are white-with-alpha; forcing an alpha onto them
+/// turned the capsule into an opaque white slab.
+Color zenSolid(ColorScheme cs) =>
+    Color.alphaBlend(cs.surfaceContainerHigh, cs.surface);
+
+/// Apple-style frosted glass: blur of what is behind, a soft tint and a thin
+/// bright rim. Used only at rest (never inside animated paths).
+class ZenGlass extends StatelessWidget {
+  const ZenGlass({super.key, required this.radius, required this.child});
+  final double radius;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final dark = Theme.of(context).brightness == Brightness.dark;
+    final br = BorderRadius.circular(radius);
+    return ClipRRect(
+      borderRadius: br,
+      child: BackdropFilter(
+        filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: br,
+            color: Colors.white.withValues(alpha: dark ? 0.10 : 0.55),
+            border: Border.all(
+                color: Colors.white.withValues(alpha: dark ? 0.20 : 0.70),
+                width: 1),
+          ),
+          child: child,
+        ),
+      ),
+    );
+  }
+}
+
 class ZenNavEntry {
   const ZenNavEntry(this.branch, this.label, this.icon, this.activeIcon);
   final int branch;
@@ -74,6 +111,7 @@ class ZenNavLayer extends StatelessWidget {
     required this.entries,
     required this.onSelect,
     required this.onExpand,
+    this.glass = false,
   });
 
   final Size size;
@@ -86,26 +124,44 @@ class ZenNavLayer extends StatelessWidget {
   /// Tapping the collapsed circle brings the full tab pill back.
   final VoidCallback onExpand;
 
+  /// Liquid theme: frosted glass instead of solid surfaces.
+  final bool glass;
+
+  Widget _pill(Color solid, Widget row) => glass
+      ? ZenGlass(radius: 32, child: row)
+      : DecoratedBox(
+          decoration: BoxDecoration(
+            color: solid,
+            borderRadius: BorderRadius.circular(32),
+          ),
+          child: row,
+        );
+
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final b = inset + kChromeBottom;
-    final bar = cs.surfaceContainerHigh;
-    final selBg = cs.surfaceContainerHighest;
+    final bar = zenSolid(cs);
+    final selBg = Color.alphaBlend(cs.surfaceContainerHighest, bar);
 
-    Widget circle(IconData icon, bool selected, VoidCallback onTap) => Material(
-          color: selected ? selBg : bar,
-          shape: const CircleBorder(),
-          clipBehavior: Clip.antiAlias,
-          child: InkWell(
-            onTap: onTap,
-            child: SizedBox(
-              width: kChromeCircle,
-              height: kChromeCircle,
-              child: Icon(icon, size: 26, color: cs.onSurface),
-            ),
+    Widget circle(IconData icon, bool selected, VoidCallback onTap) {
+      final inner = Material(
+        color: glass
+            ? (selected ? Colors.white.withValues(alpha: 0.14) : Colors.transparent)
+            : (selected ? selBg : bar),
+        shape: const CircleBorder(),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          child: SizedBox(
+            width: kChromeCircle,
+            height: kChromeCircle,
+            child: Icon(icon, size: 26, color: cs.onSurface),
           ),
-        );
+        ),
+      );
+      return glass ? ZenGlass(radius: kChromeCircle / 2, child: inner) : inner;
+    }
 
     final current = entries.firstWhere((e) => e.branch == currentBranch,
         orElse: () => entries.first);
@@ -124,12 +180,9 @@ class ZenNavLayer extends StatelessWidget {
                 opacity: c,
                 child: Transform.translate(
                   offset: Offset(0, (1 - c) * 14),
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      color: bar,
-                      borderRadius: BorderRadius.circular(32),
-                    ),
-                    child: Row(
+                  child: _pill(
+                    bar,
+                    Row(
                       children: [
                         for (final e in entries)
                           Expanded(
