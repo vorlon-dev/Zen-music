@@ -461,14 +461,18 @@ class _ZenMobileShellState extends State<ZenMobileShell>
             children: [
               Positioned.fill(
                   key: const ValueKey('surface'),
-                  child: ColoredBox(color: surface)),
+                  // Transparent in the collapsed cookie state: only the cookie shows.
+                  child: ColoredBox(
+                      color: surface.withValues(alpha: 1 - circleA))),
               if (!_sheetBuilt)
                 const Positioned(
                     key: ValueKey('nopage'), width: 0, height: 0, child: SizedBox())
               else
                 Positioned.fill(
                   key: const ValueKey('page'),
-                  child: OverflowBox(
+                  child: Offstage(
+                    offstage: v <= 0.001,
+                    child: OverflowBox(
                     alignment: Alignment.topCenter,
                     minWidth: size.width,
                     maxWidth: size.width,
@@ -493,6 +497,7 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                       ),
                     ),
                   ),
+                  ),
                 ),
               // Capsule content, on the same surface, fading out as it grows.
               // Collapsed circle artwork sits ABOVE the (pre-warmed) page.
@@ -502,19 +507,9 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                   child: IgnorePointer(
                     child: Opacity(
                       opacity: circleA,
-                      child: Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          if (artUrl != null)
-                            Image.network(artUrl,
-                                fit: BoxFit.cover,
-                                cacheWidth: 168,
-                                errorBuilder: (_, __, ___) =>
-                                    ColoredBox(color: cs.surfaceContainerHighest))
-                          else
-                            ColoredBox(color: cs.surfaceContainerHighest),
-                          ZenWavyRing(color: Colors.white),
-                        ],
+                      child: ZenCookieArt(
+                        url: artUrl,
+                        fallback: cs.surfaceContainerHighest,
                       ),
                     ),
                   ),

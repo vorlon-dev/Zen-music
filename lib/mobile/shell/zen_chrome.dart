@@ -379,21 +379,8 @@ class _WavyRingPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    final c = size.center(Offset.zero);
-    final r = size.shortestSide / 2 - _stroke - _amp;
-    const steps = 180;
-    final path = Path();
-    for (var i = 0; i <= steps; i++) {
-      final t = i / steps;
-      final a = -math.pi / 2 + t * 2 * math.pi; // start at 12 o'clock
-      final rr = r + _amp * math.sin(t * 2 * math.pi * _waves);
-      final pt = Offset(c.dx + rr * math.cos(a), c.dy + rr * math.sin(a));
-      if (i == 0) {
-        path.moveTo(pt.dx, pt.dy);
-      } else {
-        path.lineTo(pt.dx, pt.dy);
-      }
-    }
+    final m = size.shortestSide;
+    final path = zenCookiePath(size, m * 0.4375, m * 0.054);
     final track = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = _stroke
@@ -401,7 +388,7 @@ class _WavyRingPainter extends CustomPainter {
       ..color = Colors.black.withValues(alpha: 0.40);
     canvas.drawPath(path, track);
     if (progress > 0.002) {
-      final metric = path.computeMetrics().first;
+      final metric = path.computeMetrics().first; // starts at 12 o'clock
       final arc = metric.extractPath(0, metric.length * progress);
       canvas.drawPath(
         arc,
@@ -417,4 +404,100 @@ class _WavyRingPainter extends CustomPainter {
   @override
   bool shouldRepaint(_WavyRingPainter old) =>
       old.progress != progress || old.color != color;
+}
+
+
+/// Material 3 "cookie" outline: [lobes] round bumps around a circle. Starts
+/// with a bump at 12 o'clock so progress arcs begin there.
+Path zenCookiePath(Size size, double r0, double amp, {int lobes = 8}) {
+  final c = size.center(Offset.zero);
+  const steps = 240;
+  final path = Path();
+  for (var i = 0; i <= steps; i++) {
+    final t = i / steps;
+    final a = -math.pi / 2 + t * 2 * math.pi;
+    final r = r0 + amp * math.cos(t * 2 * math.pi * lobes);
+    final pt = Offset(c.dx + r * math.cos(a), c.dy + r * math.sin(a));
+    if (i == 0) {
+      path.moveTo(pt.dx, pt.dy);
+    } else {
+      path.lineTo(pt.dx, pt.dy);
+    }
+  }
+  return path..close();
+}
+
+class _CookieClipper extends CustomClipper<Path> {
+  const _CookieClipper();
+  @override
+  Path getClip(Size size) =>
+      zenCookiePath(size, size.shortestSide * 0.375, size.shortestSide * 0.054);
+  @override
+  bool shouldReclip(_CookieClipper old) => false;
+}
+
+/// The collapsed player: artwork inside a cookie shape that SPINS while music
+/// plays, with the played part of the song drawn along the cookie's edge.
+class ZenCookieArt extends StatefulWidget {
+  const ZenCookieArt({super.key, required this.url, required this.fallback});
+  final String? url;
+  final Color fallback;
+
+  @override
+  State<ZenCookieArt> createState() => _ZenCookieArtState();
+}
+
+class _ZenCookieArtState extends State<ZenCookieArt>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _spin =
+      AnimationController(vsync: this, duration: const Duration(seconds: 14));
+  final MediaPlayer _mp = GetIt.I<MediaPlayer>();
+
+  @override
+  void initState() {
+    super.initState();
+    _mp.buttonState.addListener(_sync);
+    _sync();
+  }
+
+  void _sync() {
+    final playing = _mp.buttonState.value == ButtonState.playing;
+    if (playing && !_spin.isAnimating) {
+      _spin.repeat();
+    } else if (!playing && _spin.isAnimating) {
+      _spin.stop();
+    }
+  }
+
+  @override
+  void dispose() {
+    _mp.buttonState.removeListener(_sync);
+    _spin.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        RotationTransition(
+          turns: _spin,
+          child: RepaintBoundary(
+            child: ClipPath(
+              clipper: const _CookieClipper(),
+              child: widget.url == null
+                  ? ColoredBox(color: widget.fallback)
+                  : Image.network(widget.url!,
+                      fit: BoxFit.cover,
+                      cacheWidth: 168,
+                      errorBuilder: (_, __, ___) =>
+                          ColoredBox(color: widget.fallback)),
+            ),
+          ),
+        ),
+        const ZenWavyRing(color: Colors.white),
+      ],
+    );
+  }
 }
