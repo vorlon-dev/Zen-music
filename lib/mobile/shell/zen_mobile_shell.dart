@@ -487,7 +487,9 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                   ),
                 ),
               // Capsule content, on the same surface, fading out as it grows.
-              if (miniA <= 0.001)
+              // Stay mounted until fully open: removing the capsule while the
+              // finger is still dragging it would orphan the drag (stuck sheet).
+              if (v >= 0.999)
                 const Positioned(
                     key: ValueKey('nomini'), width: 0, height: 0, child: SizedBox())
               else
@@ -506,7 +508,9 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                   ),
                 ),
               // Grab strip at the top of the open page: drag down to close.
-              if (v <= 0.5)
+              // Same rule for the grab strip: it stays mounted for any built
+              // sheet so a close-drag that crosses 0.5 is never orphaned.
+              if (!_sheetBuilt)
                 const Positioned(
                     key: ValueKey('nograb'), width: 0, height: 0, child: SizedBox())
               else
@@ -516,11 +520,14 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                   right: 0,
                   top: 0,
                   height: 96,
-                  child: GestureDetector(
+                  child: IgnorePointer(
+                    ignoring: v <= 0.5,
+                    child: GestureDetector(
                     behavior: HitTestBehavior.translucent,
                     onVerticalDragUpdate: (d) => _dragSheet(d, travel),
                     onVerticalDragEnd: (d) => _endDragSheet(d, travel),
                     onVerticalDragCancel: _settleSheet,
+                  ),
                   ),
                 ),
             ],
