@@ -501,7 +501,7 @@ class BottomModalLayout extends StatelessWidget {
       width: double.maxFinite,
       constraints: const BoxConstraints(maxWidth: 600),
       child: Material(
-        color: Theme.of(context).colorScheme.surfaceContainerLow,
+        color: _opaqueSheet(context),
         borderRadius: const BorderRadius.only(
           topLeft: Radius.circular(16),
           topRight: Radius.circular(16),
@@ -1577,4 +1577,17 @@ class _ImportPlaylistWindowContent extends StatelessWidget {
           ],
         ));
   }
+}
+
+
+/// Sheet fill that never lets the page underneath show through (Liquid's
+/// container colours are translucent).
+Color _opaqueSheet(BuildContext context) {
+  final t = Theme.of(context);
+  final c = t.colorScheme.surfaceContainerLow;
+  if (c.a >= 0.999) return c;
+  final base = t.brightness == Brightness.dark
+      ? const Color(0xFF16181F)
+      : const Color(0xFFF1F2F8);
+  return Color.alphaBlend(c, base);
 }

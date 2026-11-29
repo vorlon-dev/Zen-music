@@ -6,7 +6,10 @@
 // way in (solid before it lands, so two pages are never read through each
 // other for long), and the page it covers moves aside under a light scrim.
 
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 const Cubic _kStandard = Cubic(0.2, 0.0, 0.0, 1.0); // M3 "standard" easing
 
@@ -26,9 +29,13 @@ class _ArrivingFade extends Curve {
 class ZenPhonePageTransitionsBuilder extends PageTransitionsBuilder {
   const ZenPhonePageTransitionsBuilder();
 
-  static const double _enterShift = 1 / 3;
+  static const double _enterShift = 0.45;
   static const double _coveredShift = 0.25;
   static const double _scrim = 0.32;
+  static const double _arriveTurn = 0.75; // rad, ~43° at the start
+  static const double _coveredTurn = -0.35; // rad
+
+  static Matrix4 _perspective() => Matrix4.identity()..setEntry(3, 2, 0.0012);
 
   static final Animatable<Offset> _slideIn =
       Tween<Offset>(begin: const Offset(_enterShift, 0), end: Offset.zero)
@@ -55,42 +62,92 @@ class ZenPhonePageTransitionsBuilder extends PageTransitionsBuilder {
     Animation<double> animation,
     Animation<double> secondaryAnimation,
     Widget child,
+  ) =>
+      build(context, animation, secondaryAnimation, child);
+
+  /// The "Page" push used by every phone route. Public so go_router pages
+  /// (CustomTransitionPage) can use the exact same motion.
+  static Widget build(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
   ) {
-    // This page as the one being covered by a newer page.
+    // Page being covered: cached as one texture (RepaintBoundary) so the
+    // GPU just transforms it each frame instead of re-rasterising rows.
     final covered = AnimatedBuilder(
       animation: secondaryAnimation,
-      child: child,
+      child: RepaintBoundary(child: child),
       builder: (context, c) {
         if (secondaryAnimation.isDismissed) return c!;
+        final t = _kStandard.transform(secondaryAnimation.value);
         return Stack(
           fit: StackFit.passthrough,
           children: [
-            SlideTransition(
-              position: secondaryAnimation.drive(_aside),
-              child: c,
+            Transform(
+              alignment: Alignment.centerRight,
+              transform: _perspective()..rotateY(t * _coveredTurn),
+              child: FractionalTranslation(
+                translation: Offset(-_coveredShift * t, 0),
+                child: c,
+              ),
             ),
             Positioned.fill(
               child: IgnorePointer(
                 child: ColoredBox(
-                  color: Colors.black.withValues(
-                      alpha: _scrimAlpha.evaluate(secondaryAnimation)),
-                ),
+                    color: Colors.black.withValues(alpha: _scrim * t)),
               ),
             ),
           ],
         );
       },
     );
-    // This page arriving.
-    return SlideTransition(
-      position: animation.drive(_slideIn),
-      child: FadeTransition(
-        opacity: animation.drive(_solid),
-        child: RepaintBoundary(child: covered),
-      ),
+    // Opaque backing while moving (translucent themes would otherwise show
+    // the covered page through). Opaque ⇒ no fade / saveLayer needed.
+    final theme = Theme.of(context);
+    final scaffold = theme.scaffoldBackgroundColor;
+    final backing = scaffold.a >= 0.999
+        ? scaffold
+        : (theme.brightness == Brightness.dark
+            ? const Color(0xFF05060A)
+            : const Color(0xFFF4F5FB));
+    final backed = AnimatedBuilder(
+      animation: animation,
+      child: RepaintBoundary(child: covered),
+      builder: (context, c) =>
+          animation.isCompleted ? c! : ColoredBox(color: backing, child: c),
+    );
+    return AnimatedBuilder(
+      animation: animation,
+      child: backed,
+      builder: (context, c) {
+        final t = _kStandard.transform(animation.value);
+        return Transform(
+          alignment: Alignment.centerLeft,
+          transform: _perspective()..rotateY((1 - t) * _arriveTurn),
+          child: FractionalTranslation(
+            translation: Offset((1 - t) * _enterShift, 0),
+            child: c,
+          ),
+        );
+      },
     );
   }
 }
+
+/// go_router page with the same phone push (use for every pushed route).
+CustomTransitionPage<T> zenPhonePage<T>(GoRouterState state, Widget child) =>
+    CustomTransitionPage<T>(
+      key: state.pageKey,
+      child: child,
+      transitionDuration: const Duration(milliseconds: 340),
+      reverseTransitionDuration: const Duration(milliseconds: 300),
+      transitionsBuilder: (context, animation, secondary, child) =>
+          (Platform.isAndroid || Platform.isIOS)
+              ? ZenPhonePageTransitionsBuilder.build(
+                  context, animation, secondary, child)
+              : FadeTransition(opacity: animation, child: child),
+    );
 
 /// Phones get the Mornye-style push; other platforms keep Material's default.
 PageTransitionsTheme zenPageTransitionsTheme() => const PageTransitionsTheme(

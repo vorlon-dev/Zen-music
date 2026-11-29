@@ -1,5 +1,5 @@
 // ZenMusic · vorlon-dev
-// Appearance — Metrolist-style grouped cards (uses zen_metro_kit.dart).
+// Appearance — colored icon tiles + one card per section (uses zen_metro_kit.dart).
 
 import 'dart:io';
 
@@ -38,7 +38,7 @@ class AppearancePage extends StatelessWidget {
             title: 'Appearance'.tr,
             children: [
               const Padding(
-                padding: EdgeInsets.only(top: 8),
+                padding: EdgeInsets.only(top: 4),
                 child: _ThemePreview(),
               ),
 
@@ -55,6 +55,7 @@ class AppearancePage extends StatelessWidget {
                 ),
                 MetroChoiceRow<String>(
                   icon: ZenIcons.appearance,
+                  color: MetroColors.lavender,
                   title: 'Style'.tr,
                   value: s.uiTheme,
                   options: [
@@ -66,6 +67,7 @@ class AppearancePage extends StatelessWidget {
                 ),
                 MetroSwitchRow(
                   icon: ZenIcons.amoled,
+                  color: MetroColors.grey,
                   title: 'Pure black background'.tr,
                   subtitle: 'Saves power on OLED screens'.tr,
                   value: s.amoledBlack,
@@ -73,6 +75,7 @@ class AppearancePage extends StatelessWidget {
                 ),
                 MetroSwitchRow(
                   icon: ZenIcons.dynamicColor,
+                  color: MetroColors.magenta,
                   title: 'Dynamic colors'.tr,
                   subtitle: 'Take colors from the current song'.tr,
                   value: s.dynamicColors,
@@ -86,6 +89,7 @@ class AppearancePage extends StatelessWidget {
                   valueListenable: PlayerSkinPrefs.skin,
                   builder: (context, name, _) => MetroChoiceRow<String>(
                     icon: ZenIcons.playerScreen,
+                    color: MetroColors.red,
                     title: 'Player screen'.tr,
                     // Normalise unknown / legacy values.
                     value: PlayerSkin.fromName(name).name,
@@ -99,6 +103,7 @@ class AppearancePage extends StatelessWidget {
                   valueListenable: AppearancePrefs.sliderStyle,
                   builder: (context, style, _) => MetroChoiceRow<String>(
                     icon: ZenIcons.seekBar,
+                    color: MetroColors.coral,
                     title: 'Seek bar'.tr,
                     value: ZenSliderStyle.fromName(style).name,
                     options: [
@@ -109,6 +114,7 @@ class AppearancePage extends StatelessWidget {
                 ),
                 MetroRow(
                   icon: Icons.compare_arrows,
+                  color: MetroColors.cyan,
                   title: 'Crossfade'.tr,
                   subtitle: 'Smooth volume fade between tracks'.tr,
                   chevron: true,
@@ -120,9 +126,10 @@ class AppearancePage extends StatelessWidget {
                   valueListenable: AppearancePrefs.canvasEnabled,
                   builder: (context, on, _) => MetroSwitchRow(
                     icon: ZenIcons.animatedBg,
+                    color: MetroColors.indigo,
                     title: 'Song backdrop'.tr,
                     subtitle:
-                        'Video behind the player · 9:16 mobile · 16:9 desktop',
+                    'Video behind the player · 9:16 mobile · 16:9 desktop',
                     value: on,
                     onChanged: (v) {
                       AppearancePrefs.setCanvasEnabled(v);
@@ -136,6 +143,7 @@ class AppearancePage extends StatelessWidget {
                   valueListenable: AppearancePrefs.keepScreenOn,
                   builder: (context, on, _) => MetroSwitchRow(
                     icon: ZenIcons.screenOn,
+                    color: MetroColors.amber,
                     title: 'Keep screen on for lyrics'.tr,
                     value: on,
                     onChanged: AppearancePrefs.setKeepScreenOn,
@@ -148,12 +156,14 @@ class AppearancePage extends StatelessWidget {
                 MetroSection(title: 'Desktop'.tr, children: [
                   MetroRow(
                     icon: Icons.picture_in_picture_alt,
+                    color: MetroColors.teal,
                     title: 'Mini player'.tr,
                     subtitle: 'Float the controls in a small window'.tr,
                     onTap: () => MiniPlayerBridge.instance.openMiniPlayer(),
                   ),
                   MetroRow(
                     icon: Icons.lyrics,
+                    color: MetroColors.magenta,
                     title: 'Lyrics overlay'.tr,
                     subtitle: 'Pinned always-on-top sing-along window'.tr,
                     onTap: () => LyricsOverlayBridge.instance.openOverlay(),
@@ -166,6 +176,7 @@ class AppearancePage extends StatelessWidget {
                   valueListenable: LyricStylePrefs.style,
                   builder: (context, st, _) => MetroChoiceRow<LyricStyle>(
                     icon: Icons.style,
+                    color: MetroColors.magenta,
                     title: 'Lyric style'.tr,
                     value: st,
                     options: [for (final x in LyricStyle.values) (x, x.label)],
@@ -176,6 +187,7 @@ class AppearancePage extends StatelessWidget {
                   valueListenable: LyricMotionPrefs.motion,
                   builder: (context, m, _) => MetroChoiceRow<LyricMotion>(
                     icon: Icons.animation,
+                    color: MetroColors.orange,
                     title: 'Lyric animation'.tr,
                     value: m,
                     options: [for (final x in LyricMotion.values) (x, x.label)],
@@ -186,6 +198,7 @@ class AppearancePage extends StatelessWidget {
                   valueListenable: LyricsRomanizer.instance.mode,
                   builder: (context, m, _) => MetroChoiceRow<int>(
                     icon: Icons.sort_by_alpha,
+                    color: MetroColors.teal,
                     title: 'Romanize lyrics'.tr,
                     value: m,
                     options: [
@@ -200,6 +213,7 @@ class AppearancePage extends StatelessWidget {
                   valueListenable: LyricsTranslation.instance.enabled,
                   builder: (context, on, _) => MetroSwitchRow(
                     icon: Icons.translate,
+                    color: MetroColors.blue,
                     title: 'Show lyrics translation'.tr,
                     subtitle: 'Translated line under each lyric',
                     value: on,
@@ -210,6 +224,7 @@ class AppearancePage extends StatelessWidget {
                   valueListenable: LyricsTranslation.instance.version,
                   builder: (context, _, __) => MetroChoiceRow<String>(
                     icon: Icons.translate,
+                    color: MetroColors.cyan,
                     title: 'Translate lyrics to'.tr,
                     value: LyricsTranslator.targetLang,
                     options: [
@@ -222,6 +237,7 @@ class AppearancePage extends StatelessWidget {
                   valueListenable: AppearancePrefs.lyricsTextSize,
                   builder: (context, size, _) => MetroSliderRow(
                     icon: ZenIcons.textSize,
+                    color: MetroColors.amber,
                     title: 'Text size'.tr,
                     valueLabel: '${size.round()}',
                     value: size,
@@ -235,6 +251,7 @@ class AppearancePage extends StatelessWidget {
                   valueListenable: AppearancePrefs.lyricsLineSpacing,
                   builder: (context, gap, _) => MetroSliderRow(
                     icon: ZenIcons.lineSpacing,
+                    color: MetroColors.green,
                     title: 'Line spacing'.tr,
                     valueLabel: '${gap.toStringAsFixed(1)}×',
                     value: gap,
@@ -248,6 +265,7 @@ class AppearancePage extends StatelessWidget {
                   valueListenable: AppearancePrefs.lyricsPosition,
                   builder: (context, pos, _) => MetroChoiceRow<String>(
                     icon: ZenIcons.alignment,
+                    color: MetroColors.indigo,
                     title: 'Alignment'.tr,
                     value: pos,
                     options: [
@@ -266,6 +284,7 @@ class AppearancePage extends StatelessWidget {
                   valueListenable: AppearancePrefs.haptics,
                   builder: (context, on, _) => MetroSwitchRow(
                     icon: ZenIcons.haptics,
+                    color: MetroColors.coral,
                     title: 'Haptic feedback'.tr,
                     value: on,
                     onChanged: AppearancePrefs.setHaptics,
@@ -288,7 +307,7 @@ class _ThemePreview extends StatelessWidget {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     return Container(
-      padding: const EdgeInsets.all(20),
+      padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(kMetroBig),
         gradient: LinearGradient(
@@ -305,22 +324,23 @@ class _ThemePreview extends StatelessWidget {
           alignment: Alignment.centerLeft,
           child: Text('Preview'.tr,
               style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                  fontSize: 13,
                   color: cs.onPrimaryContainer.withValues(alpha: 0.8),
                   fontWeight: FontWeight.w600)),
         ),
-        const SizedBox(height: 14),
+        const SizedBox(height: 12),
         Container(
-          height: 64,
-          padding: const EdgeInsets.all(8),
+          height: 58,
+          padding: const EdgeInsets.all(7),
           decoration: BoxDecoration(
             color: cs.surfaceContainerHigh,
-            borderRadius: BorderRadius.circular(32),
+            borderRadius: BorderRadius.circular(29),
             border: Border.all(color: cs.outline.withValues(alpha: 0.3)),
           ),
           child: Row(children: [
             SizedBox(
-              width: 48,
-              height: 48,
+              width: 44,
+              height: 44,
               child: Stack(alignment: Alignment.center, children: [
                 CircularProgressIndicator(
                   value: 0.62,
@@ -328,10 +348,10 @@ class _ThemePreview extends StatelessWidget {
                   strokeCap: StrokeCap.round,
                   backgroundColor: cs.outline.withValues(alpha: 0.2),
                 ),
-                CircleAvatar(radius: 20, backgroundColor: cs.tertiaryContainer),
+                CircleAvatar(radius: 18, backgroundColor: cs.tertiaryContainer),
               ]),
             ),
-            const SizedBox(width: 16),
+            const SizedBox(width: 14),
             Expanded(
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
@@ -340,7 +360,7 @@ class _ThemePreview extends StatelessWidget {
                   Text('Your song',
                       style: TextStyle(
                           color: cs.onSurface,
-                          fontSize: 14,
+                          fontSize: 13.5,
                           fontWeight: FontWeight.w500)),
                   Text('Artist',
                       style: TextStyle(
@@ -349,15 +369,15 @@ class _ThemePreview extends StatelessWidget {
                 ],
               ),
             ),
-            Icon(Icons.skip_previous_rounded, color: cs.onSurface),
+            Icon(Icons.skip_previous_rounded, size: 22, color: cs.onSurface),
             const SizedBox(width: 6),
             CircleAvatar(
-              radius: 22,
+              radius: 20,
               backgroundColor: cs.primary,
-              child: Icon(Icons.pause_rounded, color: cs.onPrimary),
+              child: Icon(Icons.pause_rounded, size: 22, color: cs.onPrimary),
             ),
             const SizedBox(width: 6),
-            Icon(Icons.skip_next_rounded, color: cs.onSurface),
+            Icon(Icons.skip_next_rounded, size: 22, color: cs.onSurface),
           ]),
         ),
       ]),

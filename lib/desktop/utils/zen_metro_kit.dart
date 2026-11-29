@@ -1,15 +1,35 @@
 // ZenMusic · vorlon-dev
-// Metrolist-style settings building blocks.
+// Settings building blocks — colored icon tiles + one big rounded card per
+// group (same look as the Settings page).
 // Put in: lib/desktop/utils/zen_metro_kit.dart
 //
-//   MetroPage     large collapsing title + lazy scrolling list
-//   MetroSection  colored label + group of cards (corners are automatic)
+//   MetroPage     large collapsing title (solid bar) + lazy scrolling list
+//   MetroSection  plain label + ONE rounded card holding its rows
 //   MetroRow / MetroSwitchRow / MetroSliderRow / MetroChoiceRow / MetroSegmented
+//   MetroColors   shared tile palette
 
 import 'package:flutter/material.dart';
 
-const double kMetroBig = 20;
-const double kMetroSmall = 4;
+const double kMetroBig = 24; // group card radius
+const double _tileSize = 38;
+const double _tileRadius = 12;
+
+/// Tile colors (white glyph on top).
+class MetroColors {
+  MetroColors._();
+  static const lavender = Color(0xFFB48CDB);
+  static const blue = Color(0xFF2F80FF);
+  static const teal = Color(0xFF1FB5A8);
+  static const red = Color(0xFFFF3B5C);
+  static const orange = Color(0xFFFF8A1F);
+  static const amber = Color(0xFFF2B100);
+  static const indigo = Color(0xFF5B5BD6);
+  static const cyan = Color(0xFF14A3C7);
+  static const magenta = Color(0xFFC84B9E);
+  static const green = Color(0xFF2FB36A);
+  static const grey = Color(0xFF7C7F8A);
+  static const coral = Color(0xFFFF6B4A);
+}
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Page
@@ -21,11 +41,13 @@ class MetroPage extends StatelessWidget {
     required this.title,
     required this.children,
     this.maxWidth = 720,
+    this.bottomPadding = 96,
   });
 
   final String title;
   final List<Widget> children;
   final double maxWidth;
+  final double bottomPadding;
 
   @override
   Widget build(BuildContext context) {
@@ -36,9 +58,16 @@ class MetroPage extends StatelessWidget {
           constraints: BoxConstraints(maxWidth: maxWidth),
           child: CustomScrollView(
             slivers: [
-              SliverAppBar.large(pinned: true, title: Text(title)),
+              SliverAppBar.large(
+                pinned: true,
+                // Solid bar: rows must never show through it when scrolling.
+                backgroundColor: Theme.of(context).scaffoldBackgroundColor,
+                surfaceTintColor: Colors.transparent,
+                scrolledUnderElevation: 0,
+                title: Text(title),
+              ),
               SliverPadding(
-                padding: const EdgeInsets.fromLTRB(16, 0, 16, 48),
+                padding: EdgeInsets.fromLTRB(14, 0, 14, bottomPadding),
                 sliver: SliverList.list(children: children),
               ),
             ],
@@ -50,26 +79,8 @@ class MetroPage extends StatelessWidget {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Section + automatic grouped corners
+// Section: label + one card for all rows (a single Material per group)
 // ─────────────────────────────────────────────────────────────────────────────
-
-class _MetroPos extends InheritedWidget {
-  const _MetroPos({
-    required this.index,
-    required this.count,
-    required super.child,
-  });
-
-  final int index;
-  final int count;
-
-  static _MetroPos? maybeOf(BuildContext c) =>
-      c.dependOnInheritedWidgetOfExactType<_MetroPos>();
-
-  @override
-  bool updateShouldNotify(_MetroPos old) =>
-      old.index != index || old.count != count;
-}
 
 class MetroSection extends StatelessWidget {
   const MetroSection({super.key, this.title, required this.children});
@@ -80,65 +91,106 @@ class MetroSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final n = children.length;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        if (title != null)
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 24, 16, 8),
-            child: Text(
-              title!,
-              style: theme.textTheme.titleSmall?.copyWith(
-                color: theme.colorScheme.primary,
-                fontWeight: FontWeight.w500,
-              ),
+        Padding(
+          padding: EdgeInsets.fromLTRB(18, title == null ? 16 : 22, 18, 8),
+          child: title == null
+              ? null
+              : Text(
+            title!,
+            style: theme.textTheme.titleSmall?.copyWith(
+              fontSize: 14,
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.78),
+              fontWeight: FontWeight.w500,
             ),
           ),
-        for (var i = 0; i < n; i++)
-          _MetroPos(index: i, count: n, child: children[i]),
+        ),
+        Material(
+          color: theme.colorScheme.surfaceContainer,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(kMetroBig),
+          ),
+          clipBehavior: Clip.hardEdge, // cheaper than antiAlias
+          child: Column(children: children),
+        ),
       ],
     );
   }
 }
 
-/// One rounded card. Reads its corner shape from the enclosing [MetroSection].
-class MetroCard extends StatelessWidget {
-  const MetroCard({super.key, required this.child});
-  final Widget child;
+// ─────────────────────────────────────────────────────────────────────────────
+// Pieces
+// ─────────────────────────────────────────────────────────────────────────────
+
+/// Colored rounded-square icon tile with a white glyph.
+class MetroIconTile extends StatelessWidget {
+  const MetroIconTile(this.icon, this.color, {super.key});
+  final IconData icon;
+  final Color color;
 
   @override
   Widget build(BuildContext context) {
-    final pos = _MetroPos.maybeOf(context);
-    final first = pos == null || pos.index == 0;
-    final last = pos == null || pos.index == pos.count - 1;
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 3),
-      child: Material(
-        color: Theme.of(context).colorScheme.surfaceContainer,
-        clipBehavior: Clip.hardEdge, // cheaper than antiAlias
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(
-            top: Radius.circular(first ? kMetroBig : kMetroSmall),
-            bottom: Radius.circular(last ? kMetroBig : kMetroSmall),
-          ),
-        ),
-        child: child,
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: color,
+        borderRadius: BorderRadius.circular(_tileRadius),
+      ),
+      child: SizedBox(
+        width: _tileSize,
+        height: _tileSize,
+        child: Icon(icon, size: 21, color: Colors.white),
       ),
     );
   }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-// Rows
-// ─────────────────────────────────────────────────────────────────────────────
+ListTile _tile(
+    BuildContext context, {
+      required IconData icon,
+      required Color color,
+      required String title,
+      String? subtitle,
+      Widget? trailing,
+      VoidCallback? onTap,
+    }) {
+  final theme = Theme.of(context);
+  return ListTile(
+    contentPadding: const EdgeInsets.symmetric(horizontal: 14, vertical: 2),
+    visualDensity: const VisualDensity(horizontal: 0, vertical: -2),
+    horizontalTitleGap: 14,
+    leading: MetroIconTile(icon, color),
+    title: Text(
+      title,
+      style: theme.textTheme.titleMedium
+          ?.copyWith(fontSize: 15.5, fontWeight: FontWeight.w500),
+    ),
+    subtitle: subtitle == null
+        ? null
+        : Text(
+      subtitle,
+      maxLines: 2,
+      overflow: TextOverflow.ellipsis,
+      style: theme.textTheme.bodyMedium?.copyWith(
+          fontSize: 13, color: theme.colorScheme.onSurfaceVariant),
+    ),
+    trailing: trailing,
+    onTap: onTap,
+  );
+}
 
-const _pad = EdgeInsets.symmetric(horizontal: 20, vertical: 6);
+Widget _chevron(BuildContext context) => Icon(
+  Icons.chevron_right_rounded,
+  size: 22,
+  color: Theme.of(context).colorScheme.onSurfaceVariant.withValues(alpha: 0.7),
+);
 
 class MetroRow extends StatelessWidget {
   const MetroRow({
     super.key,
     required this.icon,
+    this.color = MetroColors.grey,
     required this.title,
     this.subtitle,
     this.trailing,
@@ -147,6 +199,7 @@ class MetroRow extends StatelessWidget {
   });
 
   final IconData icon;
+  final Color color;
   final String title;
   final String? subtitle;
   final Widget? trailing;
@@ -155,21 +208,14 @@ class MetroRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return MetroCard(
-      child: ListTile(
-        contentPadding: _pad,
-        leading: Icon(icon, color: cs.onSurfaceVariant),
-        title: Text(title),
-        subtitle: subtitle == null
-            ? null
-            : Text(subtitle!, maxLines: 2, overflow: TextOverflow.ellipsis),
-        trailing: trailing ??
-            (chevron
-                ? Icon(Icons.chevron_right_rounded, color: cs.onSurfaceVariant)
-                : null),
-        onTap: onTap,
-      ),
+    return _tile(
+      context,
+      icon: icon,
+      color: color,
+      title: title,
+      subtitle: subtitle,
+      trailing: trailing ?? (chevron ? _chevron(context) : null),
+      onTap: onTap,
     );
   }
 }
@@ -178,6 +224,7 @@ class MetroSwitchRow extends StatelessWidget {
   const MetroSwitchRow({
     super.key,
     required this.icon,
+    this.color = MetroColors.grey,
     required this.title,
     this.subtitle,
     required this.value,
@@ -185,6 +232,7 @@ class MetroSwitchRow extends StatelessWidget {
   });
 
   final IconData icon;
+  final Color color;
   final String title;
   final String? subtitle;
   final bool value;
@@ -192,18 +240,14 @@ class MetroSwitchRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return MetroCard(
-      child: ListTile(
-        contentPadding: _pad,
-        leading: Icon(icon, color: cs.onSurfaceVariant),
-        title: Text(title),
-        subtitle: subtitle == null
-            ? null
-            : Text(subtitle!, maxLines: 2, overflow: TextOverflow.ellipsis),
-        trailing: Switch(value: value, onChanged: onChanged),
-        onTap: () => onChanged(!value),
-      ),
+    return _tile(
+      context,
+      icon: icon,
+      color: color,
+      title: title,
+      subtitle: subtitle,
+      trailing: Switch(value: value, onChanged: onChanged),
+      onTap: () => onChanged(!value),
     );
   }
 }
@@ -212,6 +256,7 @@ class MetroSliderRow extends StatelessWidget {
   const MetroSliderRow({
     super.key,
     required this.icon,
+    this.color = MetroColors.grey,
     required this.title,
     required this.valueLabel,
     required this.value,
@@ -222,6 +267,7 @@ class MetroSliderRow extends StatelessWidget {
   });
 
   final IconData icon;
+  final Color color;
   final String title;
   final String valueLabel;
   final double value;
@@ -234,48 +280,51 @@ class MetroSliderRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    return MetroCard(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 14, 12, 6),
-        child: Column(
-          children: [
-            Row(
-              children: [
-                Icon(icon, color: cs.onSurfaceVariant),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Text(title, style: theme.textTheme.bodyLarge),
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(14, 10, 10, 2),
+      child: Column(
+        children: [
+          Row(
+            children: [
+              MetroIconTile(icon, color),
+              const SizedBox(width: 14),
+              Expanded(
+                child: Text(
+                  title,
+                  style: theme.textTheme.titleMedium
+                      ?.copyWith(fontSize: 15.5, fontWeight: FontWeight.w500),
                 ),
-                Padding(
-                  padding: const EdgeInsets.only(right: 8),
-                  child: Text(
-                    valueLabel,
-                    style: theme.textTheme.bodyMedium
-                        ?.copyWith(color: cs.onSurfaceVariant),
-                  ),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: Text(
+                  valueLabel,
+                  style: theme.textTheme.bodyMedium
+                      ?.copyWith(fontSize: 13, color: cs.onSurfaceVariant),
                 ),
-              ],
-            ),
-            Slider(
-              value: value.clamp(min, max),
-              min: min,
-              max: max,
-              divisions: divisions,
-              onChanged: onChanged,
-            ),
-          ],
-        ),
+              ),
+            ],
+          ),
+          Slider(
+            value: value.clamp(min, max),
+            min: min,
+            max: max,
+            divisions: divisions,
+            onChanged: onChanged,
+          ),
+        ],
       ),
     );
   }
 }
 
-/// Row that shows the current choice as its subtitle and opens a list
-/// in a bottom sheet — replaces the heavy inline dropdowns.
+/// Row that shows the current choice as its subtitle and opens a list in a
+/// bottom sheet — replaces heavy inline dropdowns.
 class MetroChoiceRow<T> extends StatelessWidget {
   const MetroChoiceRow({
     super.key,
     required this.icon,
+    this.color = MetroColors.grey,
     required this.title,
     required this.value,
     required this.options,
@@ -283,6 +332,7 @@ class MetroChoiceRow<T> extends StatelessWidget {
   });
 
   final IconData icon;
+  final Color color;
   final String title;
   final T value;
   final List<(T, String)> options;
@@ -299,6 +349,7 @@ class MetroChoiceRow<T> extends StatelessWidget {
     }
     return MetroRow(
       icon: icon,
+      color: color,
       title: title,
       subtitle: label,
       chevron: true,
@@ -314,12 +365,12 @@ class MetroChoiceRow<T> extends StatelessWidget {
 }
 
 void _showChoiceSheet<T>(
-  BuildContext context, {
-  required String title,
-  required T value,
-  required List<(T, String)> options,
-  required ValueChanged<T> onChanged,
-}) {
+    BuildContext context, {
+      required String title,
+      required T value,
+      required List<(T, String)> options,
+      required ValueChanged<T> onChanged,
+    }) {
   showModalBottomSheet<void>(
     context: context,
     showDragHandle: true,
@@ -377,24 +428,23 @@ class MetroSegmented<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MetroCard(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: SizedBox(
-          width: double.infinity,
-          child: SegmentedButton<T>(
-            showSelectedIcon: false,
-            segments: [
-              for (final o in options)
-                ButtonSegment<T>(
-                  value: o.$1,
-                  label: Text(o.$2, maxLines: 1, overflow: TextOverflow.ellipsis),
-                  icon: o.$3 == null ? null : Icon(o.$3, size: 18),
-                ),
-            ],
-            selected: {value},
-            onSelectionChanged: (s) => onChanged(s.first),
-          ),
+    return Padding(
+      padding: const EdgeInsets.all(12),
+      child: SizedBox(
+        width: double.infinity,
+        child: SegmentedButton<T>(
+          showSelectedIcon: false,
+          style: const ButtonStyle(visualDensity: VisualDensity.compact),
+          segments: [
+            for (final o in options)
+              ButtonSegment<T>(
+                value: o.$1,
+                label: Text(o.$2, maxLines: 1, overflow: TextOverflow.ellipsis),
+                icon: o.$3 == null ? null : Icon(o.$3, size: 18),
+              ),
+          ],
+          selected: {value},
+          onSelectionChanged: (s) => onChanged(s.first),
         ),
       ),
     );
