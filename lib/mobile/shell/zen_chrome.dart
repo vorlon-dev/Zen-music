@@ -436,68 +436,20 @@ class _CookieClipper extends CustomClipper<Path> {
   bool shouldReclip(_CookieClipper old) => false;
 }
 
-/// The collapsed player: artwork inside a cookie shape that SPINS while music
-/// plays, with the played part of the song drawn along the cookie's edge.
-class ZenCookieArt extends StatefulWidget {
-  const ZenCookieArt({super.key, required this.url, required this.fallback});
+/// The collapsed player: just the artwork in a plain circle (the capsule's own
+/// clip makes it round). No ring, no spin.
+class ZenCircleArt extends StatelessWidget {
+  const ZenCircleArt({super.key, required this.url, required this.fallback});
   final String? url;
   final Color fallback;
 
   @override
-  State<ZenCookieArt> createState() => _ZenCookieArtState();
-}
-
-class _ZenCookieArtState extends State<ZenCookieArt>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _spin =
-      AnimationController(vsync: this, duration: const Duration(seconds: 14));
-  final MediaPlayer _mp = GetIt.I<MediaPlayer>();
-
-  @override
-  void initState() {
-    super.initState();
-    _mp.buttonState.addListener(_sync);
-    _sync();
-  }
-
-  void _sync() {
-    final playing = _mp.buttonState.value == ButtonState.playing;
-    if (playing && !_spin.isAnimating) {
-      _spin.repeat();
-    } else if (!playing && _spin.isAnimating) {
-      _spin.stop();
-    }
-  }
-
-  @override
-  void dispose() {
-    _mp.buttonState.removeListener(_sync);
-    _spin.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        RotationTransition(
-          turns: _spin,
-          child: RepaintBoundary(
-            child: ClipPath(
-              clipper: const _CookieClipper(),
-              child: widget.url == null
-                  ? ColoredBox(color: widget.fallback)
-                  : Image.network(widget.url!,
-                      fit: BoxFit.cover,
-                      cacheWidth: 168,
-                      errorBuilder: (_, __, ___) =>
-                          ColoredBox(color: widget.fallback)),
-            ),
-          ),
-        ),
-        const ZenWavyRing(color: Colors.white),
-      ],
-    );
+    return url == null
+        ? ColoredBox(color: fallback)
+        : Image.network(url!,
+            fit: BoxFit.cover,
+            cacheWidth: 168,
+            errorBuilder: (_, __, ___) => ColoredBox(color: fallback));
   }
 }

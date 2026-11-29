@@ -507,7 +507,7 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                   child: IgnorePointer(
                     child: Opacity(
                       opacity: circleA,
-                      child: ZenCookieArt(
+                      child: ZenCircleArt(
                         url: artUrl,
                         fallback: cs.surfaceContainerHighest,
                       ),
