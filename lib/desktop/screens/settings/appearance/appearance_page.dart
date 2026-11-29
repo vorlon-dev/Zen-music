@@ -80,42 +80,6 @@ class AppearancePage extends StatelessWidget {
                                   context.read<AppearanceCubit>().setUiTheme(v),
                             ),
                           ),
-                          ZenCard(
-                            padding: const EdgeInsets.fromLTRB(16, 14, 16, 14),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(children: [
-                                  Expanded(
-                                    child: Text('Accent color'.tr,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .bodyLarge
-                                            ?.copyWith(fontWeight: FontWeight.w500)),
-                                  ),
-                                  TextButton(
-                                    onPressed: () =>
-                                        AccentModals.showAccentSelector(context),
-                                    child: Text('More'.tr),
-                                  ),
-                                ]),
-                                const SizedBox(height: 8),
-                                Wrap(spacing: 10, runSpacing: 10, children: [
-                                  _Swatch(
-                                    color: null,
-                                    selected: s.accentColor == null,
-                                    label: 'Auto',
-                                  ),
-                                  for (final c in _kAccents)
-                                    _Swatch(
-                                      color: c,
-                                      selected:
-                                      s.accentColor?.toARGB32() == c.toARGB32(),
-                                    ),
-                                ]),
-                              ],
-                            ),
-                          ),
                           ZenSwitchRow(
                             icon: ZenIcons.amoled,
                             title: 'Pure black background'.tr,

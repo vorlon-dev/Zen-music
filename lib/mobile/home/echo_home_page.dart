@@ -43,7 +43,6 @@ import 'package:go_router/go_router.dart';
 import 'package:just_audio_background/just_audio_background.dart' show MediaItem;
 
 import 'package:zenmusic/desktop/screens/home/cubit/home_cubit.dart';
-import 'package:zenmusic/desktop/screens/home/smart_mix_card.dart';
 import 'package:zenmusic/desktop/services/bottom_message.dart';
 import 'package:zenmusic/desktop/services/l10n.dart';
 import 'package:zenmusic/desktop/services/media_player.dart'
@@ -220,18 +219,13 @@ class _EchoFeed extends StatelessWidget {
         if (state.chips.isNotEmpty)
           SliverToBoxAdapter(child: _EchoChipsRow(chips: state.chips)),
 
-        // Hero carousel - the first thing on the page. While the feed has not
-        // arrived yet a hero-shaped skeleton holds its place, so nothing
-        // jumps when the real cards appear.
+        // Hero carousel — top of the page, right under the header/chips.
         if (hero != null && (hero['contents'] as List?)?.isNotEmpty == true)
           SliverToBoxAdapter(
             child: _EchoHeroCarousel(items: hero['contents'] as List),
           )
         else if (state.sections.isEmpty)
           const SliverToBoxAdapter(child: _EchoHeroSkeleton()),
-
-        // Zen feature cards keep working, placed like Echo's entry card.
-        SliverToBoxAdapter(child: SmartMixCard()),
 
         // MusicMetrics charts — Global 200 / YouTube / Apple Music / iTunes /
         // Deezer / Spotify (user's IP region) / Top Albums. Replaces the old
@@ -289,30 +283,40 @@ class _EchoHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
+    // Apple Music "Home" bar: huge bold title on the left, one round action
+    // where Apple shows the profile picture — here it opens Settings.
     return Padding(
-      padding: EdgeInsets.fromLTRB(16, topInset + 10, 16, 6),
+      padding: EdgeInsets.fromLTRB(20, topInset + 14, 16, 6),
       child: Row(
         children: [
           Expanded(
             child: Text(
-              'ZenMusic',
+              'Zen Music',
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
-              style: Theme.of(context)
-                  .textTheme
-                  .titleLarge
-                  ?.copyWith(fontWeight: FontWeight.bold),
+              style: TextStyle(
+                fontSize: 32,
+                height: 1.1,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.8,
+                color: scheme.onSurface,
+              ),
             ),
           ),
           const SizedBox(width: 8),
           Material(
-            color: scheme.surfaceContainer,
+            color: scheme.surfaceContainerHigh,
             shape: const CircleBorder(),
             clipBehavior: Clip.antiAlias,
-            child: IconButton(
-              tooltip: 'Listen Together'.tr,
-              onPressed: () => context.push('/listen'),
-              icon: const Icon(Icons.groups_rounded, size: 22),
+            child: InkWell(
+              onTap: () => StatefulNavigationShell.of(context)
+                  .goBranch(4, initialLocation: true),
+              child: SizedBox(
+                width: 44,
+                height: 44,
+                child: Icon(Icons.settings_rounded,
+                    size: 22, color: scheme.onSurface),
+              ),
             ),
           ),
         ],

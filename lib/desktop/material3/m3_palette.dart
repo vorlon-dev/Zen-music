@@ -7,9 +7,9 @@ class ZenM3Palette {
   ZenM3Palette._();
 
   // Dark scheme anchors.
-  static const Color darkPrimary = Color(0xFFAB47BC); // PixelPlayerPurplePrimary
-  static const Color darkSecondary = Color(0xFFF06292); // PixelPlayerPink
-  static const Color darkTertiary = Color(0xFFFF8A65); // PixelPlayerOrange
+  static const Color darkPrimary = Color(0xFFFFFFFF); // neutral: white on black
+  static const Color darkSecondary = Color(0xFFD0D0D0);
+  static const Color darkTertiary = Color(0xFFB0B0B0);
   static const Color darkBackground = Color(0xFF000000); // true black
   static const Color darkSurface = Color(0xFF0E0E0E);
   static const Color darkOnSurface = Color(0xFFEDEDED);

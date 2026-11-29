@@ -30,6 +30,7 @@ import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_audio_background/just_audio_background.dart' show MediaItem;
 
+import 'package:zenmusic/mobile/widgets/steady_start.dart';
 import 'package:zenmusic/desktop/liquid/glass_panel.dart';
 import 'package:zenmusic/desktop/screens/player/player_page.dart';
 import 'package:zenmusic/desktop/services/settings_manager.dart';
@@ -38,7 +39,8 @@ import 'package:zenmusic/desktop/services/media_player.dart';
 import 'package:zenmusic/desktop/services/shell_overlays_bus.dart';
 import 'package:zenmusic/desktop/utils/song_thumbnail.dart';
 
-const List<int> kZenMobileBranchOrder = [0, 1, 2, 3, 4];
+// Settings (branch 4) lives behind the Home header's gear, not in the dock.
+const List<int> kZenMobileBranchOrder = [0, 1, 3]; // Home, Search, Saved
 const int _kDiscoverBranch = 2; // Home, Search, Discover, Saved, Settings
 
 // ── Dock geometry ───────────────────────────────────────────────────────────
@@ -83,7 +85,9 @@ class _ZenMobileShellState extends State<ZenMobileShell>
   );
 
   late final AnimationController _sheet = AnimationController(
-    vsync: this,
+    // Steady start: the player's heavy first frames don't eat into the
+    // spring, so opening starts whole instead of jumping ahead (Mornye idea).
+    vsync: SteadyStartTicks(this),
     duration: const Duration(milliseconds: 380),
   );
   bool _sheetBuilt = false;
@@ -217,7 +221,10 @@ class _ZenMobileShellState extends State<ZenMobileShell>
     _springSheetTo(_sheet.value > 0.5 ? 1 : 0);
   }
 
+  bool _dragFromOpen = false;
+
   void _dragSheet(DragUpdateDetails d, double travel) {
+    if (!_sheetDragging) _dragFromOpen = _sheet.value > 0.5;
     _sheetDragging = true;
     // Kill any in-flight settle so the finger takes over instantly (Echo
     // Nightly grabs the sheet mid-animation the same way).
@@ -231,12 +238,16 @@ class _ZenMobileShellState extends State<ZenMobileShell>
     _sheetDragging = false;
     final v = -d.velocity.pixelsPerSecond.dy / travel; // + = flinging up
     final wasMostlyOpen = _sheet.value > 0.5;
-    final double target;
-    if (v.abs() > _kSheetFlingVelocity) {
-      target = v > 0 ? 1 : 0;
+    // Mornye's release rule (screens per second): a downward fling over 1.0
+    // closes; a slower downward release closes when below 70 %. Opening
+    // from the mini player: a flick up, or past a third of the way.
+    final bool open;
+    if (_dragFromOpen) {
+      open = !(v < -1.0 || (v <= 0 && _sheet.value < 0.7));
     } else {
-      target = wasMostlyOpen ? 1 : 0;
+      open = v > 0.5 || (v >= -0.5 && _sheet.value > 0.35);
     }
+    final double target = open ? 1 : 0;
     // Already resting on the target edge (the drag clamped there)? Land at
     // once — springing from the edge would bounce a sliver of the page back
     // onto the screen. The setter re-derives the boundary status, so the
@@ -292,9 +303,16 @@ class _ZenMobileShellState extends State<ZenMobileShell>
     return AnimatedBuilder(
       animation: _sheet,
       builder: (context, child) => PopScope(
-        canPop: _sheet.value == 0,
+        // Back from any tab other than Home (Settings included) goes to Home
+        // first; only Home lets the system leave the app.
+        canPop: _sheet.value == 0 && widget.navigationShell.currentIndex == 0,
         onPopInvokedWithResult: (didPop, _) {
-          if (!didPop && _sheet.value > 0) _closeSheet();
+          if (didPop) return;
+          if (_sheet.value > 0) {
+            _closeSheet();
+          } else if (widget.navigationShell.currentIndex != 0) {
+            _goBranch(0);
+          }
         },
         child: child!,
       ),
@@ -324,7 +342,7 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                   // 1:1 finger mapping uses the pill-top travel: the sheet's
                   // top edge moves exactly as many pixels as the finger —
                   // like the reference.
-                  final travel = math.max(pill.top, 220.0);
+                  final travel = mq.size.height; // Mornye: 1:1 over the page height
                   return Stack(
                     children: [
                       Positioned.fill(
@@ -370,8 +388,6 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                                 // 2) The player sheet — the mini pill's
                                 //    grown-up self. Top edge tracks the
                                 //    finger 1:1 from the pill's own rect.
-                                if (_sheetBuilt)
-                                  _buildSheet(mq, pill, travel),
                                 // 3) Mini player — the sheet's collapsed
                                 //    state. Fades with offset*2 while the
                                 //    sheet grows out from behind it.
@@ -444,7 +460,7 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                                               return Opacity(
                                                 // Fades over the first ~45 % of
                                                 // travel (smooth, no 2x ramp).
-                                                opacity: 1 - _smoothstep(0.02, 0.25, v),
+                                                opacity: 1.0,
                                                 child: IgnorePointer(
                                                   ignoring: v > 0.05,
                                                   child: child!,
@@ -456,10 +472,11 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                                       ),
                                     ),
                                   ),
+                                // The player page slides over the mini pill and dock.
+                                if (_sheetBuilt)
+                                  _buildSheet(mq, pill, travel),
                                 // 4) Morphing artwork: pill thumb → page
                                 //    artwork, topmost.
-                                if (_sheetBuilt && currentSong != null)
-                                  _buildMorphArt(mq, currentSong, pill),
                               ],
                             );
                           },
@@ -580,14 +597,12 @@ class _ZenMobileShellState extends State<ZenMobileShell>
   /// the page's layer opacity. The player page sits in its own
   /// RepaintBoundary, so its cached raster is re-composited, never redrawn.
   Widget _buildSheet(MediaQueryData mq, Rect pill, double travel) {
-    final liquid = GetIt.I<SettingsManager>().liquidGlass;
-    // NOTE: no Positioned wrapper here. This subtree is consumed inside
-    // Opacity(opacity: pageA, ...) below, and a Positioned is only legal as a
-    // DIRECT Stack child — nesting one under a render proxy (Opacity /
-    // IgnorePointer) throws `type 'ParentData' is not a subtype of type
-    // 'StackParentData'` on the sheet's first mount, which blanked the whole
-    // page when the player opened. The builder's own Positioned.fill (around
-    // ClipPath) is what fills the sheet Stack; the page just lives inside it.
+    // Mornye-style player: ONE full-screen page that slides up from the
+    // bottom. The page follows the finger 1:1 (translation only — a
+    // compositor move of an already-painted layer), has rounded top corners
+    // while it travels and settles on a critically damped spring from the
+    // release velocity. No clip reveal, no crossfade, no separate artwork
+    // flight: the artwork simply rides with its page.
     final pageSub = Material(
       type: MaterialType.transparency,
       child: RepaintBoundary(
@@ -595,8 +610,6 @@ class _ZenMobileShellState extends State<ZenMobileShell>
           onClose: _closeSheet,
           artKey: _pageArtKey,
           sheetOffset: _sheet,
-          // Whole-body drags (any skin) drive the sheet: the page follows
-          // the finger 1:1 and settles with the shell's spring.
           bodyDragSink: PlayerBodyDragSink(
             update: (d) => _dragSheet(d, travel),
             end: (d) => _endDragSheet(d, travel),
@@ -605,88 +618,38 @@ class _ZenMobileShellState extends State<ZenMobileShell>
         ),
       ),
     );
+    final surface = Theme.of(context).colorScheme.surface;
+    final screenH = mq.size.height;
 
     return AnimatedBuilder(
       animation: _sheet,
       child: pageSub,
       builder: (context, page) {
         final v = _sheet.value.clamp(0.0, 1.0);
-        final screenH = mq.size.height;
-        final screenW = mq.size.width;
-        final top = _lerp(pill.top, 0, v);
-        final sideT = _smoothstep(0, 0.35, v);
-        final left = _lerp(pill.left, 0, sideT);
-        final right = _lerp(screenW - pill.right, 0, sideT);
-        final bottomInset =
-        _lerp(screenH - pill.bottom, 0, _smoothstep(0, 0.55, v));
-        // Corners: the pill's own rounding at rest, Echo's ~26 rounded top
-        // corners while it follows the finger, flat when fully open.
-        final startRadius = liquid ? 20.0 : 32.0;
-        final topRadius =
-            _lerp(startRadius, 26, (v * 3).clamp(0.0, 1.0)) * (1 - v);
-        final bottomRadius = topRadius * (1 - _smoothstep(0.55, 0.85, v));
-        // Translucent dark surface fades in as the pill fades out; the player
-        // content composes over it in the second third (reference crossfade).
-        // The player content starts appearing early and overlaps the pill
-        // fading out, so there is never a near-empty dark panel mid-travel.
-        // The pill fades out and the page fades in over the SAME short window
-        // (first quarter of travel), so their alphas always add up to ~1 and
-        // the sheet never shows an empty dark panel mid-travel (the hollow
-        // frame seen while closing). It also keeps the full-screen Opacity
-        // layer (a saveLayer) alive for only a handful of frames.
-        final surfaceA = _smoothstep(0.0, 0.25, v);
-        final pageA = _smoothstep(0.02, 0.25, v);
-
+        final dy = (1 - v) * screenH;
+        // Rounded top corners while travelling, square when fully open.
+        final radius = 28.0 * (1 - _smoothstep(0.9, 1.0, v));
         return Positioned.fill(
-          child: ClipPath(
-            clipper: _SheetRectClipper(
-              Rect.fromLTRB(left, top, screenW - right, screenH - bottomInset),
-              topRadius,
-              bottomRadius,
-            ),
-            child: Stack(
-              children: [
-                // Surface: full-screen gradient, alpha-only per frame (the
-                // moving clip keeps it to the sheet rect). Hit-testing is
-                // clipped to the sheet rect as well.
-                Positioned.fill(
-                  child: DecoratedBox(
-                    decoration: BoxDecoration(
-                      gradient: LinearGradient(
-                        begin: Alignment.topCenter,
-                        end: Alignment.bottomCenter,
-                        colors: [
-                          Color.fromRGBO(12, 12, 16, 0.88 * surfaceA),
-                          Color.fromRGBO(8, 8, 12, 0.94 * surfaceA),
-                        ],
-                      ),
+          child: Transform.translate(
+            offset: Offset(0, dy),
+            child: ClipRRect(
+              borderRadius: BorderRadius.vertical(top: Radius.circular(radius)),
+              child: Stack(
+                children: [
+                  // Opaque surface: nothing underneath shows through.
+                  Positioned.fill(child: ColoredBox(color: surface)),
+                  Positioned.fill(
+                    child: IgnorePointer(
+                      ignoring: v < 0.98,
+                      child: page!,
                     ),
                   ),
-                ),
-                // Page content: laid out once at full screen, revealed by the
-                // moving clip; alpha is compositor-only (RepaintBoundary
-                // above). Never interactive until fully open — same as the
-                // reference, where mid-travel taps keep driving the sheet.
-                Positioned.fill(
-                  child: IgnorePointer(
-                    ignoring: v < 0.98,
-                    child: Opacity(opacity: pageA, child: page!),
-                  ),
-                ),
-                // Grab area at the top: drag down to close. Translated per
-                // frame (paint-only) so it hugs the sheet's top edge. Only
-                // vertical drags are captured — taps fall through to the
-                // page's own top-bar buttons. Dormant while the sheet rests at
-                // 0 (pointer-down pre-warm mounts the layer early; without
-                // this gate the strip would steal vertical scrolls in the
-                // band above the mini pill).
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  top: 0,
-                  height: 96,
-                  child: Transform.translate(
-                    offset: Offset(0, top),
+                  // Grab strip at the top of the page: drag down to close.
+                  Positioned(
+                    left: 0,
+                    right: 0,
+                    top: 0,
+                    height: 96,
                     child: IgnorePointer(
                       ignoring: v <= 0.0,
                       child: GestureDetector(
@@ -697,8 +660,8 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         );
@@ -948,9 +911,10 @@ class _ZenDockState extends State<_ZenDock> {
                           for (var i = 0; i < n; i++)
                             Expanded(
                               child: _CinemaTab(
-                                label: _ZenDock._labels[i],
-                                icon: _ZenDock._icons[i],
-                                activeIcon: _ZenDock._activeIcons[i],
+                                label: _ZenDock._labels[kZenMobileBranchOrder[i]],
+                                icon: _ZenDock._icons[kZenMobileBranchOrder[i]],
+                                activeIcon:
+                                    _ZenDock._activeIcons[kZenMobileBranchOrder[i]],
                                 selected: i == slot,
                                 onSemanticTap: () => widget
                                     .onSelect(kZenMobileBranchOrder[i]),
