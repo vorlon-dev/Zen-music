@@ -156,6 +156,9 @@ class _PlayerPageState extends State<PlayerPage>
   /// handoff happens at 0.985, when both sit on the same rect). Without a
   /// sheet offset (desktop / standalone) the artwork renders as before.
   Widget _sheetArtHider(Widget art) {
+    // Mornye-style sheet: the artwork rides with the page, never hidden.
+    return art;
+    // ignore: dead_code
     final listenable = widget.sheetOffset;
     if (listenable == null) return art;
     return ValueListenableBuilder<double>(
