@@ -389,7 +389,6 @@ class _ZenMobileShellState extends State<ZenMobileShell>
 
   static const List<ZenNavEntry> _navEntries = [
     ZenNavEntry(0, 'Home', Icons.home_outlined, Icons.home_rounded),
-    ZenNavEntry(2, 'Discover', Icons.explore_outlined, Icons.explore_rounded),
     ZenNavEntry(
         3, 'Library', Icons.library_music_outlined, Icons.library_music_rounded),
   ];
@@ -400,10 +399,8 @@ class _ZenMobileShellState extends State<ZenMobileShell>
     return AnimatedBuilder(
       animation: Listenable.merge([_chrome, _sheet]),
       builder: (context, _) {
-        // With nothing playing there is no capsule: tabs stay expanded.
-        final c = song == null
-            ? 1.0
-            : Curves.easeOutCubic.transform(_chrome.value.clamp(0.0, 1.0));
+        // Same collapse/expand on scroll whether or not a song is playing.
+        final c = Curves.easeOutCubic.transform(_chrome.value.clamp(0.0, 1.0));
         final v = _sheet.value.clamp(0.0, 1.0);
         return Stack(
           children: [
