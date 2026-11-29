@@ -48,7 +48,9 @@ class SettingsManager extends ChangeNotifier {
   AudioQuality get downloadQuality => _downloadQuality;
   bool get skipSilence => _skipSilence;
 
-  Color? get accentColor => _accentColor;
+  // Accent colours were removed: always null so every theme uses its own
+  // neutral primary (saved ACCENT_COLOR values are ignored).
+  Color? get accentColor => null;
   bool get amoledBlack => _amoledBlack;
   bool get dynamicColors => _dynamicColors;
   bool get liquidGlass => _uiTheme == 'liquid';

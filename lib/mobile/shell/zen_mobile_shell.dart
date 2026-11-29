@@ -39,7 +39,7 @@ import 'package:zenmusic/desktop/services/shell_overlays_bus.dart';
 import 'package:zenmusic/desktop/utils/song_thumbnail.dart';
 
 // Settings (branch 4) lives behind the Home header's gear, not in the dock.
-const List<int> kZenMobileBranchOrder = [0, 1, 2, 3];
+const List<int> kZenMobileBranchOrder = [0, 1, 3]; // Home, Search, Saved
 const int _kDiscoverBranch = 2; // Home, Search, Discover, Saved, Settings
 
 // ── Dock geometry ───────────────────────────────────────────────────────────
@@ -293,9 +293,16 @@ class _ZenMobileShellState extends State<ZenMobileShell>
     return AnimatedBuilder(
       animation: _sheet,
       builder: (context, child) => PopScope(
-        canPop: _sheet.value == 0,
+        // Back from any tab other than Home (Settings included) goes to Home
+        // first; only Home lets the system leave the app.
+        canPop: _sheet.value == 0 && widget.navigationShell.currentIndex == 0,
         onPopInvokedWithResult: (didPop, _) {
-          if (!didPop && _sheet.value > 0) _closeSheet();
+          if (didPop) return;
+          if (_sheet.value > 0) {
+            _closeSheet();
+          } else if (widget.navigationShell.currentIndex != 0) {
+            _goBranch(0);
+          }
         },
         child: child!,
       ),
@@ -949,9 +956,10 @@ class _ZenDockState extends State<_ZenDock> {
                           for (var i = 0; i < n; i++)
                             Expanded(
                               child: _CinemaTab(
-                                label: _ZenDock._labels[i],
-                                icon: _ZenDock._icons[i],
-                                activeIcon: _ZenDock._activeIcons[i],
+                                label: _ZenDock._labels[kZenMobileBranchOrder[i]],
+                                icon: _ZenDock._icons[kZenMobileBranchOrder[i]],
+                                activeIcon:
+                                    _ZenDock._activeIcons[kZenMobileBranchOrder[i]],
                                 selected: i == slot,
                                 onSemanticTap: () => widget
                                     .onSelect(kZenMobileBranchOrder[i]),

@@ -89,15 +89,15 @@ TextTheme _zenM3TextTheme(TextTheme base) {
 ColorScheme _darkScheme() {
   return const ColorScheme.dark(
     primary: ZenM3Palette.darkPrimary,
-    onPrimary: ZenM3Palette.white,
+    onPrimary: ZenM3Palette.black,
     primaryContainer: ZenM3Palette.darkPrimaryContainer,
     onPrimaryContainer: ZenM3Palette.darkOnPrimaryContainer,
     secondary: ZenM3Palette.darkSecondary,
-    onSecondary: ZenM3Palette.white,
+    onSecondary: ZenM3Palette.black,
     secondaryContainer: ZenM3Palette.darkSecondaryContainer,
     onSecondaryContainer: ZenM3Palette.darkOnSecondaryContainer,
     tertiary: ZenM3Palette.darkTertiary,
-    onTertiary: ZenM3Palette.white,
+    onTertiary: ZenM3Palette.black,
     tertiaryContainer: ZenM3Palette.darkTertiaryContainer,
     onTertiaryContainer: ZenM3Palette.darkOnTertiaryContainer,
     error: ZenM3Palette.darkError,

@@ -83,7 +83,7 @@ class ZenLiquidTheme {
 
   static ThemeData dark({Color? primary}) {
     const onGlass = Colors.white;
-    final accent = primary ?? const Color(0xFF9DA8FF);
+    final accent = primary ?? Colors.white;
 
     final colorScheme = ColorScheme.dark(
       primary: accent,

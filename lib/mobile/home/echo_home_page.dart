@@ -202,10 +202,10 @@ class _EchoFeed extends StatelessWidget {
     final topInset = MediaQuery.paddingOf(context).top;
     final bottomInset = MediaQuery.paddingOf(context).bottom;
 
-    // The big hero carousel is gone: its shelf now renders as a normal row.
+    final hero = _heroSection();
     final shelves = <Map>[
       for (final sec in state.sections)
-        if (sec is Map) sec,
+        if (sec is Map && !identical(sec, hero)) sec,
     ];
 
     return CustomScrollView(
@@ -218,6 +218,14 @@ class _EchoFeed extends StatelessWidget {
         // Filter chips (Echo pills, Zen /chip behaviour preserved).
         if (state.chips.isNotEmpty)
           SliverToBoxAdapter(child: _EchoChipsRow(chips: state.chips)),
+
+        // Hero carousel — top of the page, right under the header/chips.
+        if (hero != null && (hero['contents'] as List?)?.isNotEmpty == true)
+          SliverToBoxAdapter(
+            child: _EchoHeroCarousel(items: hero['contents'] as List),
+          )
+        else if (state.sections.isEmpty)
+          const SliverToBoxAdapter(child: _EchoHeroSkeleton()),
 
         // MusicMetrics charts — Global 200 / YouTube / Apple Music / iTunes /
         // Deezer / Spotify (user's IP region) / Top Albums. Replaces the old
@@ -301,7 +309,8 @@ class _EchoHeader extends StatelessWidget {
             shape: const CircleBorder(),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
-              onTap: () => context.go('/settings'),
+              onTap: () => StatefulNavigationShell.of(context)
+                  .goBranch(4, initialLocation: true),
               child: SizedBox(
                 width: 44,
                 height: 44,
