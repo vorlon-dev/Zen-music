@@ -151,7 +151,8 @@ final router = GoRouter(
         ),
         GoRoute(
           path: '/logo',
-          builder: (context, state) => const LogoPage(),
+          builder: (context, state) =>
+              DeferUntilSettled(builder: (_) => const LogoPage()),
         ),
         GoRoute(
           path: '/browse',

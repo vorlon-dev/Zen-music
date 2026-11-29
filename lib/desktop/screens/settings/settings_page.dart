@@ -6,6 +6,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
+import 'package:zenmusic/mobile/widgets/defer_until_settled.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
@@ -120,7 +121,8 @@ class _Group {
 
 List<_Group> _buildGroups(BuildContext context) {
   void push(Widget page) =>
-      Navigator.of(context).push(MaterialPageRoute(builder: (_) => page));
+      Navigator.of(context).push(MaterialPageRoute(
+          builder: (_) => DeferUntilSettled(builder: (_) => page)));
 
   return [
     _Group('Interface', [
