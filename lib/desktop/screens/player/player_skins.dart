@@ -114,14 +114,17 @@ class PlayerCtx {
 class PlayerSkinPrefs {
   PlayerSkinPrefs._();
   static const _box = 'zen_player_skin';
-  static final ValueNotifier<String> _n = ValueNotifier<String>('classic');
+  // First launch on a phone: Material 3 skin. Desktop keeps Classic.
+  static final String _default =
+      (Platform.isAndroid || Platform.isIOS) ? 'simpM3' : 'classic';
+  static final ValueNotifier<String> _n = ValueNotifier<String>(_default);
   static bool _started = false;
 
   static ValueNotifier<String> get skin {
     if (!_started) {
       _started = true;
       Hive.openBox(_box).then((b) {
-        _n.value = b.get('skin', defaultValue: 'classic') as String;
+        _n.value = b.get('skin', defaultValue: _default) as String;
       }).catchError((_) {});
     }
     return _n;
