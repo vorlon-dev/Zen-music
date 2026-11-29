@@ -67,7 +67,8 @@ class SettingsManager extends ChangeNotifier {
   }
   _init() {
     // Default: white (light) theme. 0 = system, 1 = light, 2 = dark.
-    _themeMode = _themeModes[_box.get('THEME_MODE', defaultValue: 1)];
+    // First launch: dark (index 2). A saved choice always wins.
+    _themeMode = _themeModes[_box.get('THEME_MODE', defaultValue: 2)];
     _language = _languages.firstWhere((language) =>
     language['value'] == _box.get('LANGUAGE', defaultValue: 'en-IN'));
     _autofetchSongs = _box.get('AUTOFETCH_SONGS', defaultValue: true);

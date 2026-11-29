@@ -353,8 +353,11 @@ class _ZenMobileShellState extends State<ZenMobileShell>
               return ValueListenableBuilder<MediaItem?>(
                 valueListenable: GetIt.I<MediaPlayer>().currentSongNotifier,
                 builder: (context, currentSong, _) {
+                  // Settings (branch 4): no tabs, no mini player — they belong to
+                  // Home, Discover, Search and Library only.
+                  final showChrome = widget.navigationShell.currentIndex != 4;
                   final hasSong = currentSong != null && !pageAbove;
-                  final reserve = keyboardOpen
+                  final reserve = (keyboardOpen || !showChrome)
                       ? mq.padding.bottom
                       : zenChromeReserve(mq.padding.bottom, hasSong);
                   return Stack(
@@ -367,7 +370,7 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                           child: widget.navigationShell,
                         ),
                       ),
-                      if (!keyboardOpen && !pageAbove)
+                      if (!keyboardOpen && !pageAbove && showChrome)
                         Positioned.fill(
                           child: _buildChrome(mq, currentSong),
                         ),
@@ -386,7 +389,7 @@ class _ZenMobileShellState extends State<ZenMobileShell>
 
   static const List<ZenNavEntry> _navEntries = [
     ZenNavEntry(0, 'Home', Icons.home_outlined, Icons.home_rounded),
-    ZenNavEntry(2, 'Discover', Icons.explore_outlined, Icons.explore_rounded),
+    ZenNavEntry(1, 'Search', Icons.search_rounded, Icons.search_rounded),
     ZenNavEntry(
         3, 'Library', Icons.library_music_outlined, Icons.library_music_rounded),
   ];
@@ -397,10 +400,8 @@ class _ZenMobileShellState extends State<ZenMobileShell>
     return AnimatedBuilder(
       animation: Listenable.merge([_chrome, _sheet]),
       builder: (context, _) {
-        // With nothing playing there is no capsule: tabs stay expanded.
-        final c = song == null
-            ? 1.0
-            : Curves.easeOutCubic.transform(_chrome.value.clamp(0.0, 1.0));
+        // Same collapse/expand on scroll whether or not a song is playing.
+        final c = Curves.easeOutCubic.transform(_chrome.value.clamp(0.0, 1.0));
         final v = _sheet.value.clamp(0.0, 1.0);
         return Stack(
           children: [
@@ -410,8 +411,8 @@ class _ZenMobileShellState extends State<ZenMobileShell>
               c: c,
               currentBranch: widget.navigationShell.currentIndex,
               entries: _navEntries,
-              searchBranch: 1,
               onSelect: _goBranch,
+              onExpand: () => _chromeHidden.value = false,
             ),
             if (song != null) _buildPlayer(mq, song, c, v),
           ],
@@ -429,10 +430,17 @@ class _ZenMobileShellState extends State<ZenMobileShell>
     final screen = Offset.zero & size;
     final rect = Rect.lerp(cap, screen, v)!;
     final radius = (cap.height / 2) * (1 - _smoothstep(0.55, 1.0, v));
+    // Goes dark quickly: the page backdrop may not have painted yet, and a
+    // grey slab around the growing artwork looked like a glitch.
     final surface = Color.lerp(
-        cs.surfaceContainerHigh, cs.surface, _smoothstep(0.0, 0.35, v))!;
-    // The capsule's content fades out over the first part of the travel.
-    final miniA = 1 - _smoothstep(0.0, 0.28, v);
+        cs.surfaceContainerHigh, cs.surface, _smoothstep(0.0, 0.12, v))!;
+    // Collapsed circle: the artwork fills it edge to edge, wavy progress on
+    // its border. [circleA] is 1 only while collapsed and closed.
+    final circleA = (1 - _smoothstep(0.15, 0.7, c)) * (1 - _smoothstep(0.0, 0.2, v));
+    final artUrl = zenArtUrl(song);
+    // The capsule's content fades out over the first part of the travel (and
+    // is replaced by the circle artwork while collapsed).
+    final miniA = (1 - _smoothstep(0.0, 0.28, v)) * _smoothstep(0.2, 0.75, c);
 
     final mini = ZenMiniBar(
       song: song,
@@ -451,9 +459,15 @@ class _ZenMobileShellState extends State<ZenMobileShell>
           borderRadius: BorderRadius.circular(radius),
           child: Stack(
             children: [
-              Positioned.fill(child: ColoredBox(color: surface)),
-              if (_sheetBuilt)
+              Positioned.fill(
+                  key: const ValueKey('surface'),
+                  child: ColoredBox(color: surface)),
+              if (!_sheetBuilt)
+                const Positioned(
+                    key: ValueKey('nopage'), width: 0, height: 0, child: SizedBox())
+              else
                 Positioned.fill(
+                  key: const ValueKey('page'),
                   child: OverflowBox(
                     alignment: Alignment.topCenter,
                     minWidth: size.width,
@@ -481,8 +495,38 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                   ),
                 ),
               // Capsule content, on the same surface, fading out as it grows.
-              if (miniA > 0.001)
+              // Collapsed circle artwork sits ABOVE the (pre-warmed) page.
+              if (circleA > 0.001)
+                Positioned.fill(
+                  key: const ValueKey('circle'),
+                  child: IgnorePointer(
+                    child: Opacity(
+                      opacity: circleA,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          if (artUrl != null)
+                            Image.network(artUrl,
+                                fit: BoxFit.cover,
+                                cacheWidth: 168,
+                                errorBuilder: (_, __, ___) =>
+                                    ColoredBox(color: cs.surfaceContainerHighest))
+                          else
+                            ColoredBox(color: cs.surfaceContainerHighest),
+                          ZenWavyRing(color: Colors.white),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              // Stay mounted until fully open: removing the capsule while the
+              // finger is still dragging it would orphan the drag (stuck sheet).
+              if (v >= 0.999)
+                const Positioned(
+                    key: ValueKey('nomini'), width: 0, height: 0, child: SizedBox())
+              else
                 Positioned(
+                  key: const ValueKey('mini'),
                   left: 0,
                   right: 0,
                   top: 0,
@@ -496,17 +540,26 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                   ),
                 ),
               // Grab strip at the top of the open page: drag down to close.
-              if (v > 0.5)
+              // Same rule for the grab strip: it stays mounted for any built
+              // sheet so a close-drag that crosses 0.5 is never orphaned.
+              if (!_sheetBuilt)
+                const Positioned(
+                    key: ValueKey('nograb'), width: 0, height: 0, child: SizedBox())
+              else
                 Positioned(
+                  key: const ValueKey('grab'),
                   left: 0,
                   right: 0,
                   top: 0,
                   height: 96,
-                  child: GestureDetector(
+                  child: IgnorePointer(
+                    ignoring: v <= 0.5,
+                    child: GestureDetector(
                     behavior: HitTestBehavior.translucent,
                     onVerticalDragUpdate: (d) => _dragSheet(d, travel),
                     onVerticalDragEnd: (d) => _endDragSheet(d, travel),
                     onVerticalDragCancel: _settleSheet,
+                  ),
                   ),
                 ),
             ],

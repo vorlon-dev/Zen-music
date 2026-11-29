@@ -31,6 +31,7 @@
 //   * MusicMetrics chart shelves instead (see EchoChartsGroup below),
 //     playing from YouTube Music only via the established isChart path.
 
+import 'dart:math' as math;
 import 'dart:async';
 import 'dart:math';
 
@@ -208,6 +209,44 @@ class _EchoFeed extends StatelessWidget {
         if (sec is Map && !identical(sec, hero)) sec,
     ];
 
+    // Song pool for the swipeable "trending" strips: every playable song on
+    // the page, de-duplicated, minus what the hero already shows.
+    final heroIds = <String>{
+      if (hero != null)
+        for (final i in (hero['contents'] as List? ?? const []))
+          if (i is Map && i['videoId'] != null) i['videoId'].toString(),
+    };
+    final seen = <String>{...heroIds};
+    final pool = <Map>[];
+    for (final sec in state.sections) {
+      if (sec is! Map) continue;
+      for (final i in (sec['contents'] as List? ?? const [])) {
+        if (i is Map && i['videoId'] != null && seen.add(i['videoId'].toString())) {
+          pool.add(i);
+        }
+      }
+    }
+    var poolAt = 0;
+    var stripNo = 0;
+    const stripTitles = [
+      'Trending songs',
+      'Quick picks',
+      'Fresh for you',
+      'Keep listening',
+    ];
+    Widget? nextStrip() {
+      if (pool.length - poolAt < 4) return null;
+      final take = math.min(6, pool.length - poolAt);
+      final songs = pool.sublist(poolAt, poolAt + take);
+      poolAt += take;
+      return SliverToBoxAdapter(
+        child: _EchoTrendStrip(
+          title: stripTitles[stripNo++ % stripTitles.length],
+          songs: songs,
+        ),
+      );
+    }
+
     return CustomScrollView(
       controller: scrollController,
       physics: const AlwaysScrollableScrollPhysics(),
@@ -227,6 +266,9 @@ class _EchoFeed extends StatelessWidget {
         else if (state.sections.isEmpty)
           const SliverToBoxAdapter(child: _EchoHeroSkeleton()),
 
+        // Swipeable trending strip right under the banner (2 rows per page).
+        if (nextStrip() case final strip?) strip,
+
         // MusicMetrics charts — Global 200 / YouTube / Apple Music / iTunes /
         // Deezer / Spotify (user's IP region) / Top Albums. Replaces the old
         // Spotify home section, whose feed fetches made the phone lag. Song
@@ -239,25 +281,30 @@ class _EchoFeed extends StatelessWidget {
         SliverToBoxAdapter(child: YtmAccountSection(key: ytmKey)),
 
         // Sections.
-        ...shelves.map((sec) {
+        ...shelves.indexed.expand((entry) {
+          final sec = entry.$2;
+          final out = <Widget>[];
           final contents = (sec['contents'] as List?) ?? const [];
-          if (contents.isEmpty) {
-            return const SliverToBoxAdapter(child: SizedBox.shrink());
+          if (contents.isNotEmpty) {
+            int songs = 0;
+            for (final item in contents) {
+              if (item is Map && item['videoId'] != null) songs++;
+            }
+            out.add(songs >= contents.length * 0.6
+                ? _EchoSongSection(
+                    title: sec['title']?.toString() ?? '',
+                    items: contents,
+                  )
+                : _EchoGridSection(
+                    title: sec['title']?.toString() ?? '',
+                    items: contents,
+                  ));
+            // After every two shelves: another swipeable strip.
+            if ((entry.$1 + 1) % 2 == 0) {
+              if (nextStrip() case final strip?) out.add(strip);
+            }
           }
-          int songs = 0;
-          for (final item in contents) {
-            if (item is Map && item['videoId'] != null) songs++;
-          }
-          if (songs >= contents.length * 0.6) {
-            return _EchoSongSection(
-              title: sec['title']?.toString() ?? '',
-              items: contents,
-            );
-          }
-          return _EchoGridSection(
-            title: sec['title']?.toString() ?? '',
-            items: contents,
-          );
+          return out;
         }),
 
         // Echo's bottom loading shimmer: shown while a continuation exists,
@@ -269,6 +316,81 @@ class _EchoFeed extends StatelessWidget {
           padding: EdgeInsets.only(top: 8, bottom: bottomInset + 30),
         ),
       ],
+    );
+  }
+}
+
+/// A swipeable strip of songs: each page is two stacked rows, so 6 songs are
+/// 3 pages to slide through — compact, not one long vertical list.
+class _EchoTrendStrip extends StatefulWidget {
+  const _EchoTrendStrip({required this.title, required this.songs});
+  final String title;
+  final List<Map> songs;
+
+  @override
+  State<_EchoTrendStrip> createState() => _EchoTrendStripState();
+}
+
+class _EchoTrendStripState extends State<_EchoTrendStrip> {
+  final PageController _pc = PageController(viewportFraction: 0.9);
+
+  @override
+  void dispose() {
+    _pc.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final pages = (widget.songs.length + 1) ~/ 2;
+    return Padding(
+      padding: const EdgeInsets.only(top: 10, bottom: 6),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 6),
+            child: Text(
+              widget.title,
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.2,
+                color: scheme.onSurface,
+              ),
+            ),
+          ),
+          SizedBox(
+            height: 172,
+            child: PageView.builder(
+              controller: _pc,
+              padEnds: false,
+              itemCount: pages,
+              itemBuilder: (context, p) {
+                final a = widget.songs[p * 2];
+                final b = p * 2 + 1 < widget.songs.length
+                    ? widget.songs[p * 2 + 1]
+                    : null;
+                return RepaintBoundary(
+                  child: OverflowBox(
+                    alignment: Alignment.topCenter,
+                    minHeight: 0,
+                    maxHeight: double.infinity,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        _EchoSongRow(song: a),
+                        if (b != null) _EchoSongRow(song: b),
+                      ],
+                    ),
+                  ),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -286,7 +408,7 @@ class _EchoHeader extends StatelessWidget {
     // Apple Music "Home" bar: huge bold title on the left, one round action
     // where Apple shows the profile picture — here it opens Settings.
     return Padding(
-      padding: EdgeInsets.fromLTRB(20, topInset + 14, 16, 6),
+      padding: EdgeInsets.fromLTRB(20, topInset + 8, 16, 2),
       child: Row(
         children: [
           Expanded(
@@ -295,10 +417,10 @@ class _EchoHeader extends StatelessWidget {
               maxLines: 1,
               overflow: TextOverflow.ellipsis,
               style: TextStyle(
-                fontSize: 32,
+                fontSize: 24,
                 height: 1.1,
                 fontWeight: FontWeight.w800,
-                letterSpacing: -0.8,
+                letterSpacing: -0.4,
                 color: scheme.onSurface,
               ),
             ),
@@ -312,10 +434,10 @@ class _EchoHeader extends StatelessWidget {
               onTap: () => StatefulNavigationShell.of(context)
                   .goBranch(4, initialLocation: true),
               child: SizedBox(
-                width: 44,
-                height: 44,
+                width: 40,
+                height: 40,
                 child: Icon(Icons.settings_rounded,
-                    size: 22, color: scheme.onSurface),
+                    size: 20, color: scheme.onSurface),
               ),
             ),
           ),
