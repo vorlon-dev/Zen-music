@@ -16,28 +16,38 @@ import 'package:zenmusic/desktop/screens/player/synced_lyrics_view.dart';
 import 'package:zenmusic/desktop/screens/player/widgets/apple_mesh.dart';
 import 'package:zenmusic/desktop/services/lyrics_service.dart';
 import 'package:zenmusic/desktop/services/media_player.dart';
+import 'package:zenmusic/mobile/widgets/steady_start.dart';
 
 /// Opens the lyrics screen above everything (shell, dock, mini player).
 Future<void> showAppleLyrics(BuildContext context) {
-  return Navigator.of(context, rootNavigator: true).push(
-    PageRouteBuilder<void>(
-      opaque: true,
-      transitionDuration: const Duration(milliseconds: 320),
-      reverseTransitionDuration: const Duration(milliseconds: 260),
-      pageBuilder: (_, __, ___) => const AppleLyricsPage(),
-      transitionsBuilder: (_, a, __, child) {
-        final t = CurvedAnimation(parent: a, curve: Curves.easeOutCubic);
-        return FadeTransition(
-          opacity: t,
-          child: SlideTransition(
-            position:
-                Tween(begin: const Offset(0, 0.06), end: Offset.zero).animate(t),
-            child: child,
-          ),
+  return Navigator.of(context, rootNavigator: true).push(_LyricsRoute());
+}
+
+/// Opaque, pure fade + tiny rise on a steady-start controller: the page's
+/// heavy first frames (mesh palette, lyric layout) can't make the transition
+/// skip, and there is no second moving surface to fight the player below.
+class _LyricsRoute extends PageRouteBuilder<void> with SteadyStartRoute<void> {
+  _LyricsRoute()
+      : super(
+          opaque: true,
+          transitionDuration: const Duration(milliseconds: 360),
+          reverseTransitionDuration: const Duration(milliseconds: 280),
+          pageBuilder: (_, __, ___) => const AppleLyricsPage(),
+          transitionsBuilder: (_, a, __, child) {
+            final t = CurvedAnimation(
+                parent: a,
+                curve: Curves.easeOutCubic,
+                reverseCurve: Curves.easeInCubic);
+            return FadeTransition(
+              opacity: t,
+              child: SlideTransition(
+                position: Tween(begin: const Offset(0, 0.04), end: Offset.zero)
+                    .animate(t),
+                child: child,
+              ),
+            );
+          },
         );
-      },
-    ),
-  );
 }
 
 class AppleLyricsPage extends StatefulWidget {
@@ -52,10 +62,36 @@ class _AppleLyricsPageState extends State<AppleLyricsPage> {
   final StreamController<Duration> _pos =
       StreamController<Duration>.broadcast();
 
+  bool _ready = false;
+  Animation<double>? _routeAnim;
+
   @override
   void initState() {
     super.initState();
     _mp.progressBarState.addListener(_onProgress);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_ready || _routeAnim != null) return;
+    final a = ModalRoute.of(context)?.animation;
+    if (a == null || a.isCompleted) {
+      _ready = true;
+      return;
+    }
+    _routeAnim = a..addStatusListener(_onRouteStatus);
+    // Safety net: never leave the page empty.
+    Future.delayed(const Duration(milliseconds: 600), _markReady);
+  }
+
+  void _onRouteStatus(AnimationStatus s) {
+    if (s == AnimationStatus.completed) _markReady();
+  }
+
+  void _markReady() {
+    if (!mounted || _ready) return;
+    setState(() => _ready = true);
   }
 
   void _onProgress() {
@@ -64,6 +100,7 @@ class _AppleLyricsPageState extends State<AppleLyricsPage> {
 
   @override
   void dispose() {
+    _routeAnim?.removeStatusListener(_onRouteStatus);
     _mp.progressBarState.removeListener(_onProgress);
     _pos.close();
     super.dispose();
@@ -120,7 +157,7 @@ class _AppleLyricsPageState extends State<AppleLyricsPage> {
                 Column(
                   children: [
                     _header(song, art, mq.padding.top),
-                    Expanded(child: _lyrics()),
+                    Expanded(child: _ready ? _lyrics() : const SizedBox.shrink()),
                     _controls(mq.padding.bottom),
                   ],
                 ),

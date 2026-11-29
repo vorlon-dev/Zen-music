@@ -30,6 +30,7 @@ import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_audio_background/just_audio_background.dart' show MediaItem;
 
+import 'package:zenmusic/mobile/widgets/steady_start.dart';
 import 'package:zenmusic/desktop/liquid/glass_panel.dart';
 import 'package:zenmusic/desktop/screens/player/player_page.dart';
 import 'package:zenmusic/desktop/services/settings_manager.dart';
@@ -84,7 +85,9 @@ class _ZenMobileShellState extends State<ZenMobileShell>
   );
 
   late final AnimationController _sheet = AnimationController(
-    vsync: this,
+    // Steady start: the player's heavy first frames don't eat into the
+    // spring, so opening starts whole instead of jumping ahead (Mornye idea).
+    vsync: SteadyStartTicks(this),
     duration: const Duration(milliseconds: 380),
   );
   bool _sheetBuilt = false;

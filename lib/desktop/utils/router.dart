@@ -399,14 +399,35 @@ class MyPageView extends StatefulWidget {
         this.onPageSettled,
         bool? swipeable})
       : swipeable =
-      swipeable ?? (Platform.isAndroid || Platform.isIOS);
+      // Phones no longer swipe between tabs: the dock owns navigation (the
+      // swipe used to drag in the hidden Discover/Settings pages).
+      swipeable ?? false;
 
   @override
   MyPageViewViewState createState() => MyPageViewViewState();
 }
 
-class MyPageViewViewState extends State<MyPageView> {
+class MyPageViewViewState extends State<MyPageView>
+    with SingleTickerProviderStateMixin {
   final PageController controller = PageController(initialPage: 0);
+
+  // Phones: a tab switch JUMPS to the target page and plays a short
+  // fade + rise on it. The old animateToPage slid through every page in
+  // between (building each one lazily = the black frames between tabs, and
+  // Home → Settings dragged Search/Discover/Saved across the screen).
+  late final AnimationController _fx = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 240),
+    value: 1,
+  );
+  double _dir = 1;
+
+  @override
+  void dispose() {
+    _fx.dispose();
+    controller.dispose();
+    super.dispose();
+  }
 
   bool _onScrollNotification(ScrollNotification n) {
     if (!widget.swipeable) return false;
@@ -427,7 +448,13 @@ class MyPageViewViewState extends State<MyPageView> {
   @override
   void didUpdateWidget(covariant MyPageView oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.currentIndex != widget.currentIndex) {
+    if (oldWidget.currentIndex == widget.currentIndex) return;
+    final mobile = Platform.isAndroid || Platform.isIOS;
+    if (mobile && !widget.swipeable) {
+      _dir = widget.currentIndex >= oldWidget.currentIndex ? 1 : -1;
+      if (controller.hasClients) controller.jumpToPage(widget.currentIndex);
+      _fx.forward(from: 0);
+    } else {
       controller.animateToPage(widget.currentIndex,
           duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
     }
@@ -435,7 +462,7 @@ class MyPageViewViewState extends State<MyPageView> {
 
   @override
   Widget build(BuildContext context) {
-    return NotificationListener<ScrollNotification>(
+    final view = NotificationListener<ScrollNotification>(
       onNotification: _onScrollNotification,
       child: PageView(
         scrollDirection: Axis.horizontal,
@@ -445,6 +472,24 @@ class MyPageViewViewState extends State<MyPageView> {
         controller: controller,
         children: widget.children,
       ),
+    );
+    if (!(Platform.isAndroid || Platform.isIOS) || widget.swipeable) {
+      return view;
+    }
+    return AnimatedBuilder(
+      animation: _fx,
+      child: view,
+      builder: (context, child) {
+        final t = Curves.easeOutCubic.transform(_fx.value);
+        if (t >= 1) return child!;
+        return Opacity(
+          opacity: 0.35 + 0.65 * t,
+          child: Transform.translate(
+            offset: Offset(_dir * 22 * (1 - t), 0),
+            child: child,
+          ),
+        );
+      },
     );
   }
 }
