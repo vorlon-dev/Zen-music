@@ -171,12 +171,14 @@ class _AuroraPainter extends CustomPainter {
 
   static const List<double> _alpha = [0.78, 0.70, 0.62, 0.56, 0.48];
 
+  // Deep, muted tones: enough colour for the glass cards to read as glass,
+  // dark enough to still feel like a true dark mode.
   static const List<Color> _darkColors = [
-    Color(0xFF7C5CFF), // electric violet
-    Color(0xFF0FA3C4), // vivid teal
-    Color(0xFFE0559F), // hot rose
-    Color(0xFF4C5EF0), // vivid indigo
-    Color(0xFF27B07A), // emerald
+    Color(0xFF2B3A8C), // deep indigo
+    Color(0xFF0B6E86), // deep teal
+    Color(0xFF7A2E5C), // dim rose
+    Color(0xFF243A6E), // navy
+    Color(0xFF14674A), // dim emerald
   ];
 
   static const List<Color> _lightColors = [
@@ -189,13 +191,7 @@ class _AuroraPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    // Dark mode is plain black — like other apps — with no coloured glow.
-    // (The violet / teal / rose aurora is a light-mode-only effect now.)
-    if (dark) {
-      canvas.drawRect(Offset.zero & size, Paint()..color = Colors.black);
-      return;
-    }
-    final base = const Color(0xFFF4F5FB);
+    final base = dark ? const Color(0xFF05060A) : const Color(0xFFF4F5FB);
     canvas.drawRect(Offset.zero & size, Paint()..color = base);
 
     final colors = dark ? _darkColors : _lightColors;
@@ -207,7 +203,7 @@ class _AuroraPainter extends CustomPainter {
       final cx = w * (0.5 + 0.42 * math.cos(t * _speed[i] * 6 + _phase[i]));
       final cy = h * (0.5 + 0.38 * math.sin(t * _speed[i] * 4.5 + _phase[i] * 1.7));
       final r = math.max(w, h) * _radius[i];
-      final a = (dark ? _alpha[i] : _alpha[i] * 0.9);
+      final a = (dark ? _alpha[i] * 0.75 : _alpha[i] * 0.9);
       final c = colors[i];
       paint.shader = RadialGradient(
         colors: [
@@ -225,7 +221,7 @@ class _AuroraPainter extends CustomPainter {
       final r = math.max(w, h) * 0.46;
       paint.shader = RadialGradient(
         colors: [
-          ac.withValues(alpha: dark ? 0.55 : 0.38),
+          ac.withValues(alpha: dark ? 0.30 : 0.38),
           ac.withValues(alpha: 0.0),
         ],
       ).createShader(Rect.fromCircle(center: Offset(cx, cy), radius: r));

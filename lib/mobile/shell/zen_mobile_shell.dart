@@ -413,6 +413,7 @@ class _ZenMobileShellState extends State<ZenMobileShell>
               entries: _navEntries,
               onSelect: _goBranch,
               onExpand: () => _chromeHidden.value = false,
+              glass: GetIt.I<SettingsManager>().liquidGlass,
             ),
             if (song != null) _buildPlayer(mq, song, c, v),
           ],
@@ -432,8 +433,11 @@ class _ZenMobileShellState extends State<ZenMobileShell>
     final radius = (cap.height / 2) * (1 - _smoothstep(0.55, 1.0, v));
     // Goes dark quickly: the page backdrop may not have painted yet, and a
     // grey slab around the growing artwork looked like a glitch.
-    final surface = Color.lerp(
-        cs.surfaceContainerHigh, cs.surface, _smoothstep(0.0, 0.12, v))!;
+    final glass = GetIt.I<SettingsManager>().liquidGlass;
+    // Frosted glass only at rest; any movement uses a solid, cheap surface.
+    final glassNow = glass && v <= 0.001;
+    final surface =
+        Color.lerp(zenSolid(cs), cs.surface, _smoothstep(0.0, 0.12, v))!;
     // Collapsed circle: the artwork fills it edge to edge, wavy progress on
     // its border. [circleA] is 1 only while collapsed and closed.
     final circleA = (1 - _smoothstep(0.15, 0.7, c)) * (1 - _smoothstep(0.0, 0.2, v));
@@ -461,14 +465,24 @@ class _ZenMobileShellState extends State<ZenMobileShell>
             children: [
               Positioned.fill(
                   key: const ValueKey('surface'),
-                  child: ColoredBox(color: surface)),
+                  // Transparent in the collapsed cookie state: only the cookie shows.
+                  child: glassNow
+                      ? (circleA > 0.5
+                          ? const SizedBox.shrink()
+                          : ZenGlass(
+                              radius: cap.height / 2,
+                              child: const SizedBox.expand()))
+                      : ColoredBox(
+                          color: surface.withValues(alpha: 1 - circleA))),
               if (!_sheetBuilt)
                 const Positioned(
                     key: ValueKey('nopage'), width: 0, height: 0, child: SizedBox())
               else
                 Positioned.fill(
                   key: const ValueKey('page'),
-                  child: OverflowBox(
+                  child: Offstage(
+                    offstage: v <= 0.001,
+                    child: OverflowBox(
                     alignment: Alignment.topCenter,
                     minWidth: size.width,
                     maxWidth: size.width,
@@ -493,6 +507,7 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                       ),
                     ),
                   ),
+                  ),
                 ),
               // Capsule content, on the same surface, fading out as it grows.
               // Collapsed circle artwork sits ABOVE the (pre-warmed) page.
@@ -502,19 +517,9 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                   child: IgnorePointer(
                     child: Opacity(
                       opacity: circleA,
-                      child: Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          if (artUrl != null)
-                            Image.network(artUrl,
-                                fit: BoxFit.cover,
-                                cacheWidth: 168,
-                                errorBuilder: (_, __, ___) =>
-                                    ColoredBox(color: cs.surfaceContainerHighest))
-                          else
-                            ColoredBox(color: cs.surfaceContainerHighest),
-                          ZenWavyRing(color: Colors.white),
-                        ],
+                      child: ZenCircleArt(
+                        url: artUrl,
+                        fallback: cs.surfaceContainerHighest,
                       ),
                     ),
                   ),
@@ -534,7 +539,9 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                   child: IgnorePointer(
                     ignoring: v > 0.05,
                     child: ColoredBox(
-                      color: surface.withValues(alpha: miniA),
+                      color: glassNow
+                          ? Colors.transparent
+                          : surface.withValues(alpha: miniA),
                       child: Opacity(opacity: miniA, child: mini),
                     ),
                   ),

@@ -18,7 +18,11 @@ Future<void> showTrackSheet(BuildContext context, Map song) {
     isScrollControlled: true,
     useSafeArea: true,
     showDragHandle: true,
-    backgroundColor: Theme.of(context).colorScheme.surfaceContainerHigh,
+    backgroundColor: Color.alphaBlend(
+        Theme.of(context).colorScheme.surfaceContainerHigh,
+        Theme.of(context).brightness == Brightness.dark
+            ? const Color(0xFF16181F)
+            : const Color(0xFFF1F2F8)),
     builder: (_) => DraggableScrollableSheet(
       expand: false,
       initialChildSize: 0.62,
