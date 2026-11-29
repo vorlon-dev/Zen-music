@@ -353,8 +353,11 @@ class _ZenMobileShellState extends State<ZenMobileShell>
               return ValueListenableBuilder<MediaItem?>(
                 valueListenable: GetIt.I<MediaPlayer>().currentSongNotifier,
                 builder: (context, currentSong, _) {
+                  // Settings (branch 4): no tabs, no mini player — they belong to
+                  // Home, Discover, Search and Library only.
+                  final showChrome = widget.navigationShell.currentIndex != 4;
                   final hasSong = currentSong != null && !pageAbove;
-                  final reserve = keyboardOpen
+                  final reserve = (keyboardOpen || !showChrome)
                       ? mq.padding.bottom
                       : zenChromeReserve(mq.padding.bottom, hasSong);
                   return Stack(
@@ -367,7 +370,7 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                           child: widget.navigationShell,
                         ),
                       ),
-                      if (!keyboardOpen && !pageAbove)
+                      if (!keyboardOpen && !pageAbove && showChrome)
                         Positioned.fill(
                           child: _buildChrome(mq, currentSong),
                         ),
@@ -451,9 +454,15 @@ class _ZenMobileShellState extends State<ZenMobileShell>
           borderRadius: BorderRadius.circular(radius),
           child: Stack(
             children: [
-              Positioned.fill(child: ColoredBox(color: surface)),
-              if (_sheetBuilt)
+              Positioned.fill(
+                  key: const ValueKey('surface'),
+                  child: ColoredBox(color: surface)),
+              if (!_sheetBuilt)
+                const Positioned(
+                    key: ValueKey('nopage'), width: 0, height: 0, child: SizedBox())
+              else
                 Positioned.fill(
+                  key: const ValueKey('page'),
                   child: OverflowBox(
                     alignment: Alignment.topCenter,
                     minWidth: size.width,
@@ -481,8 +490,12 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                   ),
                 ),
               // Capsule content, on the same surface, fading out as it grows.
-              if (miniA > 0.001)
+              if (miniA <= 0.001)
+                const Positioned(
+                    key: ValueKey('nomini'), width: 0, height: 0, child: SizedBox())
+              else
                 Positioned(
+                  key: const ValueKey('mini'),
                   left: 0,
                   right: 0,
                   top: 0,
@@ -496,8 +509,12 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                   ),
                 ),
               // Grab strip at the top of the open page: drag down to close.
-              if (v > 0.5)
+              if (v <= 0.5)
+                const Positioned(
+                    key: ValueKey('nograb'), width: 0, height: 0, child: SizedBox())
+              else
                 Positioned(
+                  key: const ValueKey('grab'),
                   left: 0,
                   right: 0,
                   top: 0,

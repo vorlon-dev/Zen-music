@@ -100,7 +100,7 @@ flutter:
     - assets/brands/
     - assets/lyrics/
     - assets/player/
-
+    - assets/library_covers/
   fonts:
     - family: Retro Blendy
       fonts:
