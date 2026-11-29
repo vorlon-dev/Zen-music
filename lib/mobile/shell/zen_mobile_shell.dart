@@ -31,6 +31,7 @@ import 'package:go_router/go_router.dart';
 import 'package:just_audio_background/just_audio_background.dart' show MediaItem;
 
 import 'package:zenmusic/mobile/widgets/steady_start.dart';
+import 'package:zenmusic/mobile/shell/zen_chrome.dart';
 import 'package:zenmusic/desktop/liquid/glass_panel.dart';
 import 'package:zenmusic/desktop/screens/player/player_page.dart';
 import 'package:zenmusic/desktop/services/settings_manager.dart';
@@ -66,7 +67,14 @@ class ZenMobileShell extends StatefulWidget {
 }
 
 class _ZenMobileShellState extends State<ZenMobileShell>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
+  // Chrome expansion: 1 = labelled tabs + capsule above, 0 = collapsed row.
+  late final AnimationController _chrome = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 280),
+    value: 1,
+  );
+
   // Only the chrome listens to this; the page below is never rebuilt by it.
   final ValueNotifier<bool> _chromeHidden = ValueNotifier<bool>(false);
 
@@ -117,6 +125,7 @@ class _ZenMobileShellState extends State<ZenMobileShell>
   @override
   void initState() {
     super.initState();
+    _chromeHidden.addListener(_syncChrome);
     // Everything is derived from the sheet VALUE per frame — never from
     // AnimationStatus. animateWith(SpringSimulation) reports `completed`
     // even when it settles on 0 (never `dismissed`), so a status-based
@@ -165,7 +174,9 @@ class _ZenMobileShellState extends State<ZenMobileShell>
   @override
   void dispose() {
     _sheet.dispose();
+    _chromeHidden.removeListener(_syncChrome);
     _chromeHidden.dispose();
+    _chrome.dispose();
     if (ShellOverlaysBus.fullPageAbove.value) {
       ShellOverlaysBus.fullPageAbove.value = false;
     }
@@ -275,6 +286,12 @@ class _ZenMobileShellState extends State<ZenMobileShell>
     );
   }
 
+  void _syncChrome() {
+    _chrome.animateTo(_chromeHidden.value ? 0.0 : 1.0,
+        duration: const Duration(milliseconds: 280),
+        curve: Curves.easeOutCubic);
+  }
+
   bool _onUserScroll(UserScrollNotification n) {
     if (n.metrics.axis != Axis.vertical) return false;
     if (n.metrics.pixels <= 40) {
@@ -336,157 +353,163 @@ class _ZenMobileShellState extends State<ZenMobileShell>
               return ValueListenableBuilder<MediaItem?>(
                 valueListenable: GetIt.I<MediaPlayer>().currentSongNotifier,
                 builder: (context, currentSong, _) {
-                  final miniInset =
-                  (currentSong == null || pageAbove || keyboardOpen) ? 0.0 : 82.0;
-                  final pill = _pillRect(mq);
-                  // 1:1 finger mapping uses the pill-top travel: the sheet's
-                  // top edge moves exactly as many pixels as the finger —
-                  // like the reference.
-                  final travel = mq.size.height; // Mornye: 1:1 over the page height
+                  final hasSong = currentSong != null && !pageAbove;
+                  final reserve = keyboardOpen
+                      ? mq.padding.bottom
+                      : zenChromeReserve(mq.padding.bottom, hasSong);
                   return Stack(
                     children: [
                       Positioned.fill(
                         child: MediaQuery(
                           data: mq.copyWith(
-                            padding: mq.padding.copyWith(
-                              bottom: keyboardOpen
-                                  ? mq.padding.bottom
-                                  : math.max(mq.padding.bottom,
-                                  mq.padding.bottom + _kDockExtent + miniInset),
-                            ),
+                            padding: mq.padding.copyWith(bottom: reserve),
                           ),
                           child: widget.navigationShell,
                         ),
                       ),
-                      // Chrome + sheet. Layer order IS the reference's
-                      // behaviour: the dock sits UNDER the sheet (the growing
-                      // panel slides over it), the mini pill sits ON TOP of
-                      // it (the sheet grows out from behind the pill, which
-                      // fades with the reference's offset*2 curve), and the
-                      // morphing artwork is topmost so it can take over the
-                      // pill's thumbnail 1:1 while it grows.
-                      Positioned.fill(
-                        child: ValueListenableBuilder<bool>(
-                          valueListenable: _chromeHidden,
-                          builder: (context, scrollHidden, _) {
-                            final chromeHidden =
-                                scrollHidden || pageAbove || keyboardOpen;
-                            return Stack(
-                              children: [
-                                // 1) Dock — under the sheet, never moves.
-                                Align(
-                                  alignment: Alignment.bottomCenter,
-                                  child: _chromeSlide(
-                                    chromeHidden,
-                                    _ZenDock(
-                                      currentIndex:
-                                      widget.navigationShell.currentIndex,
-                                      onSelect: _goBranch,
-                                    ),
-                                  ),
-                                ),
-                                // 2) The player sheet — the mini pill's
-                                //    grown-up self. Top edge tracks the
-                                //    finger 1:1 from the pill's own rect.
-                                // 3) Mini player — the sheet's collapsed
-                                //    state. Fades with offset*2 while the
-                                //    sheet grows out from behind it.
-                                //    Rev3.4: the alpha is VALUE-DERIVED —
-                                //    computed in the builder from the sheet
-                                //    value (the pre-SP-76 chrome's proven
-                                //    recipe), not a compositor FadeTransition
-                                //    layer, so a rebuild can never leave the
-                                //    pill stale-invisible over the home page.
-                                //    At rest the controller is idle (zero
-                                //    per-frame cost); in travel only this
-                                //    small strip repaints inside its own
-                                //    RepaintBoundary (cookie spin never
-                                //    dirties the shell stack).
-                                //    Listener pre-warms the sheet on
-                                //    pointer-down: the player page builds
-                                //    while the finger is still down, never
-                                //    mid-drag — the first drag frames are
-                                //    already warm.
-                                if (currentSong != null)
-                                  Align(
-                                    alignment: Alignment.bottomCenter,
-                                    child: _chromeSlide(
-                                      chromeHidden,
-                                      Padding(
-                                        padding: EdgeInsets.only(
-                                          bottom:
-                                          mq.padding.bottom + _kDockExtent,
-                                        ),
-                                        child: Listener(
-                                          onPointerDown: (_) =>
-                                              _preWarmSheet(),
-                                          child: AnimatedBuilder(
-                                            animation: _sheet,
-                                            child: RepaintBoundary(
-                                              child: _buildMiniPill(travel),
-                                            ),
-                                            builder: (context, child) {
-                                              // SP-76 rev3.4: the pill's
-                                              // alpha is computed HERE, at
-                                              // build time, from the sheet
-                                              // value — the same synchronous
-                                              // recipe the pre-SP-76 chrome
-                                              // used (the version that always
-                                              // showed the mini player on
-                                              // this device). A compositor
-                                              // FadeTransition layer could
-                                              // go stale across the rev3.3
-                                              // structural drop/remount; a
-                                              // value-derived Opacity cannot
-                                              // — every rebuild paints
-                                              // exactly offset*2, so the
-                                              // mini player always comes
-                                              // back over the home page at
-                                              // full opacity.
-                                              // SP-76 rev3.3: once the sheet
-                                              // is fully open the mini
-                                              // player is removed
-                                              // STRUCTURALLY — the open
-                                              // player page can never contain
-                                              // it. The gate drops the
-                                              // subtree only once it is
-                                              // already invisible (no pop).
-                                              final v =
-                                              _sheet.value.clamp(0.0, 1.0);
-                                              if (v >= 0.999) {
-                                                return const SizedBox
-                                                    .shrink();
-                                              }
-                                              return Opacity(
-                                                // Fades over the first ~45 % of
-                                                // travel (smooth, no 2x ramp).
-                                                opacity: 1.0,
-                                                child: IgnorePointer(
-                                                  ignoring: v > 0.05,
-                                                  child: child!,
-                                                ),
-                                              );
-                                            },
-                                          ),
-                                        ),
-                                      ),
-                                    ),
-                                  ),
-                                // The player page slides over the mini pill and dock.
-                                if (_sheetBuilt)
-                                  _buildSheet(mq, pill, travel),
-                                // 4) Morphing artwork: pill thumb → page
-                                //    artwork, topmost.
-                              ],
-                            );
-                          },
+                      if (!keyboardOpen && !pageAbove)
+                        Positioned.fill(
+                          child: _buildChrome(mq, currentSong),
                         ),
-                      ),
                     ],
                   );
                 },
               );
             },
+          ),
+        ),
+      ),
+    );
+  }
+
+  // ── Combined chrome: tabs + capsule + player page in one component ──────
+
+  static const List<ZenNavEntry> _navEntries = [
+    ZenNavEntry(0, 'Home', Icons.home_outlined, Icons.home_rounded),
+    ZenNavEntry(2, 'Discover', Icons.explore_outlined, Icons.explore_rounded),
+    ZenNavEntry(
+        3, 'Library', Icons.library_music_outlined, Icons.library_music_rounded),
+  ];
+
+  Widget _buildChrome(MediaQueryData mq, MediaItem? song) {
+    final size = mq.size;
+    final inset = mq.padding.bottom;
+    return AnimatedBuilder(
+      animation: Listenable.merge([_chrome, _sheet]),
+      builder: (context, _) {
+        // With nothing playing there is no capsule: tabs stay expanded.
+        final c = song == null
+            ? 1.0
+            : Curves.easeOutCubic.transform(_chrome.value.clamp(0.0, 1.0));
+        final v = _sheet.value.clamp(0.0, 1.0);
+        return Stack(
+          children: [
+            ZenNavLayer(
+              size: size,
+              inset: inset,
+              c: c,
+              currentBranch: widget.navigationShell.currentIndex,
+              entries: _navEntries,
+              searchBranch: 1,
+              onSelect: _goBranch,
+            ),
+            if (song != null) _buildPlayer(mq, song, c, v),
+          ],
+        );
+      },
+    );
+  }
+
+  /// The capsule and the player page: one rectangle, one value.
+  Widget _buildPlayer(MediaQueryData mq, MediaItem song, double c, double v) {
+    final cs = Theme.of(context).colorScheme;
+    final size = mq.size;
+    final cap = zenCapsuleRect(size, mq.padding.bottom, c);
+    final travel = math.max(cap.top, 220.0);
+    final screen = Offset.zero & size;
+    final rect = Rect.lerp(cap, screen, v)!;
+    final radius = (cap.height / 2) * (1 - _smoothstep(0.55, 1.0, v));
+    final surface = Color.lerp(
+        cs.surfaceContainerHigh, cs.surface, _smoothstep(0.0, 0.35, v))!;
+    // The capsule's content fades out over the first part of the travel.
+    final miniA = 1 - _smoothstep(0.0, 0.28, v);
+
+    final mini = ZenMiniBar(
+      song: song,
+      width: rect.width,
+      onTap: _openSheet,
+      onDragUpdate: (d) => _dragSheet(d, travel),
+      onDragEnd: (d) => _endDragSheet(d, travel),
+      onDragCancel: _settleSheet,
+    );
+
+    return Positioned.fromRect(
+      rect: rect,
+      child: Listener(
+        onPointerDown: (_) => _preWarmSheet(),
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(radius),
+          child: Stack(
+            children: [
+              Positioned.fill(child: ColoredBox(color: surface)),
+              if (_sheetBuilt)
+                Positioned.fill(
+                  child: OverflowBox(
+                    alignment: Alignment.topCenter,
+                    minWidth: size.width,
+                    maxWidth: size.width,
+                    minHeight: size.height,
+                    maxHeight: size.height,
+                    child: IgnorePointer(
+                      ignoring: v < 0.98,
+                      child: Material(
+                        type: MaterialType.transparency,
+                        child: RepaintBoundary(
+                          child: PlayerPage(
+                            onClose: _closeSheet,
+                            artKey: _pageArtKey,
+                            sheetOffset: _sheet,
+                            bodyDragSink: PlayerBodyDragSink(
+                              update: (d) => _dragSheet(d, travel),
+                              end: (d) => _endDragSheet(d, travel),
+                              cancel: _settleSheet,
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              // Capsule content, on the same surface, fading out as it grows.
+              if (miniA > 0.001)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: 0,
+                  height: cap.height,
+                  child: IgnorePointer(
+                    ignoring: v > 0.05,
+                    child: ColoredBox(
+                      color: surface.withValues(alpha: miniA),
+                      child: Opacity(opacity: miniA, child: mini),
+                    ),
+                  ),
+                ),
+              // Grab strip at the top of the open page: drag down to close.
+              if (v > 0.5)
+                Positioned(
+                  left: 0,
+                  right: 0,
+                  top: 0,
+                  height: 96,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.translucent,
+                    onVerticalDragUpdate: (d) => _dragSheet(d, travel),
+                    onVerticalDragEnd: (d) => _endDragSheet(d, travel),
+                    onVerticalDragCancel: _settleSheet,
+                  ),
+                ),
+            ],
           ),
         ),
       ),
