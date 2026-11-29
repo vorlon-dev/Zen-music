@@ -38,7 +38,8 @@ import 'package:zenmusic/desktop/services/media_player.dart';
 import 'package:zenmusic/desktop/services/shell_overlays_bus.dart';
 import 'package:zenmusic/desktop/utils/song_thumbnail.dart';
 
-const List<int> kZenMobileBranchOrder = [0, 1, 2, 3, 4];
+// Settings (branch 4) lives behind the Home header's gear, not in the dock.
+const List<int> kZenMobileBranchOrder = [0, 1, 2, 3];
 const int _kDiscoverBranch = 2; // Home, Search, Discover, Saved, Settings
 
 // ── Dock geometry ───────────────────────────────────────────────────────────
