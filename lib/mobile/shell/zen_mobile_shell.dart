@@ -430,10 +430,17 @@ class _ZenMobileShellState extends State<ZenMobileShell>
     final screen = Offset.zero & size;
     final rect = Rect.lerp(cap, screen, v)!;
     final radius = (cap.height / 2) * (1 - _smoothstep(0.55, 1.0, v));
+    // Goes dark quickly: the page backdrop may not have painted yet, and a
+    // grey slab around the growing artwork looked like a glitch.
     final surface = Color.lerp(
-        cs.surfaceContainerHigh, cs.surface, _smoothstep(0.0, 0.35, v))!;
-    // The capsule's content fades out over the first part of the travel.
-    final miniA = 1 - _smoothstep(0.0, 0.28, v);
+        cs.surfaceContainerHigh, cs.surface, _smoothstep(0.0, 0.12, v))!;
+    // Collapsed circle: the artwork fills it edge to edge, wavy progress on
+    // its border. [circleA] is 1 only while collapsed and closed.
+    final circleA = (1 - _smoothstep(0.15, 0.7, c)) * (1 - _smoothstep(0.0, 0.2, v));
+    final artUrl = zenArtUrl(song);
+    // The capsule's content fades out over the first part of the travel (and
+    // is replaced by the circle artwork while collapsed).
+    final miniA = (1 - _smoothstep(0.0, 0.28, v)) * _smoothstep(0.2, 0.75, c);
 
     final mini = ZenMiniBar(
       song: song,
@@ -488,6 +495,30 @@ class _ZenMobileShellState extends State<ZenMobileShell>
                   ),
                 ),
               // Capsule content, on the same surface, fading out as it grows.
+              // Collapsed circle artwork sits ABOVE the (pre-warmed) page.
+              if (circleA > 0.001)
+                Positioned.fill(
+                  key: const ValueKey('circle'),
+                  child: IgnorePointer(
+                    child: Opacity(
+                      opacity: circleA,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          if (artUrl != null)
+                            Image.network(artUrl,
+                                fit: BoxFit.cover,
+                                cacheWidth: 168,
+                                errorBuilder: (_, __, ___) =>
+                                    ColoredBox(color: cs.surfaceContainerHighest))
+                          else
+                            ColoredBox(color: cs.surfaceContainerHighest),
+                          ZenWavyRing(color: Colors.white),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
               // Stay mounted until fully open: removing the capsule while the
               // finger is still dragging it would orphan the drag (stuck sheet).
               if (v >= 0.999)

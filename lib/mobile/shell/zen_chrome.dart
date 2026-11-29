@@ -233,21 +233,11 @@ class ZenMiniBar extends StatelessWidget {
   final GestureDragEndCallback onDragEnd;
   final GestureDragCancelCallback onDragCancel;
 
-  static String? _art(MediaItem s) {
-    final u = s.artUri?.toString();
-    if (u != null && u.isNotEmpty) return u;
-    final t = s.extras?['thumbnails'];
-    if (t is List && t.isNotEmpty && t.last is Map) {
-      return (t.last as Map)['url']?.toString();
-    }
-    return null;
-  }
-
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final mp = GetIt.I<MediaPlayer>();
-    final art = _art(song);
+    final art = zenArtUrl(song);
     final h = math.min(64.0, kChromeCircle + (width > 330 ? 8 : 0));
     final showNext = width > 300; // text/transport clip away in the circle
     return GestureDetector(
@@ -336,4 +326,95 @@ class ZenMiniBar extends StatelessWidget {
       ),
     );
   }
+}
+
+
+/// Artwork URL of [s] (cover first, then the largest thumbnail).
+String? zenArtUrl(MediaItem s) {
+  final u = s.artUri?.toString();
+  if (u != null && u.isNotEmpty) return u;
+  final t = s.extras?['thumbnails'];
+  if (t is List && t.isNotEmpty && t.last is Map) {
+    return (t.last as Map)['url']?.toString();
+  }
+  return null;
+}
+
+/// Material 3 style WAVY circular progress, drawn on the circle's border:
+/// a wavy track with a brighter wavy arc for the played part. Only this small
+/// layer repaints with playback progress.
+class ZenWavyRing extends StatelessWidget {
+  const ZenWavyRing({super.key, required this.color});
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final mp = GetIt.I<MediaPlayer>();
+    return RepaintBoundary(
+      child: ValueListenableBuilder<ProgressBarState>(
+        valueListenable: mp.progressBarState,
+        builder: (context, p, _) {
+          final total = p.total.inMilliseconds;
+          final f = total <= 0
+              ? 0.0
+              : (p.current.inMilliseconds / total).clamp(0.0, 1.0);
+          return CustomPaint(
+            painter: _WavyRingPainter(progress: f, color: color),
+            size: Size.infinite,
+          );
+        },
+      ),
+    );
+  }
+}
+
+class _WavyRingPainter extends CustomPainter {
+  _WavyRingPainter({required this.progress, required this.color});
+  final double progress;
+  final Color color;
+
+  static const int _waves = 12;
+  static const double _stroke = 3.4;
+  static const double _amp = 1.7;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final c = size.center(Offset.zero);
+    final r = size.shortestSide / 2 - _stroke - _amp;
+    const steps = 180;
+    final path = Path();
+    for (var i = 0; i <= steps; i++) {
+      final t = i / steps;
+      final a = -math.pi / 2 + t * 2 * math.pi; // start at 12 o'clock
+      final rr = r + _amp * math.sin(t * 2 * math.pi * _waves);
+      final pt = Offset(c.dx + rr * math.cos(a), c.dy + rr * math.sin(a));
+      if (i == 0) {
+        path.moveTo(pt.dx, pt.dy);
+      } else {
+        path.lineTo(pt.dx, pt.dy);
+      }
+    }
+    final track = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = _stroke
+      ..strokeCap = StrokeCap.round
+      ..color = Colors.black.withValues(alpha: 0.40);
+    canvas.drawPath(path, track);
+    if (progress > 0.002) {
+      final metric = path.computeMetrics().first;
+      final arc = metric.extractPath(0, metric.length * progress);
+      canvas.drawPath(
+        arc,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = _stroke
+          ..strokeCap = StrokeCap.round
+          ..color = color,
+      );
+    }
+  }
+
+  @override
+  bool shouldRepaint(_WavyRingPainter old) =>
+      old.progress != progress || old.color != color;
 }
