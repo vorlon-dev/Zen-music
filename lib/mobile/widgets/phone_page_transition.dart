@@ -26,9 +26,13 @@ class _ArrivingFade extends Curve {
 class ZenPhonePageTransitionsBuilder extends PageTransitionsBuilder {
   const ZenPhonePageTransitionsBuilder();
 
-  static const double _enterShift = 1 / 3;
+  static const double _enterShift = 0.45;
   static const double _coveredShift = 0.25;
   static const double _scrim = 0.32;
+  static const double _arriveTurn = 0.75; // rad, ~43° at the start
+  static const double _coveredTurn = -0.35; // rad
+
+  static Matrix4 _perspective() => Matrix4.identity()..setEntry(3, 2, 0.0012);
 
   static final Animatable<Offset> _slideIn =
       Tween<Offset>(begin: const Offset(_enterShift, 0), end: Offset.zero)
@@ -65,9 +69,21 @@ class ZenPhonePageTransitionsBuilder extends PageTransitionsBuilder {
         return Stack(
           fit: StackFit.passthrough,
           children: [
-            SlideTransition(
-              position: secondaryAnimation.drive(_aside),
+            AnimatedBuilder(
+              animation: secondaryAnimation,
               child: c,
+              builder: (context, cc) {
+                final t = _kStandard.transform(secondaryAnimation.value);
+                return Transform(
+                  alignment: Alignment.centerRight,
+                  transform: _perspective()
+                    ..rotateY(t * _coveredTurn),
+                  child: FractionalTranslation(
+                    translation: Offset(-_coveredShift * t, 0),
+                    child: cc,
+                  ),
+                );
+              },
             ),
             Positioned.fill(
               child: IgnorePointer(
@@ -99,12 +115,26 @@ class ZenPhonePageTransitionsBuilder extends PageTransitionsBuilder {
           : ColoredBox(color: backing, child: c),
     );
     // This page arriving.
-    return SlideTransition(
-      position: animation.drive(_slideIn),
+    // "Page" effect: the new page swings in around its left edge with
+    // perspective, like a page being turned, while fading to solid.
+    return AnimatedBuilder(
+      animation: animation,
       child: FadeTransition(
         opacity: animation.drive(_solid),
         child: RepaintBoundary(child: backed),
       ),
+      builder: (context, c) {
+        final t = _kStandard.transform(animation.value);
+        return Transform(
+          alignment: Alignment.centerLeft,
+          transform: _perspective()
+            ..rotateY((1 - t) * _arriveTurn),
+          child: FractionalTranslation(
+            translation: Offset((1 - t) * _enterShift, 0),
+            child: c,
+          ),
+        );
+      },
     );
   }
 }
