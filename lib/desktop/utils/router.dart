@@ -452,7 +452,6 @@ class MyPageViewViewState extends State<MyPageView>
     final mobile = Platform.isAndroid || Platform.isIOS;
     if (mobile && !widget.swipeable) {
       _dir = widget.currentIndex >= oldWidget.currentIndex ? 1 : -1;
-      if (controller.hasClients) controller.jumpToPage(widget.currentIndex);
       _fx.forward(from: 0);
     } else {
       controller.animateToPage(widget.currentIndex,
@@ -462,6 +461,30 @@ class MyPageViewViewState extends State<MyPageView>
 
   @override
   Widget build(BuildContext context) {
+    if ((Platform.isAndroid || Platform.isIOS) && !widget.swipeable) {
+      // Phones: an IndexedStack shows ONLY the selected tab (the same thing
+      // go_router's default container does) — no PageView position to get
+      // out of sync, and hidden tabs keep their state and stop painting.
+      return AnimatedBuilder(
+        animation: _fx,
+        child: IndexedStack(
+          index: widget.currentIndex,
+          sizing: StackFit.expand,
+          children: widget.children,
+        ),
+        builder: (context, child) {
+          final t = Curves.easeOutCubic.transform(_fx.value);
+          if (t >= 1) return child!;
+          return Opacity(
+            opacity: 0.35 + 0.65 * t,
+            child: Transform.translate(
+              offset: Offset(_dir * 22 * (1 - t), 0),
+              child: child,
+            ),
+          );
+        },
+      );
+    }
     final view = NotificationListener<ScrollNotification>(
       onNotification: _onScrollNotification,
       child: PageView(
@@ -473,23 +496,6 @@ class MyPageViewViewState extends State<MyPageView>
         children: widget.children,
       ),
     );
-    if (!(Platform.isAndroid || Platform.isIOS) || widget.swipeable) {
-      return view;
-    }
-    return AnimatedBuilder(
-      animation: _fx,
-      child: view,
-      builder: (context, child) {
-        final t = Curves.easeOutCubic.transform(_fx.value);
-        if (t >= 1) return child!;
-        return Opacity(
-          opacity: 0.35 + 0.65 * t,
-          child: Transform.translate(
-            offset: Offset(_dir * 22 * (1 - t), 0),
-            child: child,
-          ),
-        );
-      },
-    );
+    return view;
   }
 }
