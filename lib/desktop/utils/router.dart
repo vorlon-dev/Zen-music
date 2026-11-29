@@ -45,6 +45,7 @@ import 'package:zenmusic/mobile/home/echo_home_page.dart';
 import 'package:zenmusic/desktop/spotify/spotify_login_page.dart';
 import 'package:zenmusic/desktop/utils/expressive_motion.dart';
 import 'package:zenmusic/desktop/ytmusic/ytm_login_page.dart';
+import 'package:zenmusic/mobile/widgets/defer_until_settled.dart';
 
 
 final router = GoRouter(
@@ -353,31 +354,38 @@ List<StatefulShellBranch> branches = [
         routes: [
           GoRoute(
             path: 'player',
-            builder: (context, state) => const PlayerSettingsPage(),
+            builder: (context, state) =>
+                DeferUntilSettled(builder: (_) => const PlayerSettingsPage()),
           ),
           GoRoute(
             path: 'player/equalizer',
-            builder: (context, state) => const EqualizerPage(),
+            builder: (context, state) =>
+                DeferUntilSettled(builder: (_) => const EqualizerPage()),
           ),
           GoRoute(
             path: 'appearance',
-            builder: (context, state) => const AppearancePage(),
+            builder: (context, state) =>
+                DeferUntilSettled(builder: (_) => const AppearancePage()),
           ),
           GoRoute(
             path: 'services/ytmusic',
-            builder: (context, state) => const YTMusicPage(),
+            builder: (context, state) =>
+                DeferUntilSettled(builder: (_) => const YTMusicPage()),
           ),
           GoRoute(
             path: 'backup_storage',
-            builder: (context, state) => const BackupStoragePage(),
+            builder: (context, state) =>
+                DeferUntilSettled(builder: (_) => const BackupStoragePage()),
           ),
           GoRoute(
             path: 'privacy',
-            builder: (context, state) => const PrivacyPage(),
+            builder: (context, state) =>
+                DeferUntilSettled(builder: (_) => const PrivacyPage()),
           ),
           GoRoute(
             path: 'about',
-            builder: (context, state) => const AboutPage(),
+            builder: (context, state) =>
+                DeferUntilSettled(builder: (_) => const AboutPage()),
           ),
         ],
       ),
