@@ -46,6 +46,7 @@ import 'package:zenmusic/desktop/spotify/spotify_login_page.dart';
 import 'package:zenmusic/desktop/utils/expressive_motion.dart';
 import 'package:zenmusic/desktop/ytmusic/ytm_login_page.dart';
 import 'package:zenmusic/mobile/widgets/defer_until_settled.dart';
+import 'package:zenmusic/mobile/widgets/phone_page_transition.dart';
 
 
 final router = GoRouter(
@@ -151,8 +152,8 @@ final router = GoRouter(
         ),
         GoRoute(
           path: '/logo',
-          builder: (context, state) =>
-              DeferUntilSettled(builder: (_) => const LogoPage()),
+          pageBuilder: (context, state) => zenPhonePage(
+              state, DeferUntilSettled(builder: (_) => const LogoPage())),
         ),
         GoRoute(
           path: '/browse',
@@ -355,38 +356,38 @@ List<StatefulShellBranch> branches = [
         routes: [
           GoRoute(
             path: 'player',
-            builder: (context, state) =>
-                DeferUntilSettled(builder: (_) => const PlayerSettingsPage()),
+            pageBuilder: (context, state) => zenPhonePage(
+                state, DeferUntilSettled(builder: (_) => const PlayerSettingsPage())),
           ),
           GoRoute(
             path: 'player/equalizer',
-            builder: (context, state) =>
-                DeferUntilSettled(builder: (_) => const EqualizerPage()),
+            pageBuilder: (context, state) => zenPhonePage(
+                state, DeferUntilSettled(builder: (_) => const EqualizerPage())),
           ),
           GoRoute(
             path: 'appearance',
-            builder: (context, state) =>
-                DeferUntilSettled(builder: (_) => const AppearancePage()),
+            pageBuilder: (context, state) => zenPhonePage(
+                state, DeferUntilSettled(builder: (_) => const AppearancePage())),
           ),
           GoRoute(
             path: 'services/ytmusic',
-            builder: (context, state) =>
-                DeferUntilSettled(builder: (_) => const YTMusicPage()),
+            pageBuilder: (context, state) => zenPhonePage(
+                state, DeferUntilSettled(builder: (_) => const YTMusicPage())),
           ),
           GoRoute(
             path: 'backup_storage',
-            builder: (context, state) =>
-                DeferUntilSettled(builder: (_) => const BackupStoragePage()),
+            pageBuilder: (context, state) => zenPhonePage(
+                state, DeferUntilSettled(builder: (_) => const BackupStoragePage())),
           ),
           GoRoute(
             path: 'privacy',
-            builder: (context, state) =>
-                DeferUntilSettled(builder: (_) => const PrivacyPage()),
+            pageBuilder: (context, state) => zenPhonePage(
+                state, DeferUntilSettled(builder: (_) => const PrivacyPage())),
           ),
           GoRoute(
             path: 'about',
-            builder: (context, state) =>
-                DeferUntilSettled(builder: (_) => const AboutPage()),
+            pageBuilder: (context, state) => zenPhonePage(
+                state, DeferUntilSettled(builder: (_) => const AboutPage())),
           ),
         ],
       ),

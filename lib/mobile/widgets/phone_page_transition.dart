@@ -6,7 +6,10 @@
 // way in (solid before it lands, so two pages are never read through each
 // other for long), and the page it covers moves aside under a light scrim.
 
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 const Cubic _kStandard = Cubic(0.2, 0.0, 0.0, 1.0); // M3 "standard" easing
 
@@ -59,76 +62,69 @@ class ZenPhonePageTransitionsBuilder extends PageTransitionsBuilder {
     Animation<double> animation,
     Animation<double> secondaryAnimation,
     Widget child,
+  ) =>
+      build(context, animation, secondaryAnimation, child);
+
+  /// The "Page" push used by every phone route. Public so go_router pages
+  /// (CustomTransitionPage) can use the exact same motion.
+  static Widget build(
+    BuildContext context,
+    Animation<double> animation,
+    Animation<double> secondaryAnimation,
+    Widget child,
   ) {
-    // This page as the one being covered by a newer page.
+    // Page being covered: cached as one texture (RepaintBoundary) so the
+    // GPU just transforms it each frame instead of re-rasterising rows.
     final covered = AnimatedBuilder(
       animation: secondaryAnimation,
-      child: child,
+      child: RepaintBoundary(child: child),
       builder: (context, c) {
         if (secondaryAnimation.isDismissed) return c!;
+        final t = _kStandard.transform(secondaryAnimation.value);
         return Stack(
           fit: StackFit.passthrough,
           children: [
-            AnimatedBuilder(
-              animation: secondaryAnimation,
-              child: c,
-              builder: (context, cc) {
-                final t = _kStandard.transform(secondaryAnimation.value);
-                return Transform(
-                  alignment: Alignment.centerRight,
-                  transform: _perspective()
-                    ..rotateY(t * _coveredTurn),
-                  child: FractionalTranslation(
-                    translation: Offset(-_coveredShift * t, 0),
-                    child: cc,
-                  ),
-                );
-              },
+            Transform(
+              alignment: Alignment.centerRight,
+              transform: _perspective()..rotateY(t * _coveredTurn),
+              child: FractionalTranslation(
+                translation: Offset(-_coveredShift * t, 0),
+                child: c,
+              ),
             ),
             Positioned.fill(
               child: IgnorePointer(
                 child: ColoredBox(
-                  color: Colors.black.withValues(
-                      alpha: _scrimAlpha.evaluate(secondaryAnimation)),
-                ),
+                    color: Colors.black.withValues(alpha: _scrim * t)),
               ),
             ),
           ],
         );
       },
     );
-    // Translucent themes (Liquid) paint pages on a see-through scaffold, so
-    // the page being covered would show through the arriving one. Back the
-    // arriving page with an opaque colour while it moves; once it has landed
-    // the backing is dropped and the themed backdrop shows again.
-    final scaffold = Theme.of(context).scaffoldBackgroundColor;
+    // Opaque backing while moving (translucent themes would otherwise show
+    // the covered page through). Opaque ⇒ no fade / saveLayer needed.
+    final theme = Theme.of(context);
+    final scaffold = theme.scaffoldBackgroundColor;
     final backing = scaffold.a >= 0.999
         ? scaffold
-        : (Theme.of(context).brightness == Brightness.dark
+        : (theme.brightness == Brightness.dark
             ? const Color(0xFF05060A)
             : const Color(0xFFF4F5FB));
     final backed = AnimatedBuilder(
       animation: animation,
-      child: covered,
-      builder: (context, c) => animation.isCompleted
-          ? c!
-          : ColoredBox(color: backing, child: c),
+      child: RepaintBoundary(child: covered),
+      builder: (context, c) =>
+          animation.isCompleted ? c! : ColoredBox(color: backing, child: c),
     );
-    // This page arriving.
-    // "Page" effect: the new page swings in around its left edge with
-    // perspective, like a page being turned, while fading to solid.
     return AnimatedBuilder(
       animation: animation,
-      child: FadeTransition(
-        opacity: animation.drive(_solid),
-        child: RepaintBoundary(child: backed),
-      ),
+      child: backed,
       builder: (context, c) {
         final t = _kStandard.transform(animation.value);
         return Transform(
           alignment: Alignment.centerLeft,
-          transform: _perspective()
-            ..rotateY((1 - t) * _arriveTurn),
+          transform: _perspective()..rotateY((1 - t) * _arriveTurn),
           child: FractionalTranslation(
             translation: Offset((1 - t) * _enterShift, 0),
             child: c,
@@ -138,6 +134,20 @@ class ZenPhonePageTransitionsBuilder extends PageTransitionsBuilder {
     );
   }
 }
+
+/// go_router page with the same phone push (use for every pushed route).
+CustomTransitionPage<T> zenPhonePage<T>(GoRouterState state, Widget child) =>
+    CustomTransitionPage<T>(
+      key: state.pageKey,
+      child: child,
+      transitionDuration: const Duration(milliseconds: 340),
+      reverseTransitionDuration: const Duration(milliseconds: 300),
+      transitionsBuilder: (context, animation, secondary, child) =>
+          (Platform.isAndroid || Platform.isIOS)
+              ? ZenPhonePageTransitionsBuilder.build(
+                  context, animation, secondary, child)
+              : FadeTransition(opacity: animation, child: child),
+    );
 
 /// Phones get the Mornye-style push; other platforms keep Material's default.
 PageTransitionsTheme zenPageTransitionsTheme() => const PageTransitionsTheme(
