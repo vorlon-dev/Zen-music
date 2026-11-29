@@ -73,6 +73,18 @@ class ZenLiquidTheme {
         backgroundColor: Colors.white.withValues(alpha: 0.72),
         surfaceTintColor: Colors.transparent,
       ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: Color(0xFFF1F2F8),
+        modalBackgroundColor: Color(0xFFF1F2F8),
+        surfaceTintColor: Colors.transparent,
+        showDragHandle: true,
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+      ),
+      popupMenuTheme: const PopupMenuThemeData(
+        color: Color(0xFFF1F2F8),
+        surfaceTintColor: Colors.transparent,
+      ),
       pageTransitionsTheme: zenPageTransitionsTheme(),
     );
   }
@@ -143,6 +155,18 @@ class ZenLiquidTheme {
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: Colors.black.withValues(alpha: 0.62),
+        surfaceTintColor: Colors.transparent,
+      ),
+      bottomSheetTheme: const BottomSheetThemeData(
+        backgroundColor: Color(0xFF16181F),
+        modalBackgroundColor: Color(0xFF16181F),
+        surfaceTintColor: Colors.transparent,
+        showDragHandle: true,
+        shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+      ),
+      popupMenuTheme: const PopupMenuThemeData(
+        color: Color(0xFF16181F),
         surfaceTintColor: Colors.transparent,
       ),
       pageTransitionsTheme: zenPageTransitionsTheme(),

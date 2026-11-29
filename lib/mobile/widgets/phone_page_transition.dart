@@ -81,12 +81,29 @@ class ZenPhonePageTransitionsBuilder extends PageTransitionsBuilder {
         );
       },
     );
+    // Translucent themes (Liquid) paint pages on a see-through scaffold, so
+    // the page being covered would show through the arriving one. Back the
+    // arriving page with an opaque colour while it moves; once it has landed
+    // the backing is dropped and the themed backdrop shows again.
+    final scaffold = Theme.of(context).scaffoldBackgroundColor;
+    final backing = scaffold.a >= 0.999
+        ? scaffold
+        : (Theme.of(context).brightness == Brightness.dark
+            ? const Color(0xFF05060A)
+            : const Color(0xFFF4F5FB));
+    final backed = AnimatedBuilder(
+      animation: animation,
+      child: covered,
+      builder: (context, c) => animation.isCompleted
+          ? c!
+          : ColoredBox(color: backing, child: c),
+    );
     // This page arriving.
     return SlideTransition(
       position: animation.drive(_slideIn),
       child: FadeTransition(
         opacity: animation.drive(_solid),
-        child: RepaintBoundary(child: covered),
+        child: RepaintBoundary(child: backed),
       ),
     );
   }
