@@ -389,6 +389,7 @@ class _ZenMobileShellState extends State<ZenMobileShell>
 
   static const List<ZenNavEntry> _navEntries = [
     ZenNavEntry(0, 'Home', Icons.home_outlined, Icons.home_rounded),
+    ZenNavEntry(1, 'Search', Icons.search_rounded, Icons.search_rounded),
     ZenNavEntry(
         3, 'Library', Icons.library_music_outlined, Icons.library_music_rounded),
   ];
@@ -410,8 +411,8 @@ class _ZenMobileShellState extends State<ZenMobileShell>
               c: c,
               currentBranch: widget.navigationShell.currentIndex,
               entries: _navEntries,
-              searchBranch: 1,
               onSelect: _goBranch,
+              onExpand: () => _chromeHidden.value = false,
             ),
             if (song != null) _buildPlayer(mq, song, c, v),
           ],

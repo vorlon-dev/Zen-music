@@ -35,10 +35,11 @@ const double kChromeBottom = 10;
 /// 1 expanded) on a screen of [size] with bottom safe inset [inset].
 Rect zenCapsuleRect(Size size, double inset, double c) {
   final b = inset + kChromeBottom;
+  // Collapsed: the player is a circle on the right, opposite the nav circle.
   final collapsed = Rect.fromLTRB(
-    kChromeSide + kChromeCircle + kChromeGap,
+    size.width - kChromeSide - kChromeCircle,
     size.height - b - kChromeCircle,
-    size.width - kChromeSide - kChromeCircle - kChromeGap,
+    size.width - kChromeSide,
     size.height - b,
   );
   final expanded = Rect.fromLTRB(
@@ -71,17 +72,19 @@ class ZenNavLayer extends StatelessWidget {
     required this.c,
     required this.currentBranch,
     required this.entries,
-    required this.searchBranch,
     required this.onSelect,
+    required this.onExpand,
   });
 
   final Size size;
   final double inset;
   final double c;
   final int currentBranch;
-  final List<ZenNavEntry> entries; // Home, Discover, Library
-  final int searchBranch;
+  final List<ZenNavEntry> entries; // Home, Search, Library
   final ValueChanged<int> onSelect;
+
+  /// Tapping the collapsed circle brings the full tab pill back.
+  final VoidCallback onExpand;
 
   @override
   Widget build(BuildContext context) {
@@ -104,14 +107,15 @@ class ZenNavLayer extends StatelessWidget {
           ),
         );
 
-    final home = entries.first;
+    final current = entries.firstWhere((e) => e.branch == currentBranch,
+        orElse: () => entries.first);
     return Stack(
       children: [
         // Expanded: labelled tab pill.
         if (c > 0.01)
           Positioned(
             left: kChromeSide,
-            right: kChromeSide + kChromeCircle + kChromeGap,
+            right: kChromeSide,
             bottom: b,
             height: kChromeNavHeight,
             child: IgnorePointer(
@@ -142,7 +146,7 @@ class ZenNavLayer extends StatelessWidget {
               ),
             ),
           ),
-        // Collapsed: Home circle.
+        // Collapsed: ONE circle for the whole nav group (shows the current tab).
         if (c < 0.99)
           Positioned(
             left: kChromeSide,
@@ -152,23 +156,13 @@ class ZenNavLayer extends StatelessWidget {
               child: Opacity(
                 opacity: 1 - c,
                 child: circle(
-                  currentBranch == home.branch ? home.activeIcon : home.icon,
-                  currentBranch == home.branch,
-                  () => onSelect(home.branch),
+                  current.activeIcon,
+                  false,
+                  onExpand,
                 ),
               ),
             ),
           ),
-        // Search circle — always there.
-        Positioned(
-          right: kChromeSide,
-          bottom: b,
-          child: circle(
-            Icons.search_rounded,
-            currentBranch == searchBranch,
-            () => onSelect(searchBranch),
-          ),
-        ),
       ],
     );
   }
@@ -255,7 +249,7 @@ class ZenMiniBar extends StatelessWidget {
     final mp = GetIt.I<MediaPlayer>();
     final art = _art(song);
     final h = math.min(64.0, kChromeCircle + (width > 330 ? 8 : 0));
-    final showNext = width > 300;
+    final showNext = width > 300; // text/transport clip away in the circle
     return GestureDetector(
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
@@ -265,8 +259,15 @@ class ZenMiniBar extends StatelessWidget {
       child: SizedBox(
         height: h,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(10, 0, 8, 0),
-          child: Row(
+          padding: EdgeInsets.fromLTRB(
+              6 + 4 * ((width - 56) / 100).clamp(0.0, 1.0), 0, 8, 0),
+          child: OverflowBox(
+            alignment: Alignment.centerLeft,
+            minWidth: 0,
+            maxWidth: math.max(width, 320),
+            child: SizedBox(
+            width: math.max(width, 320),
+            child: Row(
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(10),
@@ -328,6 +329,8 @@ class ZenMiniBar extends StatelessWidget {
                   color: cs.onSurface,
                 ),
             ],
+          ),
+          ),
           ),
         ),
       ),
