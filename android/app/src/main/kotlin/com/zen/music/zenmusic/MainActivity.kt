@@ -179,7 +179,20 @@ class MainActivity : AudioServiceActivity() {
                         }
                     }
                     audioReceiver = receiver
-                    applicationContext.registerReceiver(receiver, filter)
+                    // Android 14+ (targetSdk 34+) throws SecurityException when a
+                    // context-registered receiver listens for non-protected
+                    // broadcasts without an explicit export flag. These are
+                    // system broadcasts, so RECEIVER_EXPORTED is required to
+                    // receive them. Never let this take the app down.
+                    try {
+                        ContextCompat.registerReceiver(
+                            applicationContext, receiver, filter,
+                            ContextCompat.RECEIVER_EXPORTED,
+                        )
+                    } catch (t: Throwable) {
+                        Log.w("ZenAudio", "audio device receiver failed", t)
+                        audioReceiver = null
+                    }
                 }
 
                 override fun onCancel(args: Any?) {
@@ -924,9 +937,16 @@ class MainActivity : AudioServiceActivity() {
                         }
                     }
                     volumeReceiver = receiver
-                    applicationContext.registerReceiver(
-                        receiver, IntentFilter("android.media.VOLUME_CHANGED_ACTION")
-                    )
+                    try {
+                        ContextCompat.registerReceiver(
+                            applicationContext, receiver,
+                            IntentFilter("android.media.VOLUME_CHANGED_ACTION"),
+                            ContextCompat.RECEIVER_EXPORTED,
+                        )
+                    } catch (t: Throwable) {
+                        Log.w("ZenAudio", "volume receiver failed", t)
+                        volumeReceiver = null
+                    }
                 }
 
                 override fun onCancel(args: Any?) {
