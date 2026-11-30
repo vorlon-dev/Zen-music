@@ -543,7 +543,13 @@ class _PlayerPageState extends State<PlayerPage>
 
   void _toggleLyrics() {
     // Phones: Apple Music-style full-screen lyrics page.
-    if (_isMobile && _hasLyrics) {
+    // The Echo skins (Apple Music / Material 3) already morph the player
+    // into lyrics in place; pushing the page too showed two lyrics screens
+    // at once, so only the other skins use the pushed page.
+    final skin = PlayerSkin.fromName(PlayerSkinPrefs.skin.value);
+    final inPlace = skin == PlayerSkin.appleMusicMesh ||
+        skin == PlayerSkin.simpM3;
+    if (_isMobile && _hasLyrics && !inPlace) {
       HapticFeedback.selectionClick();
       showAppleLyrics(context);
       return;
