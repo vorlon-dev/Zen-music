@@ -23,10 +23,17 @@ class ZenApp : Application() {
         // thread, so do it on a worker.
         val app = applicationContext
         Thread({
-            val debuggable =
-                (app.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
-            ZenInnertubeResolver.debugLogs = debuggable
-            ZenInnertubeResolver.init(app)
+            // A worker-thread exception is fatal for the whole process, so a
+            // warm-up failure must never escape (newer Android versions are
+            // stricter about what background init may touch).
+            try {
+                val debuggable =
+                    (app.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+                ZenInnertubeResolver.debugLogs = debuggable
+                ZenInnertubeResolver.init(app)
+            } catch (t: Throwable) {
+                android.util.Log.w("ZenApp", "resolver warm-up failed", t)
+            }
         }, "zen-init").start()
     }
 }

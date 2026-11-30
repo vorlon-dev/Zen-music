@@ -72,10 +72,13 @@ class ZenPhonePageTransitionsBuilder extends PageTransitionsBuilder {
     Animation<double> animation,
     Animation<double> secondaryAnimation,
     Widget child,
-  ) {
-    // Page being covered: cached as one texture (RepaintBoundary) so the
-    // GPU just transforms it each frame instead of re-rasterising rows.
-    final covered = AnimatedBuilder(
+  ) =>
+      arriving(context, animation, covered(secondaryAnimation, child));
+
+  /// Layer being covered: cached as one texture (RepaintBoundary) so the GPU
+  /// just transforms it each frame instead of re-rasterising rows.
+  static Widget covered(Animation<double> secondaryAnimation, Widget child) {
+    return AnimatedBuilder(
       animation: secondaryAnimation,
       child: RepaintBoundary(child: child),
       builder: (context, c) {
@@ -102,8 +105,16 @@ class ZenPhonePageTransitionsBuilder extends PageTransitionsBuilder {
         );
       },
     );
-    // Opaque backing while moving (translucent themes would otherwise show
-    // the covered page through). Opaque ⇒ no fade / saveLayer needed.
+  }
+
+  /// Layer arriving: page-turn around its left edge on an opaque backing
+  /// (translucent themes would otherwise show the covered page through).
+  /// Opaque ⇒ no fade / saveLayer needed.
+  static Widget arriving(
+    BuildContext context,
+    Animation<double> animation,
+    Widget child,
+  ) {
     final theme = Theme.of(context);
     final scaffold = theme.scaffoldBackgroundColor;
     final backing = scaffold.a >= 0.999
@@ -113,7 +124,7 @@ class ZenPhonePageTransitionsBuilder extends PageTransitionsBuilder {
             : const Color(0xFFF4F5FB));
     final backed = AnimatedBuilder(
       animation: animation,
-      child: RepaintBoundary(child: covered),
+      child: RepaintBoundary(child: child),
       builder: (context, c) =>
           animation.isCompleted ? c! : ColoredBox(color: backing, child: c),
     );
