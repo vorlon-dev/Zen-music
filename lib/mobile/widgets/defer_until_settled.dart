@@ -59,3 +59,47 @@ class _DeferUntilSettledState extends State<DeferUntilSettled> {
     );
   }
 }
+
+
+/// For pages that are NOT a pushed route (the Settings tab lives in the shell
+/// and is switched with its own transition): shows nothing for the first
+/// [delay] after it is first built, then builds the real page once. Later
+/// visits are instant because the tab keeps its state.
+class DeferFirstBuild extends StatefulWidget {
+  const DeferFirstBuild(
+      {super.key,
+      this.delay = const Duration(milliseconds: 360),
+      required this.builder});
+
+  final Duration delay;
+  final WidgetBuilder builder;
+
+  @override
+  State<DeferFirstBuild> createState() => _DeferFirstBuildState();
+}
+
+class _DeferFirstBuildState extends State<DeferFirstBuild> {
+  bool _ready = !(Platform.isAndroid || Platform.isIOS);
+
+  @override
+  void initState() {
+    super.initState();
+    if (!_ready) {
+      Future<void>.delayed(widget.delay, () {
+        if (mounted) setState(() => _ready = true);
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_ready) return const SizedBox.expand();
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: const Duration(milliseconds: 160),
+      curve: Curves.easeOut,
+      builder: (_, v, c) => Opacity(opacity: v, child: c),
+      child: widget.builder(context),
+    );
+  }
+}

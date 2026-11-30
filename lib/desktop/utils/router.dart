@@ -352,7 +352,8 @@ List<StatefulShellBranch> branches = [
     routes: [
       GoRoute(
         path: '/settings',
-        builder: (context, state) => const SettingsPage(),
+        builder: (context, state) =>
+            DeferFirstBuild(builder: (_) => const SettingsPage()),
         routes: [
           GoRoute(
             path: 'player',
@@ -444,6 +445,23 @@ class MyPageViewViewState extends State<MyPageView>
   late int _shown = widget.currentIndex;
   bool _leaving = false;
 
+  // Settings (branch 4) is entered/left with the same page-turn as every
+  // other settings page. Both layers stay mounted in ONE stable Stack so no
+  // branch loses state when the transition starts or ends.
+  static const int _settingsIndex = 4;
+  late final AnimationController _pg = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 340),
+    reverseDuration: const Duration(milliseconds: 300),
+  )..addStatusListener((st) {
+      if ((st == AnimationStatus.completed ||
+              st == AnimationStatus.dismissed) &&
+          _pgBase != null) {
+        setState(() => _pgBase = null);
+      }
+    });
+  int? _pgBase; // the non-settings layer taking part in a page-turn
+
   bool get _usesFadeThrough =>
       (Platform.isAndroid || Platform.isIOS) && !widget.swipeable;
 
@@ -454,6 +472,7 @@ class MyPageViewViewState extends State<MyPageView>
   void dispose() {
     _exit.dispose();
     _enter.dispose();
+    _pg.dispose();
     controller.dispose();
     super.dispose();
   }
@@ -483,6 +502,22 @@ class MyPageViewViewState extends State<MyPageView>
           duration: const Duration(milliseconds: 300), curve: Curves.easeInOut);
       return;
     }
+    final from = oldWidget.currentIndex, to = widget.currentIndex;
+    if (from == _settingsIndex || to == _settingsIndex) {
+      _leaving = false;
+      _exit.value = 1;
+      _enter.value = 1;
+      setState(() {
+        _shown = to;
+        _pgBase = to == _settingsIndex ? from : to;
+      });
+      if (to == _settingsIndex) {
+        _pg.forward(from: 0);
+      } else {
+        _pg.reverse(from: 1);
+      }
+      return;
+    }
     if (_leaving) return; // destination renamed; the fade-out reads it
     final shown = _opacityNow;
     _enter.stop();
@@ -507,15 +542,33 @@ class MyPageViewViewState extends State<MyPageView>
     _enter.forward(from: 0);
   }
 
+  Widget _layer(int i) {
+    final base = _pgBase;
+    final turning = base != null;
+    final visible = i == _shown || (turning && i == base);
+    Widget child = widget.children[i];
+    if (turning && i == _settingsIndex) {
+      child = ZenPhonePageTransitionsBuilder.arriving(context, _pg, child);
+    } else if (turning && i == base) {
+      child = ZenPhonePageTransitionsBuilder.covered(_pg, child);
+    }
+    return Offstage(
+      offstage: !visible,
+      child: TickerMode(enabled: visible, child: child),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     if (_usesFadeThrough) {
       return AnimatedBuilder(
         animation: Listenable.merge([_exit, _enter]),
-        child: IndexedStack(
-          index: _shown,
-          sizing: StackFit.expand,
-          children: widget.children,
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            for (var i = 0; i < widget.children.length; i++)
+              KeyedSubtree(key: ValueKey('tab$i'), child: _layer(i)),
+          ],
         ),
         builder: (context, child) {
           final o = _opacityNow;
