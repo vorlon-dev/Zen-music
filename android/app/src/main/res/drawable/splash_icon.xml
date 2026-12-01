@@ -5,7 +5,7 @@
      every side to fill that circle exactly (no double mask, no clipping). -->
 <inset xmlns:android="http://schemas.android.com/apk/res/android"
     android:drawable="@drawable/zen_splash_logo"
-    android:insetLeft="37%"
-    android:insetTop="37%"
-    android:insetRight="37%"
-    android:insetBottom="37%" />
+    android:insetLeft="42%"
+    android:insetTop="42%"
+    android:insetRight="42%"
+    android:insetBottom="42%" />
