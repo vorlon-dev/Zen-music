@@ -1,35 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ZenMusic · vorlon-dev -->
-
-<!-- Dark-mode launch splash (SP-79 Rev 2).
-
-     android:src="@mipmap/ic_launcher_foreground" shows YOUR CURRENT
-     launcher logo automatically: it is the glyph layer of the adaptive
-     icon (mipmap-anydpi-v26/ic_launcher.xml) and exists ONLY as real
-     raster PNGs (mipmap-*/ic_launcher_foreground.png) — always decodable,
-     and any logo update you commit shows up here with no extra work.
-
-     RULE for <bitmap android:src>: the name must resolve to a RASTER
-     image (PNG / WEBP / JPG) in a mipmap or drawable folder.
-
-       SAFE   : ic_launcher_foreground, ic_launcher_background,
-                ic_launcher_monochrome, zen_logo_N_foreground (N = 1..5)
-                (PNG-only, no shadowing XML)
-       FORBID : ic_launcher, zen_logo_1..zen_logo_5  — on Android 8+
-                (API 26+) those names resolve to the ADAPTIVE-ICON XML in
-                mipmap-anydpi-v26/, BitmapFactory cannot decode XML, and
-                the app dies at startup with:
-                  <bitmap> requires a valid 'src' attribute
-     Never reference a vector/XML drawable or an uncommitted file either.
-     (The retired legacy logo mipmaps and the sixth-through-ninth zen logos
-     no longer exist in the repo — aliases and splash files must not
-     reference them.) -->
+<!-- Pre-Android-12 launch window: black (the app opens dark by default) with
+     the round Zen logo centred. Android 12+ uses the system splash theme in
+     values-v31 instead. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item android:drawable="@android:color/black" />
-
-    <item>
+    <item
+        android:width="132dp"
+        android:height="132dp"
+        android:gravity="center">
         <bitmap
-            android:gravity="center"
+            android:gravity="fill"
             android:src="@drawable/zen_splash_logo" />
     </item>
 </layer-list>
