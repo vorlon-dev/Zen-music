@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ZenMusic · vorlon-dev -->
+<!-- Android 12+ splash icon. The system shows the icon inside a circle that is
+     2/3 of the 288dp canvas; the logo is already round, so inset it by 1/6 on
+     every side to fill that circle exactly (no double mask, no clipping). -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/zen_splash_logo"
+    android:insetLeft="42%"
+    android:insetTop="42%"
+    android:insetRight="42%"
+    android:insetBottom="42%" />

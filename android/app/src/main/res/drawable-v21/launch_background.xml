@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- ZenMusic · vorlon-dev -->
-<!-- Native launch window: shows the app icon on the system colour from the
-     first instant, so there is never an empty black window before Flutter
-     draws its first frame. -->
+<!-- Pre-Android-12 launch window: black (the app opens dark by default) with
+     the round Zen logo centred. Android 12+ uses the system splash theme in
+     values-v31 instead. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <item android:drawable="@android:color/white" />
+    <item android:drawable="@android:color/black" />
     <item
-        android:width="96dp"
-        android:height="96dp"
+        android:width="52dp"
+        android:height="52dp"
         android:gravity="center">
         <bitmap
             android:gravity="fill"
-            android:src="@mipmap/ic_launcher" />
+            android:src="@drawable/zen_splash_logo" />
     </item>
 </layer-list>
