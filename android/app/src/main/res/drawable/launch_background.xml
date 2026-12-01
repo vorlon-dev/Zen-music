@@ -11,6 +11,6 @@
         android:gravity="center">
         <bitmap
             android:gravity="fill"
-            android:src="@mipmap/ic_launcher" />
+            android:src="@drawable/zen_splash_logo" />
     </item>
 </layer-list>

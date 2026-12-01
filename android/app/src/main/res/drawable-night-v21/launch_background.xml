@@ -30,6 +30,6 @@
     <item>
         <bitmap
             android:gravity="center"
-            android:src="@mipmap/ic_launcher_foreground" />
+            android:src="@drawable/zen_splash_logo" />
     </item>
 </layer-list>
