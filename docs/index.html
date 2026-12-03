@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Zen Music - Free Open-Source Music for Android</title>
+    <meta name="description" content="Zen Music is a free, open-source Android music player with ad-free multi-source streaming, word-by-word synced lyrics, lossless audio, offline playback and Listen Together. No account needed." />
+    <meta name="keywords" content="Zen Music, ZenMusic, open source music player, free android music app, no ads music, lossless music player, youtube music player" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://vorlon-dev.github.io/Zen-music/" />
+    <meta property="og:title" content="Zen Music - Free Open-Source Music for Android" />
+    <meta property="og:description" content="A modern Android music player with multi-source streaming, word-by-word synced lyrics, lossless audio, offline playback and Listen Together. Powered by free, public APIs." />
+    <meta property="og:image" content="https://raw.githubusercontent.com/vorlon-dev/Zen-music/main/assets/banners/zenmusic-banner.png" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:url" content="https://vorlon-dev.github.io/Zen-music/" />
+    <meta name="twitter:title" content="Zen Music - Free Open-Source Music for Android" />
+    <meta name="twitter:description" content="A modern Android music player with multi-source streaming, word-by-word synced lyrics, lossless audio, offline playback and Listen Together. Powered by free, public APIs." />
+    <meta name="twitter:image" content="https://raw.githubusercontent.com/vorlon-dev/Zen-music/main/assets/banners/zenmusic-banner.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/index.css" />
+
+    <link rel="icon" href="https://raw.githubusercontent.com/vorlon-dev/Zen-music/main/assets/icon/logo.png" />
+  </head>
+  <body>
+    <nav id="navbar" aria-label="Main Navigation">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo display-font" aria-label="Zen Music Home">
+          <img src="https://raw.githubusercontent.com/vorlon-dev/Zen-music/main/assets/icon/logo.png" class="nav-logo-img" />
+          Zen Music
+        </a>
+        <div class="nav-links">
+          <a href="https://github.com/vorlon-dev/Zen-music/releases/latest" class="btn btn-primary ripple btn-download nav-action-btn">Download</a>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <header class="hero">
+        <div class="container">
+          <img src="https://raw.githubusercontent.com/vorlon-dev/Zen-music/main/assets/icon/logo.png" alt="Zen Music" class="hero-logo" />
+          <h1 class="display-xl">Music that calms you.<br /><span class="display-lg">No ads. No limits.</span></h1>
+          <p class="hero-sub body-md">A modern Android music player with multi-source streaming, word-by-word synced lyrics, lossless audio, offline playback and Listen Together. Powered by free, public APIs.</p>
+          <div class="hero-ctas">
+            <a href="https://github.com/vorlon-dev/Zen-music/releases/latest" class="btn btn-primary ripple btn-download">Download APK</a>
+            <a href="https://github.com/vorlon-dev/Zen-music" class="btn btn-secondary ripple">View Source</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="ticker" aria-label="Repository Statistics">
+        <div class="container ticker-inner">
+          <div class="ticker-item title-md" id="stat-stars">⭐ GitHub Stars</div>
+          <div class="ticker-item title-md" id="stat-downloads">📦 Downloads</div>
+          <div class="ticker-item title-md">🎵 Ad-Free Streaming</div>
+        </div>
+      </section>
+
+      <section class="screenshots" aria-labelledby="showcase-heading">
+        <div class="container screenshots-header">
+          <p class="screenshots-label caption-uppercase">SEE IT IN ACTION</p>
+          <h2 id="showcase-heading" class="screenshots-title display-md">Built for the way you listen</h2>
+        </div>
+
+        <div class="scroll-strip-wrapper">
+          <div class="marquee-group" aria-hidden="true">
+            <div class="phone-mockup-wrapper">
+              <video src="https://raw.githubusercontent.com/kaunkrishna/Echo-Music-Site-Fork/main/site/assets/app-preview/videos/home.mp4" poster="https://raw.githubusercontent.com/kaunkrishna/Echo-Music-Site-Fork/main/site/assets/app-preview/screenshots/home.png" class="phone-mockup" autoplay loop muted playsinline></video>
+              <p class="caption u-text-muted">Home</p>
+            </div>
+            <div class="phone-mockup-wrapper">
+              <video src="https://raw.githubusercontent.com/kaunkrishna/Echo-Music-Site-Fork/main/site/assets/app-preview/videos/search.mp4" poster="https://raw.githubusercontent.com/kaunkrishna/Echo-Music-Site-Fork/main/site/assets/app-preview/screenshots/search.png" class="phone-mockup" autoplay loop muted playsinline></video>
+              <p class="caption u-text-muted">Search</p>
+            </div>
+            <div class="phone-mockup-wrapper">
+              <video src="https://raw.githubusercontent.com/kaunkrishna/Echo-Music-Site-Fork/main/site/assets/app-preview/videos/music.mp4" poster="https://raw.githubusercontent.com/kaunkrishna/Echo-Music-Site-Fork/main/site/assets/app-preview/screenshots/music.png" class="phone-mockup" autoplay loop muted playsinline></video>
+              <p class="caption u-text-muted">Now Playing</p>
+            </div>
+            <div class="phone-mockup-wrapper">
+              <video src="https://raw.githubusercontent.com/kaunkrishna/Echo-Music-Site-Fork/main/site/assets/app-preview/videos/lyrics.mp4" poster="https://raw.githubusercontent.com/kaunkrishna/Echo-Music-Site-Fork/main/site/assets/app-preview/screenshots/lyrics.png" class="phone-mockup" autoplay loop muted playsinline></video>
+              <p class="caption u-text-muted">Lyrics</p>
+            </div>
+            <div class="phone-mockup-wrapper">
+              <video src="https://raw.githubusercontent.com/kaunkrishna/Echo-Music-Site-Fork/main/site/assets/app-preview/videos/music-recognition.mp4" poster="https://raw.githubusercontent.com/kaunkrishna/Echo-Music-Site-Fork/main/site/assets/app-preview/screenshots/music-recognition.png" class="phone-mockup" autoplay loop muted playsinline></video>
+              <p class="caption u-text-muted">Music Recognition</p>
+            </div>
+          </div>
+
+          <div class="marquee-group" aria-hidden="true">
+            <div class="phone-mockup-wrapper">
+              <video src="https://raw.githubusercontent.com/kaunkrishna/Echo-Music-Site-Fork/main/site/assets/app-preview/videos/home.mp4" poster="https://raw.githubusercontent.com/kaunkrishna/Echo-Music-Site-Fork/main/site/assets/app-preview/screenshots/home.png" class="phone-mockup" autoplay loop muted playsinline></video>
+              <p class="caption u-text-muted">Home</p>
+            </div>
+            <div class="phone-mockup-wrapper">
+              <video src="https://raw.githubusercontent.com/kaunkrishna/Echo-Music-Site-Fork/main/site/assets/app-preview/videos/search.mp4" poster="https://raw.githubusercontent.com/kaunkrishna/Echo-Music-Site-Fork/main/site/assets/app-preview/screenshots/search.png" class="phone-mockup" autoplay loop muted playsinline></video>
+              <p class="caption u-text-muted">Search</p>
+            </div>
+            <div class="phone-mockup-wrapper">
+              <video src="https://raw.githubusercontent.com/kaunkrishna/Echo-Music-Site-Fork/main/site/assets/app-preview/videos/music.mp4" poster="https://raw.githubusercontent.com/kaunkrishna/Echo-Music-Site-Fork/main/site/assets/app-preview/screenshots/music.png" class="phone-mockup" autoplay loop muted playsinline></video>
+              <p class="caption u-text-muted">Now Playing</p>
+            </div>
+            <div class="phone-mockup-wrapper">
+              <video src="https://raw.githubusercontent.com/kaunkrishna/Echo-Music-Site-Fork/main/site/assets/app-preview/videos/lyrics.mp4" poster="https://raw.githubusercontent.com/kaunkrishna/Echo-Music-Site-Fork/main/site/assets/app-preview/screenshots/lyrics.png" class="phone-mockup" autoplay loop muted playsinline></video>
+              <p class="caption u-text-muted">Lyrics</p>
+            </div>
+            <div class="phone-mockup-wrapper">
+              <video src="https://raw.githubusercontent.com/kaunkrishna/Echo-Music-Site-Fork/main/site/assets/app-preview/videos/music-recognition.mp4" poster="https://raw.githubusercontent.com/kaunkrishna/Echo-Music-Site-Fork/main/site/assets/app-preview/screenshots/music-recognition.png" class="phone-mockup" autoplay loop muted playsinline></video>
+              <p class="caption u-text-muted">Music Recognition</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="features container" aria-labelledby="features-heading">
+        <div class="features-header">
+          <p class="caption-uppercase u-text-muted u-margin-b-sm">WHY ZEN MUSIC</p>
+          <h2 id="features-heading" class="display-md u-text-ink u-margin-b-sm">Everything you need, nothing you don't</h2>
+          <p class="body-md u-text-muted style-max-width-540">Six reasons people choose Zen Music over every other music player.</p>
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-card feature-card-1 col-span-2 flex-row">
+            <svg class="feature-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M4 14.899A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 2.5 8.242" />
+              <path d="M12 12v9" />
+              <path d="m8 17 4 4 4-4" />
+            </svg>
+            <div class="feature-content">
+              <h3 class="title-md">Offline Playback</h3>
+              <p class="body-sm feature-body">Download songs, playlists and albums with tagging - your library plays on, even offline.</p>
+            </div>
+          </div>
+          <div class="feature-card feature-card-2">
+            <svg class="feature-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12 8-9.04 9.06a2.82 2.82 0 1 0 3.98 3.98L16 12" />
+              <circle cx="17" cy="7" r="5" />
+            </svg>
+            <div class="feature-content">
+              <h3 class="title-md">Synced Lyrics</h3>
+              <p class="body-sm feature-body">Word-by-word lyrics that follow the song in real time, with translation and romanization. Never miss a word.</p>
+            </div>
+          </div>
+          <div class="feature-card feature-card-3">
+            <svg class="feature-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="m4.9 4.9 14.2 14.2" />
+            </svg>
+            <div class="feature-content">
+              <h3 class="title-md">Zero Ads, Forever</h3>
+              <p class="body-sm feature-body">No banners. No pre-rolls. No interruptions. Music the way it should be.</p>
+            </div>
+          </div>
+          <div class="feature-card feature-card-4">
+            <svg class="feature-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15V6" />
+              <path d="M18.5 18a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z" />
+              <path d="M12 12H3" />
+              <path d="M16 6H3" />
+              <path d="M12 18H3" />
+            </svg>
+            <div class="feature-content">
+              <h3 class="title-md">Lossless Audio</h3>
+              <p class="body-sm feature-body">FLAC CD, Hi-Res 96 kHz and Hi-Res Max 192 kHz streaming tiers - with automatic fallback when a tier isn't available.</p>
+            </div>
+          </div>
+          <div class="feature-card feature-card-5">
+            <svg class="feature-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" />
+              <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" />
+              <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" />
+            </svg>
+            <div class="feature-content">
+              <h3 class="title-md">Multi-Source</h3>
+              <p class="body-sm feature-body">YouTube Music, JioSaavn and Spotify in one app - one search across every source.</p>
+            </div>
+          </div>
+          <div class="feature-card feature-card-6 col-span-3 flex-row">
+            <svg class="feature-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <circle cx="9" cy="7" r="4" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <path d="M16 3.13a4 4 0 0 0 0 7.75" />
+            </svg>
+            <div class="feature-content">
+              <h3 class="title-md">Listen Together</h3>
+              <p class="body-sm feature-body">Create a room, share the code and listen in perfect sync with friends. The host controls playback for the whole room.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq" aria-labelledby="faq-heading">
+        <div class="faq-header u-margin-b-xxl">
+          <p class="caption-uppercase u-text-muted u-margin-b-sm">QUESTIONS</p>
+          <h2 id="faq-heading" class="display-md u-text-ink">Straight answers</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-1">
+              <h3 class="title-sm">Is Zen Music really free?</h3>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-ans-1" class="faq-answer">
+              <p class="body-md">Yes, completely. Zen Music has no paid tiers, no ads, and no subscription. It's open-source software released under GPL-3.0.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-2">
+              <h3 class="title-sm">Where do I download Zen Music?</h3>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-ans-2" class="faq-answer">
+              <p class="body-md">Zen Music is distributed through GitHub Releases. Tap the Download button above to go directly to the latest APK - or add the repo to Obtainium for automatic updates.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-3">
+              <h3 class="title-sm">Does Zen Music need an account?</h3>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-ans-3" class="faq-answer">
+              <p class="body-md">No account needed to search and stream. Optional YouTube Music or Spotify sign-ins simply unlock your own library and playlist imports.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-4">
+              <h3 class="title-sm">Does it support lossless audio?</h3>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-ans-4" class="faq-answer">
+              <p class="body-md">Yes. Zen Music streams MP3 320, FLAC CD (16-bit / 44.1 kHz), Hi-Res (24-bit / 96 kHz) and Hi-Res Max (24-bit / 192 kHz) where available, and steps down automatically when a tier isn't.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-5">
+              <h3 class="title-sm">What Android version do I need?</h3>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-ans-5" class="faq-answer">
+              <p class="body-md">Zen Music runs on Android 7.0 (Nougat) and above. Windows and an iOS beta build are also available via GitHub Releases.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-6">
+              <h3 class="title-sm">Can I contribute to Zen Music?</h3>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-ans-6" class="faq-answer">
+              <p class="body-md">Absolutely. Head to github.com/vorlon-dev/Zen-music to open issues, submit PRs, or suggest features. All contributors are welcome.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-7">
+              <h3 class="title-sm">Where does the music come from?</h3>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-ans-7" class="faq-answer">
+              <p class="body-md">Zen Music fetches data and streams audio using publicly available, free APIs (such as YouTube Music's public player endpoints). It acts strictly as a client - Zen Music does not host, own, or hold any of the songs.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false" aria-controls="faq-ans-8">
+              <h3 class="title-sm">Which music sources does Zen Music support?</h3>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-ans-8" class="faq-answer">
+              <p class="body-md">
+                Zen Music brings YouTube Music, JioSaavn and Spotify together in one app - one search across every source, plus a dedicated YouTube search for videos, channels and playlists. Sign in optionally to unlock your own library and playlist imports.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col-left">
+            <div class="footer-logo display-font">
+              <img src="https://raw.githubusercontent.com/vorlon-dev/Zen-music/main/assets/icon/logo.png" />
+              Zen Music
+            </div>
+            <div class="footer-tagline body-sm">Free music for everyone.</div>
+            <div class="footer-disclaimer caption u-text-muted">Zen Music fetches data and streams audio using publicly available, free APIs. Zen Music does not host or hold any of the audio content.</div>
+          </div>
+
+          <div class="footer-col-right">
+            <div class="footer-community">
+              <div class="title-sm style-community-title" style="margin-bottom: 16px; color: var(--ink); font-size: 20px">Join the community</div>
+              <div class="social-links">
+                <a href="https://github.com/vorlon-dev/Zen-music" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Zen Music on GitHub">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="72" height="72" fill="currentColor" role="img" aria-hidden="true">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.05.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div class="footer-nav nav-link">
+              <a href="./status.html" class="footer-link">System Status</a>
+              <a href="./faq.html" class="footer-link">FAQ</a>
+              <a href="https://github.com/vorlon-dev/Zen-music" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="./privacy.html" class="footer-link">Privacy Policy</a>
+              <a href="./terms.html" class="footer-link">Terms & Conditions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <div class="support-fab" id="support-fab">
+      <a href="https://www.buymeachai.in/pratam" target="_blank" rel="noopener noreferrer" style="text-decoration: none; display: flex; flex-direction: column; align-items: flex-end; gap: 16px; pointer-events: none">
+        <div class="support-msg-bubble"><span id="typewriter-text"></span><span class="cursor">|</span></div>
+        <div class="support-btn" style="pointer-events: auto">
+          <img src="https://github.com/vorlon-dev.png" alt="Pratam" class="support-avatar" />
+        </div>
+      </a>
+    </div>
+
+    <script src="./js/index.js"></script>
+  </body>
+</html>
