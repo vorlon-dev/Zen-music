@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Settings & FAQ - Zen Music</title>
+    <meta name="description" content="Frequently asked questions about Zen Music: sources, audio quality, equalizer, lyrics, offline downloads, Listen Together and privacy." />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Unbounded:wght@400;500;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="./css/faq.css" />
+
+    <link rel="icon" href="https://raw.githubusercontent.com/vorlon-dev/Zen-music/main/assets/icon/logo.png" />
+  </head>
+  <body>
+    <nav id="navbar">
+      <div class="container nav-inner">
+        <a href="index.html" class="nav-logo display-font">
+          <img src="https://raw.githubusercontent.com/vorlon-dev/Zen-music/main/assets/icon/logo.png" alt="Zen Music Logo" class="nav-logo-img" />
+          Zen Music
+        </a>
+        <div class="nav-links">
+          <a href="index.html" class="btn btn-secondary" style="height: 40px; padding: 0 20px">Home</a>
+          <a href="https://github.com/vorlon-dev/Zen-music/releases/latest" class="btn btn-primary" style="height: 40px; padding: 0 20px">Download</a>
+        </div>
+      </div>
+    </nav>
+
+    <header class="hero container">
+      <h1 class="display-xl">Settings & FAQ</h1>
+      <p class="hero-sub body-md">A guide to Zen Music's sources, audio quality, lyrics, offline playback and privacy features.</p>
+    </header>
+
+    <section class="faq-section container">
+      <div class="search-container">
+        <input type="text" id="faqSearch" class="search-input" placeholder="Search for settings or features... (e.g., Lyrics, Equalizer, Offline)" />
+      </div>
+      <div id="noResults" class="no-results body-md">No matching questions found.</div>
+
+      <h2 class="faq-category title-lg">General & Interface</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3 class="title-sm">How do I change the app's theme or colors?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="body-md">Open <strong>Settings → Appearance</strong>. You can switch between Light, Dark and Follow System modes, enable <strong>Pure black</strong> on OLED displays, pick accent colors, or turn on <strong>Dynamic colors</strong> so the app's accent follows the playing song's artwork.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3 class="title-sm">Can I change how the player looks?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="body-md">Yes. Zen Music ships multiple player skins — Classic, Apple Music style, Liquid Glass and Material 3 — plus more than 20 progress-slider styles (Wavy, RGB Glow, Orbit, DNA Helix and more). Preview every skin from the player settings and combine them with your accent color.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3 class="title-sm">What is Smart Mix and the Discover feed?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="body-md"><strong>Smart Mix</strong> builds a daily mix from your listening history. The Discover feed gives you an endless, ranked "Music Flow" based on what you play and like, and <strong>Genre DNA</strong> plus a weekly recap show what you listen to most.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="faq-category title-lg">Sources & Features</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3 class="title-sm">Which sources can I stream from?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="body-md">Zen Music pulls from YouTube Music, JioSaavn and Spotify — one search across all sources, plus a dedicated YouTube search for videos, channels and playlists. If a source is unavailable in your region, it may require a VPN or proxy connecting to a supported region.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3 class="title-sm">How does song recognition work?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="body-md">Zen Music includes built-in song recognition. Identify music playing around you — from a café speaker or the radio — and start listening to it right away inside the app.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3 class="title-sm">What is Listen Together?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="body-md">Listen Together lets you listen with friends in real time. One person creates a room and becomes the host, shares the room code, and everyone who joins hears the same track in sync. The host controls play, pause, seek and track changes for the whole room.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3 class="title-sm">Can I import my playlists?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="body-md">Yes. Zen Music can import playlists from Spotify — including your Liked Songs when you sign in — and from public Apple Music links, so you don't have to rebuild your collection by hand.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="faq-category title-lg">Player & Audio</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3 class="title-sm">Does Zen Music have an equalizer?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="body-md">Yes — a 15-band equalizer with presets, bass boost, a live response curve and a reset button, so you can tune the sound exactly how you like it.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3 class="title-sm">What audio quality does Zen Music support?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="body-md">Open the song quality settings and choose <strong>MP3 320</strong>, <strong>FLAC CD</strong> (16-bit / 44.1 kHz), <strong>Hi-Res Lossless</strong> (24-bit / 96 kHz) or <strong>Hi-Res Max</strong> (24-bit / 192 kHz). The selected tier is the ceiling: if a song or service can't provide it, playback quietly continues through the lower tiers so it never stalls. The player also shows each track's real codec and bitrate.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3 class="title-sm">Is there crossfade or skip silence?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="body-md">Yes. Zen Music has true two-deck <strong>Crossfade</strong> with an optional Automix mode that matches tempo between tracks, plus <strong>Skip Silence</strong>, <strong>Sing Mode</strong> (an adjustable vocal dip for sing-alongs) and <strong>Haptic Beats</strong> that vibrate with the rhythm of the song.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3 class="title-sm">Does playback work in the background?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="body-md">Yes. On Android, Zen Music runs a foreground media playback service, so music keeps playing while you use other apps or lock the screen — with full notification and media-key controls.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="faq-category title-lg">Lyrics</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3 class="title-sm">Are lyrics synced?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="body-md">Yes — <strong>word-by-word</strong> synced lyrics with per-letter animation, plus line-synced lyrics. Zen Music fetches lyrics from multiple sources (LRCLIB, Musixmatch, Genius, KuGou and more), and a dedicated lyric sources page lets you reorder providers or reset to defaults.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3 class="title-sm">Can lyrics be translated or romanized?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="body-md">Yes. You can show a translated line under each lyric, or romanize non-Latin scripts (Japanese, Korean, Cyrillic and more) into the Latin alphabet to make them easier to read along.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3 class="title-sm">Can I change how lyrics look?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="body-md">Absolutely. Lyric style, animation, text size, line spacing and alignment are all adjustable, so the lyrics feel exactly right on your screen.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="faq-category title-lg">Offline & Storage</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3 class="title-sm">How do downloads and offline playback work?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="body-md">Download songs, playlists or whole albums for offline playback, with tagging and a download queue. Downloaded tracks play without a network connection and are managed from your library, together with an auto-cache you can control.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3 class="title-sm">Can I back up my library?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="body-md">Yes. Zen Music supports backup and restore for your library and settings, so you can move everything to a new device without losing a thing.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="faq-category title-lg">Privacy & Integrations</h2>
+      <div class="faq-list">
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3 class="title-sm">Does the app track my listening history?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="body-md">Your listen and search history are stored purely locally on your device. You can pause or completely clear your history at any time in the privacy settings. Optional Last.fm scrobbling is available if you want to track your listening across platforms.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3 class="title-sm">Where does the music come from?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="body-md">Zen Music fetches data and streams audio using publicly available, free APIs. It acts strictly as a client — all content is served directly by the respective platforms, and Zen Music does not host, own, or hold any of the songs. See the <a href="privacy.html" style="text-decoration: underline">Privacy Policy</a> for details.</p>
+          </div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-question">
+            <h3 class="title-sm">Is Zen Music really free?</h3>
+            <span class="faq-icon">+</span>
+          </div>
+          <div class="faq-answer">
+            <p class="body-md">Yes — completely free, with no ads, no paid tiers and no subscription. It's open-source software under GPL-3.0, and updates are delivered through GitHub Releases.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-col-left">
+            <div class="footer-logo display-font">
+              <img src="https://raw.githubusercontent.com/vorlon-dev/Zen-music/main/assets/icon/logo.png" alt="Zen Music" />
+              Zen Music
+            </div>
+            <div class="footer-tagline body-sm">Free music for everyone.</div>
+            <div class="footer-disclaimer caption" style="margin-top: 16px; color: var(--muted); max-width: 280px; line-height: 1.4">Zen Music fetches data and streams audio using publicly available, free APIs. Zen Music does not host or hold any of the audio content.</div>
+          </div>
+          <div class="footer-col-right">
+            <div class="footer-community">
+              <div class="title-sm" style="margin-bottom: 16px; color: var(--ink); font-size: 20px">Join the community</div>
+              <div class="social-links">
+                <a href="https://github.com/vorlon-dev/Zen-music" target="_blank" rel="noopener noreferrer" class="social-icon-link" aria-label="Zen Music on GitHub">
+                  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="72" height="72" fill="currentColor" role="img" aria-hidden="true">
+                    <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.75 2.69 1.25 3.35.95.1-.75.4-1.25.72-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.66.41.36.78 1.05.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+            <div class="footer-nav nav-link" style="margin-top: 32px">
+              <a href="./status.html" class="footer-link">System Status</a>
+              <a href="./faq.html" class="footer-link">FAQ</a>
+              <a href="https://github.com/vorlon-dev/Zen-music" class="footer-link" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="./privacy.html" class="footer-link">Privacy Policy</a>
+              <a href="./terms.html" class="footer-link">Terms & Conditions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./js/faq.js"></script>
+  </body>
+</html>
