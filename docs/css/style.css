@@ -307,3 +307,12 @@ nav {
     height: 40px;
   }
 }
+
+/* Zen Music logo: the logo PNG has a transparent background with a cream
+   glyph - render it on its native black tile so it stays legible on the
+   light canvas background. */
+.nav-logo-img,
+.hero-logo,
+.footer-logo img {
+  background-color: #050505;
+}
