@@ -1,4 +1,4 @@
-// ZenMusic · Spatial audio (Android): "6D" and "16D" orbiting-sound effect for headphones.
+// Bv-Music · Spatial audio (Android): "6D" and "16D" orbiting-sound effect for headphones.
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';

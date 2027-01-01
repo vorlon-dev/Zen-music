@@ -1,15 +1,15 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_swipe_action_cell/core/cell.dart';
 
-import 'package:zenmusic/desktop/screens/library/favourites/cubit/favourites_cubit.dart';
-import 'package:zenmusic/desktop/screens/library/widgets/library_tile.dart';
-import 'package:zenmusic/desktop/screens/library/widgets/my_playlist_header.dart';
-import 'package:zenmusic/desktop/utils/adaptive_widgets/adaptive_widgets.dart';
-import 'package:zenmusic/desktop/utils/bottom_modals.dart';
+import 'package:Bv-Music/desktop/screens/library/favourites/cubit/favourites_cubit.dart';
+import 'package:Bv-Music/desktop/screens/library/widgets/library_tile.dart';
+import 'package:Bv-Music/desktop/screens/library/widgets/my_playlist_header.dart';
+import 'package:Bv-Music/desktop/utils/adaptive_widgets/adaptive_widgets.dart';
+import 'package:Bv-Music/desktop/utils/bottom_modals.dart';
 
 class FavouritesPage extends StatelessWidget {
   const FavouritesPage({super.key});

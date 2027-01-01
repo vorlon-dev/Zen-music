@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:io';
 import 'dart:ui';
@@ -14,18 +14,18 @@ import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 import 'song_dna_dialog.dart';
 
-import 'package:zenmusic/desktop/screens/settings/player/equalizer_page.dart';
-import 'package:zenmusic/desktop/screens/import_dialog.dart';
-import 'package:zenmusic/desktop/services/import_service.dart';
-import 'package:zenmusic/desktop/services/bottom_message.dart';
-import 'package:zenmusic/desktop/services/download_manager.dart';
-import 'package:zenmusic/desktop/services/library.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
-import 'package:zenmusic/desktop/themes/colors.dart';
-import 'package:zenmusic/desktop/themes/text_styles.dart';
-import 'package:zenmusic/desktop/utils/adaptive_widgets/adaptive_widgets.dart';
-import 'package:zenmusic/desktop/utils/format_duration.dart';
-import 'package:zenmusic/desktop/utils/playlist_thumbnail.dart';
+import 'package:Bv-Music/desktop/screens/settings/player/equalizer_page.dart';
+import 'package:Bv-Music/desktop/screens/import_dialog.dart';
+import 'package:Bv-Music/desktop/services/import_service.dart';
+import 'package:Bv-Music/desktop/services/bottom_message.dart';
+import 'package:Bv-Music/desktop/services/download_manager.dart';
+import 'package:Bv-Music/desktop/services/library.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/themes/colors.dart';
+import 'package:Bv-Music/desktop/themes/text_styles.dart';
+import 'package:Bv-Music/desktop/utils/adaptive_widgets/adaptive_widgets.dart';
+import 'package:Bv-Music/desktop/utils/format_duration.dart';
+import 'package:Bv-Music/desktop/utils/playlist_thumbnail.dart';
 import '../core/extensions.dart';
 
 class Modals {

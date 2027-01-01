@@ -1,10 +1,10 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'package:bloc/bloc.dart';
 import 'package:flutter/foundation.dart';
 
-import 'package:zenmusic/desktop/spotify/spotify_library.dart';
-import 'package:zenmusic/desktop/spotify/spotify_auth.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_library.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_auth.dart';
 
 part 'spotify_library_state.dart';
 

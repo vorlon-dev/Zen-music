@@ -74,7 +74,7 @@ class JustAudioBackground {
   }
 
   // ═════════════════════════════════════════════════════════════════════
-  // SP-48 (ZenMusic fork) — LIKE BUTTON on the Android media notification.
+  // SP-48 (Bv-Music fork) — LIKE BUTTON on the Android media notification.
   //
   // The notification's buttons come from PlaybackState.controls. A custom
   // MediaControl (MediaAction.custom) is rendered by audio_service as a
@@ -181,7 +181,7 @@ class _JustAudioBackgroundPlugin extends JustAudioPlatform {
   @override
   Future<AudioPlayerPlatform> init(InitRequest request) async {
     if (_playerId != null) {
-      // ZenMusic: the first player owns the media session and notification.
+      // Bv-Music: the first player owns the media session and notification.
       // Any further player (the crossfade engine's second deck) is handed
       // straight to the real platform, with no session of its own.
       _secondaryIds.add(request.id);

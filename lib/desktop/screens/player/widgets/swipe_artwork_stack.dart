@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-// ZenMusic — Tinder-style swipeable artwork stack for the player page.
+// Bv-Music — Tinder-style swipeable artwork stack for the player page.
 // Drop in: lib/desktop/screens/player/widgets/swipe_artwork_stack.dart
 //
 // Swipe the artwork LEFT  -> next song     (card flies off, next card is

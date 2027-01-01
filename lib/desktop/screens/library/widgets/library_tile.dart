@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:expandable_text/expandable_text.dart';
@@ -6,10 +6,10 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 
-import 'package:zenmusic/desktop/services/media_player.dart';
-import 'package:zenmusic/desktop/utils/adaptive_widgets/listtile.dart';
-import 'package:zenmusic/desktop/utils/bottom_modals.dart';
-import 'package:zenmusic/desktop/core/extensions.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/utils/adaptive_widgets/listtile.dart';
+import 'package:Bv-Music/desktop/utils/bottom_modals.dart';
+import 'package:Bv-Music/desktop/core/extensions.dart';
 
 class LibraryTile extends StatelessWidget {
   const LibraryTile({required this.songs, required this.index, super.key});

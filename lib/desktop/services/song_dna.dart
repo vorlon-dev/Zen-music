@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 import 'dart:convert';
@@ -6,7 +6,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:http/http.dart' as http;
 
-import 'package:zenmusic/desktop/services/lyrics_service.dart';
+import 'package:Bv-Music/desktop/services/lyrics_service.dart';
 
 class SongDnaInfo {
   final String album;
@@ -24,7 +24,7 @@ class SongDna {
   SongDna._();
 
   static const String _ua =
-      'ZenMusic/16.10 (desktop; +https://github.com/vorlon-dev/Zen-music)';
+      'Bv-Music/16.10 (desktop; +https://github.com/vorlon-dev/Zen-music)';
 
   /// Tiny per-track cache so reopening the sheet for the same song does
   /// not re-hit the network. Bounded — the oldest entries fall out.

@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-// ZenMusic — ZenDurationAdapter (Hive persistence fix).
+// Bv-Music — ZenDurationAdapter (Hive persistence fix).
 //
 // Symptom: "HiveError: Cannot write, unknown type: Duration. Did you forget
 // to register an adapter?" — thrown right after the Spotify engine resolved

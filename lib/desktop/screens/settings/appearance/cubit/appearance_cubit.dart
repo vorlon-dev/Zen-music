@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 
 
@@ -6,7 +6,7 @@ import 'package:bloc/bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 
-import 'package:zenmusic/desktop/services/settings_manager.dart';
+import 'package:Bv-Music/desktop/services/settings_manager.dart';
 
 part 'appearance_state.dart';
 

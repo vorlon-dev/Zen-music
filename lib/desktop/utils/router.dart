@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:io' show Platform;
 import 'dart:math' as math;
@@ -6,47 +6,47 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:zenmusic/desktop/screens/artist/artist_page.dart';
+import 'package:Bv-Music/desktop/screens/artist/artist_page.dart';
 
-import 'package:zenmusic/desktop/screens/home/home_page.dart';
-import 'package:zenmusic/desktop/screens/search/search_page.dart';
-import 'package:zenmusic/desktop/screens/player/player_page.dart';
-import 'package:zenmusic/desktop/screens/browse/browse_page.dart';
-import 'package:zenmusic/desktop/screens/chip/chip_page.dart';
-import 'package:zenmusic/desktop/screens/video/video_watch_page.dart';
-import 'package:zenmusic/desktop/screens/settings/settings_page.dart';
-import 'package:zenmusic/desktop/screens/settings/logo_page.dart';
-import 'package:zenmusic/desktop/screens/settings/backup_storage/backup_storage_page.dart';
-import 'package:zenmusic/desktop/screens/settings/about/about_page.dart';
-import 'package:zenmusic/desktop/screens/settings/privacy/privacy_page.dart';
-import 'package:zenmusic/desktop/screens/settings/player/player_settings_page.dart';
-import 'package:zenmusic/desktop/screens/settings/player/equalizer_page.dart';
-import 'package:zenmusic/desktop/screens/settings/services/ytmusic/yt_music_page.dart';
-import 'package:zenmusic/desktop/screens/settings/appearance/appearance_page.dart';
-import 'package:zenmusic/desktop/screens/library/library_page.dart';
-import 'package:zenmusic/desktop/screens/library/favourites/favourites_page.dart';
-import 'package:zenmusic/desktop/screens/library/playlist/playlist_details_page.dart';
-import 'package:zenmusic/desktop/screens/library/history/history_page.dart';
-import 'package:zenmusic/desktop/screens/library/downloads/downloads_page.dart';
-import 'package:zenmusic/desktop/screens/library/downloads/downloading/downloading_page.dart';
-import 'package:zenmusic/desktop/screens/library/downloads/playlist/download_playlist_page.dart';
-import 'package:zenmusic/desktop/screens/library/spotify/spotify_library_page.dart';
-import 'package:zenmusic/desktop/screens/library/spotify/spotify_playlist_page.dart';
-import 'package:zenmusic/desktop/screens/listen_together/jam_page.dart';
-import 'package:zenmusic/desktop/screens/chart/chart_details_page.dart';
-import 'package:zenmusic/desktop/services/chart_model.dart';
-import 'package:zenmusic/desktop/screens/discover/discover_page.dart';
-import 'package:zenmusic/desktop/screens/youtube/yt_search_page.dart';
-import 'package:zenmusic/desktop/screens/youtube/yt_channel_page.dart';
-import 'package:zenmusic/desktop/screens/youtube/yt_playlist_page.dart';
-import 'package:zenmusic/desktop/screens/shell/app_shell.dart';
-import 'package:zenmusic/mobile/shell/zen_mobile_shell.dart';
-import 'package:zenmusic/mobile/home/echo_home_page.dart';
-import 'package:zenmusic/desktop/spotify/spotify_login_page.dart';
-import 'package:zenmusic/desktop/utils/expressive_motion.dart';
-import 'package:zenmusic/desktop/ytmusic/ytm_login_page.dart';
-import 'package:zenmusic/mobile/widgets/defer_until_settled.dart';
-import 'package:zenmusic/mobile/widgets/phone_page_transition.dart';
+import 'package:Bv-Music/desktop/screens/home/home_page.dart';
+import 'package:Bv-Music/desktop/screens/search/search_page.dart';
+import 'package:Bv-Music/desktop/screens/player/player_page.dart';
+import 'package:Bv-Music/desktop/screens/browse/browse_page.dart';
+import 'package:Bv-Music/desktop/screens/chip/chip_page.dart';
+import 'package:Bv-Music/desktop/screens/video/video_watch_page.dart';
+import 'package:Bv-Music/desktop/screens/settings/settings_page.dart';
+import 'package:Bv-Music/desktop/screens/settings/logo_page.dart';
+import 'package:Bv-Music/desktop/screens/settings/backup_storage/backup_storage_page.dart';
+import 'package:Bv-Music/desktop/screens/settings/about/about_page.dart';
+import 'package:Bv-Music/desktop/screens/settings/privacy/privacy_page.dart';
+import 'package:Bv-Music/desktop/screens/settings/player/player_settings_page.dart';
+import 'package:Bv-Music/desktop/screens/settings/player/equalizer_page.dart';
+import 'package:Bv-Music/desktop/screens/settings/services/ytmusic/yt_music_page.dart';
+import 'package:Bv-Music/desktop/screens/settings/appearance/appearance_page.dart';
+import 'package:Bv-Music/desktop/screens/library/library_page.dart';
+import 'package:Bv-Music/desktop/screens/library/favourites/favourites_page.dart';
+import 'package:Bv-Music/desktop/screens/library/playlist/playlist_details_page.dart';
+import 'package:Bv-Music/desktop/screens/library/history/history_page.dart';
+import 'package:Bv-Music/desktop/screens/library/downloads/downloads_page.dart';
+import 'package:Bv-Music/desktop/screens/library/downloads/downloading/downloading_page.dart';
+import 'package:Bv-Music/desktop/screens/library/downloads/playlist/download_playlist_page.dart';
+import 'package:Bv-Music/desktop/screens/library/spotify/spotify_library_page.dart';
+import 'package:Bv-Music/desktop/screens/library/spotify/spotify_playlist_page.dart';
+import 'package:Bv-Music/desktop/screens/listen_together/jam_page.dart';
+import 'package:Bv-Music/desktop/screens/chart/chart_details_page.dart';
+import 'package:Bv-Music/desktop/services/chart_model.dart';
+import 'package:Bv-Music/desktop/screens/discover/discover_page.dart';
+import 'package:Bv-Music/desktop/screens/youtube/yt_search_page.dart';
+import 'package:Bv-Music/desktop/screens/youtube/yt_channel_page.dart';
+import 'package:Bv-Music/desktop/screens/youtube/yt_playlist_page.dart';
+import 'package:Bv-Music/desktop/screens/shell/app_shell.dart';
+import 'package:Bv-Music/mobile/shell/zen_mobile_shell.dart';
+import 'package:Bv-Music/mobile/home/echo_home_page.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_login_page.dart';
+import 'package:Bv-Music/desktop/utils/expressive_motion.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytm_login_page.dart';
+import 'package:Bv-Music/mobile/widgets/defer_until_settled.dart';
+import 'package:Bv-Music/mobile/widgets/phone_page_transition.dart';
 
 
 final router = GoRouter(

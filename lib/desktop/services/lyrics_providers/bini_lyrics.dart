@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 // Ported from BitChord (GPL-3.0) https://github.com/kushagrasinghx/BitChord — BiniLyrics.kt
 
 import 'dart:convert';
@@ -15,7 +15,7 @@ class BiniLyrics {
 
   static const String _base = 'https://lyrics-api.binimum.org/';
   static const String _ua =
-      'ZenMusic/16.10 (desktop; +https://github.com/vorlon-dev/Zen-music)';
+      'Bv-Music/16.10 (desktop; +https://github.com/vorlon-dev/Zen-music)';
 
   static final RegExp _spanBegin = RegExp(
     r'<(?:[a-zA-Z0-9_-]+:)?span\b[^>]*\bbegin\s*=',

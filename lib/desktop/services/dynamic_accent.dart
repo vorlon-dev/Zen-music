@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // "Dynamic colors": while the setting is on, the app accent follows the
 // artwork of the song that is playing.
@@ -12,7 +12,7 @@ import 'package:get_it/get_it.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:palette_generator/palette_generator.dart';
 
-import 'package:zenmusic/desktop/services/settings_manager.dart';
+import 'package:Bv-Music/desktop/services/settings_manager.dart';
 
 class DynamicAccent extends ChangeNotifier {
   DynamicAccent._();

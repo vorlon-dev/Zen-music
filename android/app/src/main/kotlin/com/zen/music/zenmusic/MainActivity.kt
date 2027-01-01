@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-package com.zen.music.zenmusic
+package com.zen.music.Bv-Music
 
 import android.Manifest
 import android.annotation.SuppressLint
@@ -25,23 +25,23 @@ import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import androidx.core.view.WindowCompat
 import com.ryanheise.audioservice.AudioServiceActivity
-import com.zen.music.zenmusic.addon.AddonClient
-import com.zen.music.zenmusic.addon.LosslessMusicApi
-import com.zen.music.zenmusic.ai.AiRemixAnalyzer
-import com.zen.music.zenmusic.dsp.core.BiquadFilter
-import com.zen.music.zenmusic.dsp.core.models.FilterType
-import com.zen.music.zenmusic.dsp.core.models.ParametricEQ
-import com.zen.music.zenmusic.dsp.core.models.ParametricEQBand
-import com.zen.music.zenmusic.dsp.core.parser.ParametricEQParser
-import com.zen.music.zenmusic.mirror.MirrorEngine
-import com.zen.music.zenmusic.innertube.ZenInnertubeResolver
-import com.zen.music.zenmusic.lossless.NativeAudioEngine
-import com.zen.music.zenmusic.lossless.broadcastNativeEqualizer
-import com.zen.music.zenmusic.potoken.ZenPoTokenBridge
-import com.zen.music.zenmusic.liquid.ZenLiquidGlassEngine
-import com.zen.music.zenmusic.liquid.ZenLiquidGlassViewFactory
-import com.zen.music.zenmusic.material3.Material3Tokens
-import com.zen.music.zenmusic.videoplayer.ZenVideoPlayerViewFactory
+import com.zen.music.Bv-Music.addon.AddonClient
+import com.zen.music.Bv-Music.addon.LosslessMusicApi
+import com.zen.music.Bv-Music.ai.AiRemixAnalyzer
+import com.zen.music.Bv-Music.dsp.core.BiquadFilter
+import com.zen.music.Bv-Music.dsp.core.models.FilterType
+import com.zen.music.Bv-Music.dsp.core.models.ParametricEQ
+import com.zen.music.Bv-Music.dsp.core.models.ParametricEQBand
+import com.zen.music.Bv-Music.dsp.core.parser.ParametricEQParser
+import com.zen.music.Bv-Music.mirror.MirrorEngine
+import com.zen.music.Bv-Music.innertube.ZenInnertubeResolver
+import com.zen.music.Bv-Music.lossless.NativeAudioEngine
+import com.zen.music.Bv-Music.lossless.broadcastNativeEqualizer
+import com.zen.music.Bv-Music.potoken.ZenPoTokenBridge
+import com.zen.music.Bv-Music.liquid.ZenLiquidGlassEngine
+import com.zen.music.Bv-Music.liquid.ZenLiquidGlassViewFactory
+import com.zen.music.Bv-Music.material3.Material3Tokens
+import com.zen.music.Bv-Music.videoplayer.ZenVideoPlayerViewFactory
 import kotlinx.coroutines.runBlocking
 import io.flutter.embedding.engine.FlutterEngine
 import io.flutter.plugin.common.EventChannel
@@ -451,7 +451,7 @@ class MainActivity : AudioServiceActivity() {
                             val pkg = applicationContext.packageName
                             // Dart sends the catalog's short id ('LogoZen1');
                             // launcherAliases() returns FULL component names
-                            // ('com.zen.music.zenmusic.LogoZen1'). Normalise
+                            // ('com.zen.music.Bv-Music.LogoZen1'). Normalise
                             // both sides or the membership check below can
                             // never pass — that was the slot_missing red box.
                             fun full(name: String) =
@@ -470,7 +470,7 @@ class MainActivity : AudioServiceActivity() {
                             // one of the aliases — never both. The old code
                             // enabled an alias while .MainActivity stayed
                             // enabled, so the launcher rendered TWO
-                            // zenmusic icons (the duplicate-icon bug).
+                            // Bv-Music icons (the duplicate-icon bug).
                             // Order matters: clear every alias, toggle
                             // .MainActivity against the pick, then enable
                             // the requested alias (none = default icon).
@@ -516,7 +516,7 @@ class MainActivity : AudioServiceActivity() {
 
     // Self-heal after an update. Older builds enabled the picked alias
     // without disabling .MainActivity, so the launcher ended up with TWO
-    // zenmusic icons and that state survives app updates (component
+    // Bv-Music icons and that state survives app updates (component
     // enabled-state is persisted by PackageManager). Rule: exactly one
     // launcher component is enabled — an alias OR the default activity.
     // Runs once per process start and only writes state that is actually
@@ -743,19 +743,19 @@ class MainActivity : AudioServiceActivity() {
                     )
                     "setVocalRemoval" -> {
                         val amount = (call.argument<Number>("amount") ?: 0).toFloat()
-                        com.zen.music.zenmusic.lossless.VocalRemovalState.amount =
+                        com.zen.music.Bv-Music.lossless.VocalRemovalState.amount =
                             amount.coerceIn(0f, 1f)
                         result.success(null)
                     }
                     "setRoomAmount" -> {
                         val amount = (call.argument<Number>("amount") ?: 0).toFloat()
-                        com.zen.music.zenmusic.lossless.SpatialAudioState.room =
+                        com.zen.music.Bv-Music.lossless.SpatialAudioState.room =
                             amount.coerceIn(0f, 1f)
                         result.success(null)
                     }
                     "setSpatialAudio" -> {
                         val mode = call.argument<Number>("mode")?.toInt() ?: 0
-                        com.zen.music.zenmusic.lossless.SpatialAudioState.mode =
+                        com.zen.music.Bv-Music.lossless.SpatialAudioState.mode =
                             if (mode in listOf(6, 8, 16, 18, 100)) mode else 0
                         result.success(null)
                     }

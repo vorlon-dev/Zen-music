@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 // Material 3 "cookie" artwork that spins while music plays.
 // Put in: lib/desktop/screens/player/widgets/cookie_artwork.dart
 
@@ -7,8 +7,8 @@ import 'dart:math';
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
 import 'package:just_audio_background/just_audio_background.dart';
-import 'package:zenmusic/desktop/core/widgets/square_artwork.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/core/widgets/square_artwork.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
 
 /// Scalloped artwork (M3 cookie shape).
 ///

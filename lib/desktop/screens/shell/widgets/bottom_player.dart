@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 import 'dart:math' as math;
@@ -10,13 +10,13 @@ import 'package:just_audio_background/just_audio_background.dart';
 import 'package:palette_generator/palette_generator.dart';
 import 'package:text_scroll/text_scroll.dart';
 
-import 'package:zenmusic/desktop/services/media_player.dart';
-import 'package:zenmusic/desktop/material3/m3_tokens.dart';
-import 'package:zenmusic/desktop/material3/m3_wavy_slider.dart';
-import 'package:zenmusic/desktop/services/settings_manager.dart';
-import 'package:zenmusic/desktop/utils/adaptive_widgets/buttons.dart';
-import 'package:zenmusic/desktop/utils/adaptive_widgets/progress_ring.dart';
-import 'package:zenmusic/desktop/utils/song_thumbnail.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/material3/m3_tokens.dart';
+import 'package:Bv-Music/desktop/material3/m3_wavy_slider.dart';
+import 'package:Bv-Music/desktop/services/settings_manager.dart';
+import 'package:Bv-Music/desktop/utils/adaptive_widgets/buttons.dart';
+import 'package:Bv-Music/desktop/utils/adaptive_widgets/progress_ring.dart';
+import 'package:Bv-Music/desktop/utils/song_thumbnail.dart';
 
 class BottomPlayer extends StatefulWidget {
   const BottomPlayer({super.key, this.onOpen});

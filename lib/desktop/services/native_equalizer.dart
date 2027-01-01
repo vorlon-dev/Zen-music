@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // Dart side of the native 15-band equalizer (the `zen/lossless` channel).
 //

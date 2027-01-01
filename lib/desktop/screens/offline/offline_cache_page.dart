@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'dart:async';
 import 'dart:io';
 

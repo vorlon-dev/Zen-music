@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:io' show Platform;
 import 'dart:math' as math;
@@ -11,15 +11,15 @@ import 'package:intl/intl.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'package:zenmusic/desktop/core/widgets/zen_logo.dart';
-import 'package:zenmusic/desktop/services/l10n.dart';
-import 'package:zenmusic/desktop/services/repo_stats_service.dart';
-import 'package:zenmusic/desktop/utils/zen_icons.dart';
-import 'package:zenmusic/desktop/utils/zen_settings_kit.dart';
+import 'package:Bv-Music/desktop/core/widgets/zen_logo.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/repo_stats_service.dart';
+import 'package:Bv-Music/desktop/utils/zen_icons.dart';
+import 'package:Bv-Music/desktop/utils/zen_settings_kit.dart';
 
 const _repo = 'https://github.com/vorlon-dev/Zen-music';
-const _website = 'https://zenmusic-d6t.pages.dev/';
-const _websiteLabel = 'zenmusic-d6t.pages.dev';
+const _website = 'https://Bv-Music-d6t.pages.dev/';
+const _websiteLabel = 'Bv-Music-d6t.pages.dev';
 const _telegramUser = 'zenpratam';
 const _telegramUrl = 'https://t.me/$_telegramUser';
 const _telegramAsset = 'assets/brands/telegram_logo.png';
@@ -107,7 +107,7 @@ class _AboutPageState extends State<AboutPage>
   String get _build => _info?.buildNumber ?? '…';
   String get _platform =>
       '${Platform.operatingSystem} ${Platform.operatingSystemVersion}'.trim();
-  String get _report => 'ZenMusic $_version ($_build)\n$_platform';
+  String get _report => 'Bv-Music $_version ($_build)\n$_platform';
 
   void _snack(String text) {
     if (!mounted) return;
@@ -309,14 +309,14 @@ class _AboutPageState extends State<AboutPage>
                                   icon: _I.people,
                                   title: 'Educational and research use'.tr,
                                   subtitle:
-                                      'ZenMusic is made for educational and research '
+                                      'Bv-Music is made for educational and research '
                                       'purposes only.',
                                 ),
                                 ZenRow(
                                   icon: _I.license,
                                   title: 'GPL-3.0 license'.tr,
                                   subtitle:
-                                      'ZenMusic is free software. Read the license.'
+                                      'Bv-Music is free software. Read the license.'
                                           .tr,
                                   trailing: Icon(ZenIcons.openExternal,
                                       size: 18, color: cs.onSurfaceVariant),
@@ -327,12 +327,12 @@ class _AboutPageState extends State<AboutPage>
                                   icon: _I.library,
                                   title: 'Open-source libraries'.tr,
                                   subtitle:
-                                      'Licenses of the packages ZenMusic uses'
+                                      'Licenses of the packages Bv-Music uses'
                                           .tr,
                                   chevron: true,
                                   onTap: () => showLicensePage(
                                     context: context,
-                                    applicationName: 'ZenMusic',
+                                    applicationName: 'Bv-Music',
                                     applicationVersion: '$_version ($_build)',
                                   ),
                                 ),
@@ -501,7 +501,7 @@ class _Hero extends StatelessWidget {
                   ),
                   const SizedBox(height: 18),
                   Text(
-                    'ZenMusic',
+                    'Bv-Music',
                     style: tt.displaySmall?.copyWith(
                       fontWeight: FontWeight.w800,
                       color: cs.onPrimaryContainer,

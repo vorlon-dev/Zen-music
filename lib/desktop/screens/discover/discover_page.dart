@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // Discover — "Music Flow" style (idea from Echo Music, GPL-3.0).
 // A full-screen vertical feed of songs. Swiping plays the song through the
@@ -23,16 +23,16 @@ import 'package:go_router/go_router.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:just_audio/just_audio.dart' show ProcessingState;
 import 'package:share_plus/share_plus.dart';
-import 'package:zenmusic/desktop/core/widgets/video_backdrop.dart';
-import 'package:zenmusic/desktop/instagram_canvas/instagram_canvas.dart';
-import 'package:zenmusic/desktop/services/discover_feed.dart';
-import 'package:zenmusic/desktop/services/download_manager.dart';
-import 'package:zenmusic/desktop/services/lyrics_service.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
-import 'package:zenmusic/desktop/services/shell_overlays_bus.dart';
-import 'package:zenmusic/desktop/spotify/spotify_canvas.dart';
-import 'package:zenmusic/desktop/utils/bottom_modals.dart';
-import 'package:zenmusic/desktop/utils/enhanced_image.dart';
+import 'package:Bv-Music/desktop/core/widgets/video_backdrop.dart';
+import 'package:Bv-Music/desktop/instagram_canvas/instagram_canvas.dart';
+import 'package:Bv-Music/desktop/services/discover_feed.dart';
+import 'package:Bv-Music/desktop/services/download_manager.dart';
+import 'package:Bv-Music/desktop/services/lyrics_service.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/services/shell_overlays_bus.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_canvas.dart';
+import 'package:Bv-Music/desktop/utils/bottom_modals.dart';
+import 'package:Bv-Music/desktop/utils/enhanced_image.dart';
 
 /// Shell branch indexes (Home, Search, Discover, Saved, Settings).
 const int _kHomeBranch = 0;

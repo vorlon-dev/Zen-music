@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // SP-78 · On-device tempo source for the remix brain.
 //
@@ -14,10 +14,10 @@ import 'dart:io';
 import 'package:flutter/services.dart';
 import 'package:path_provider/path_provider.dart';
 
-import 'package:zenmusic/desktop/services/ai_remix_models.dart';
-import 'package:zenmusic/desktop/services/beat_haptics.dart'
+import 'package:Bv-Music/desktop/services/ai_remix_models.dart';
+import 'package:Bv-Music/desktop/services/beat_haptics.dart'
     show BpmCache, DeezerTempoSource, TempoSource;
-import 'package:zenmusic/desktop/services/file_storage.dart';
+import 'package:Bv-Music/desktop/services/file_storage.dart';
 
 class AiTempoSource implements TempoSource {
   static const MethodChannel _ch = MethodChannel('zen/ai_remix');

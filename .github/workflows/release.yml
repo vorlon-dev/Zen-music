@@ -91,10 +91,10 @@ jobs:
             test -f "$OUT/$f.apk" || { echo "::error::missing $f.apk"; exit 1; }
           done
           mkdir -p release
-          cp "$OUT/app-release.apk"             "release/zenmusic-${{ github.ref_name }}-universal.apk"
-          cp "$OUT/app-arm64-v8a-release.apk"   "release/zenmusic-${{ github.ref_name }}-arm64-v8a.apk"
-          cp "$OUT/app-armeabi-v7a-release.apk" "release/zenmusic-${{ github.ref_name }}-armeabi-v7a.apk"
-          cp "$OUT/app-x86_64-release.apk"      "release/zenmusic-${{ github.ref_name }}-x86_64.apk"
+          cp "$OUT/app-release.apk"             "release/Bv-Music-${{ github.ref_name }}-universal.apk"
+          cp "$OUT/app-arm64-v8a-release.apk"   "release/Bv-Music-${{ github.ref_name }}-arm64-v8a.apk"
+          cp "$OUT/app-armeabi-v7a-release.apk" "release/Bv-Music-${{ github.ref_name }}-armeabi-v7a.apk"
+          cp "$OUT/app-x86_64-release.apk"      "release/Bv-Music-${{ github.ref_name }}-x86_64.apk"
           ls -lh release
           {
             echo "### APK sizes"
@@ -110,7 +110,7 @@ jobs:
       - name: Upload build artifacts (workflow run backup)
         uses: actions/upload-artifact@v4
         with:
-          name: zenmusic-apks-${{ github.ref_name }}
+          name: Bv-Music-apks-${{ github.ref_name }}
           path: |
             release/*.apk
             symbols-${{ github.ref_name }}.zip
@@ -125,10 +125,10 @@ jobs:
 
             | File | Best for |
             |---|---|
-            | `zenmusic-*-arm64-v8a.apk` | **Most phones (2017+) - smallest download** |
-            | `zenmusic-*-universal.apk` | Not sure? Works on every ARM phone (arm64 + arm32) |
-            | `zenmusic-*-armeabi-v7a.apk` | Older 32-bit phones |
-            | `zenmusic-*-x86_64.apk` | Emulators and x86 tablets |
+            | `Bv-Music-*-arm64-v8a.apk` | **Most phones (2017+) - smallest download** |
+            | `Bv-Music-*-universal.apk` | Not sure? Works on every ARM phone (arm64 + arm32) |
+            | `Bv-Music-*-armeabi-v7a.apk` | Older 32-bit phones |
+            | `Bv-Music-*-x86_64.apk` | Emulators and x86 tablets |
 
             Install `arm64-v8a` if unsure - it is the smallest.
         env:

@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // Community lossless mirrors (the Antra endpoint pool).
 //
@@ -47,7 +47,7 @@ class MirrorConfig {
   static Map<String, String> get jsonHeaders => {
     'X-API-Key': apiKey,
     'Accept': 'application/json',
-    'User-Agent': 'ZenMusic/1.0 (lossless mirror)',
+    'User-Agent': 'Bv-Music/1.0 (lossless mirror)',
   };
 
   /// True for loopback-passthrough targets that must carry the shared key

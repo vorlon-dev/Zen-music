@@ -1,9 +1,9 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:zenmusic/desktop/services/automix.dart';
-import 'package:zenmusic/desktop/services/beat_haptics.dart' show TempoSource;
-import 'package:zenmusic/desktop/services/lyrics_providers/genius.dart';
+import 'package:Bv-Music/desktop/services/automix.dart';
+import 'package:Bv-Music/desktop/services/beat_haptics.dart' show TempoSource;
+import 'package:Bv-Music/desktop/services/lyrics_providers/genius.dart';
 
 class _Fixed implements TempoSource {
   _Fixed(this.bpm);

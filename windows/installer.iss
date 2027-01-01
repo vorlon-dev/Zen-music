@@ -1,9 +1,9 @@
-; Script generated for ZenMusic Desktop
-#define MyAppName "ZenMusic"
+; Script generated for Bv-Music Desktop
+#define MyAppName "Bv-Music"
 #define MyAppVersion "1.0.0"
 #define MyAppPublisher "Vorlon Dev"
 #define MyAppURL "https://github.com/vorlon-dev/Zen-music"
-#define MyAppExeName "zenmusic.exe"
+#define MyAppExeName "Bv-Music.exe"
 
 [Setup]
 ; NOTE: AppId must remain the same for future updates to overwrite the old version.
@@ -21,7 +21,7 @@ ArchitecturesAllowed=x64
 ArchitecturesInstallIn64BitMode=x64
 ; Output settings
 OutputDir=Output
-OutputBaseFilename=ZenMusic-Setup-{#MyAppVersion}
+OutputBaseFilename=Bv-Music-Setup-{#MyAppVersion}
 SetupIconFile=..\windows\runner\resources\app_icon.ico
 Compression=lzma2
 SolidCompression=yes

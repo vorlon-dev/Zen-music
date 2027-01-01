@@ -1,14 +1,14 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
-import 'package:zenmusic/desktop/core/widgets/section_item.dart';
-import 'package:zenmusic/desktop/core/widgets/smart_back_leading.dart';
-import 'package:zenmusic/desktop/screens/chip/cubit/chip_cubit.dart';
-import 'package:zenmusic/desktop/utils/internet_guard.dart';
+import 'package:Bv-Music/desktop/core/widgets/section_item.dart';
+import 'package:Bv-Music/desktop/core/widgets/smart_back_leading.dart';
+import 'package:Bv-Music/desktop/screens/chip/cubit/chip_cubit.dart';
+import 'package:Bv-Music/desktop/utils/internet_guard.dart';
 import 'package:loading_indicator_m3e/loading_indicator_m3e.dart';
-import 'package:zenmusic/desktop/ytmusic/ytmusic.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytmusic.dart';
 class ChipPage extends StatelessWidget {
   const ChipPage({
     super.key,

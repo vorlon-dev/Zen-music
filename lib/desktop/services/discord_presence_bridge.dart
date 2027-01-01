@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // Discord Rich Presence bridge — DISABLED (no-op stub).
 //

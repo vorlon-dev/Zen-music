@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // Instagram reel canvas — resolution orchestrator.
 //
@@ -20,8 +20,8 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
-import 'package:zenmusic/desktop/instagram_canvas/instagram_canvas_config.dart';
-import 'package:zenmusic/desktop/instagram_canvas/reel_discovery.dart';
+import 'package:Bv-Music/desktop/instagram_canvas/instagram_canvas_config.dart';
+import 'package:Bv-Music/desktop/instagram_canvas/reel_discovery.dart';
 
 /// A ready-to-play backdrop result.
 class ReelResult {

@@ -1,8 +1,8 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-package com.zen.music.zenmusic.dsp.core
+package com.zen.music.Bv-Music.dsp.core
 
-import com.zen.music.zenmusic.dsp.core.models.FilterType
+import com.zen.music.Bv-Music.dsp.core.models.FilterType
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import kotlin.math.abs

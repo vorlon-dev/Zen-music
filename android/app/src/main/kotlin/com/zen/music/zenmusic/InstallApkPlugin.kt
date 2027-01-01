@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-package com.zen.music.zenmusic
+package com.zen.music.Bv-Music
 
 import android.content.Intent
 import android.content.pm.PackageManager

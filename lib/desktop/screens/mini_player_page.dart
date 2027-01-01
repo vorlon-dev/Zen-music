@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:io';
 
@@ -136,7 +136,7 @@ class _Titles extends StatelessWidget {
             const SizedBox(height: 1),
             Text(
               (track == null || track.artist.isEmpty)
-                  ? 'Play something in ZenMusic'
+                  ? 'Play something in Bv-Music'
                   : track.artist,
               maxLines: 1,
               overflow: TextOverflow.ellipsis,

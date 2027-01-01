@@ -1,13 +1,13 @@
-// ZenMusic · Home card: Smart Mix + weekly recap + Genre DNA + Discover.
+// Bv-Music · Home card: Smart Mix + weekly recap + Genre DNA + Discover.
 // Hidden until you have some listening history.
-import 'package:zenmusic/desktop/services/l10n.dart';
-import 'package:zenmusic/desktop/screens/library/friends_feed_page.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/screens/library/friends_feed_page.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
-import 'package:zenmusic/desktop/services/media_player.dart';
-import 'package:zenmusic/desktop/services/smart_mix_service.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/services/smart_mix_service.dart';
 
 class SmartMixCard extends StatefulWidget {
   const SmartMixCard({super.key});

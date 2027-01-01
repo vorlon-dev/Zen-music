@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // Which lyric sources run, and in what order. The lyric providers are ported
 // from BitChord (GPL-3.0, https://github.com/kushagrasinghx/BitChord).
@@ -12,10 +12,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import 'package:zenmusic/desktop/core/widgets/zen_logo.dart';
-import 'package:zenmusic/desktop/services/lyrics_providers/lyric_doc.dart';
-import 'package:zenmusic/desktop/services/lyrics_providers/lyrics_repository.dart';
-import 'package:zenmusic/desktop/utils/zen_settings_kit.dart';
+import 'package:Bv-Music/desktop/core/widgets/zen_logo.dart';
+import 'package:Bv-Music/desktop/services/lyrics_providers/lyric_doc.dart';
+import 'package:Bv-Music/desktop/services/lyrics_providers/lyrics_repository.dart';
+import 'package:Bv-Music/desktop/utils/zen_settings_kit.dart';
 
 class LyricSourcesPage extends StatefulWidget {
   const LyricSourcesPage({super.key});

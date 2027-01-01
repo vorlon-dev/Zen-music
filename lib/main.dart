@@ -1,13 +1,13 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/lyrics_romanizer.dart';
-import 'package:zenmusic/desktop/services/lyric_motion.dart';
-import 'package:zenmusic/desktop/services/lyric_translation.dart';
-import 'package:zenmusic/desktop/services/l10n.dart';
-import 'package:zenmusic/desktop/services/lyric_styles.dart';
-import 'package:zenmusic/desktop/services/sing_mode.dart';
-import 'package:zenmusic/desktop/services/spatial_audio.dart';
-import 'package:zenmusic/desktop/services/audio_vibe.dart';
+import 'package:Bv-Music/desktop/services/lyrics_romanizer.dart';
+import 'package:Bv-Music/desktop/services/lyric_motion.dart';
+import 'package:Bv-Music/desktop/services/lyric_translation.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/lyric_styles.dart';
+import 'package:Bv-Music/desktop/services/sing_mode.dart';
+import 'package:Bv-Music/desktop/services/spatial_audio.dart';
+import 'package:Bv-Music/desktop/services/audio_vibe.dart';
 import 'dart:async';
 import 'dart:io' show Platform;
 
@@ -18,24 +18,24 @@ import 'package:just_audio_background/just_audio_background.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
-import 'package:zenmusic/desktop/main.dart' show ZenDesktopApp, initialiseHive;
-import 'package:zenmusic/desktop/services/appearance_prefs.dart';
-import 'package:zenmusic/desktop/services/beat_haptics.dart';
-import 'package:zenmusic/desktop/services/ai_tempo_source.dart';
-import 'package:zenmusic/desktop/services/zen_wall_service.dart';
-import 'package:zenmusic/desktop/services/discover_feed.dart';
-import 'package:zenmusic/desktop/services/download_manager.dart';
-import 'package:zenmusic/desktop/services/file_storage.dart';
-import 'package:zenmusic/desktop/services/innertubex_bridge.dart';
-import 'package:zenmusic/desktop/services/library.dart';
-import 'package:zenmusic/desktop/services/lyrics.dart';
-import 'package:zenmusic/desktop/services/jam_service.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
-import 'package:zenmusic/desktop/services/settings_manager.dart';
-import 'package:zenmusic/desktop/services/yt_audio_stream.dart';
-import 'package:zenmusic/desktop/ytmusic/ytmusic.dart';
-import 'package:zenmusic/desktop/ytmusic/modals/yt_config.dart';
-import 'package:zenmusic/desktop/spotify/spotify_auth.dart';
+import 'package:Bv-Music/desktop/main.dart' show ZenDesktopApp, initialiseHive;
+import 'package:Bv-Music/desktop/services/appearance_prefs.dart';
+import 'package:Bv-Music/desktop/services/beat_haptics.dart';
+import 'package:Bv-Music/desktop/services/ai_tempo_source.dart';
+import 'package:Bv-Music/desktop/services/zen_wall_service.dart';
+import 'package:Bv-Music/desktop/services/discover_feed.dart';
+import 'package:Bv-Music/desktop/services/download_manager.dart';
+import 'package:Bv-Music/desktop/services/file_storage.dart';
+import 'package:Bv-Music/desktop/services/innertubex_bridge.dart';
+import 'package:Bv-Music/desktop/services/library.dart';
+import 'package:Bv-Music/desktop/services/lyrics.dart';
+import 'package:Bv-Music/desktop/services/jam_service.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/services/settings_manager.dart';
+import 'package:Bv-Music/desktop/services/yt_audio_stream.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytmusic.dart';
+import 'package:Bv-Music/desktop/ytmusic/modals/yt_config.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_auth.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -54,8 +54,8 @@ Future<void> main() async {
   final audioServerFuture = createAudioStreamServer();
   await Future.wait<void>([
     JustAudioBackground.init(
-      androidNotificationChannelId: 'com.zen.music.zenmusic.audio',
-      androidNotificationChannelName: 'ZenMusic Playback',
+      androidNotificationChannelId: 'com.zen.music.Bv-Music.audio',
+      androidNotificationChannelName: 'Bv-Music Playback',
       androidNotificationOngoing: true,
       androidStopForegroundOnPause: true,
     ),

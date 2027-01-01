@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 // Ported from BitChord (GPL-3.0) https://github.com/kushagrasinghx/BitChord — LrcRed.kt
 
 import 'dart:convert';
@@ -15,7 +15,7 @@ class LrcRed {
 
   static const String _base = 'https://lrc.red/';
   static const String _ua =
-      'ZenMusic/16.10 (desktop; +https://github.com/vorlon-dev/Zen-music)';
+      'Bv-Music/16.10 (desktop; +https://github.com/vorlon-dev/Zen-music)';
 
   /// How far a hit's length may be from the playing track's, in seconds.
   static const double _durationTolerance = 3.0;

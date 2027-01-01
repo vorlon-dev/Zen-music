@@ -1,10 +1,10 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-package com.zen.music.zenmusic
+package com.zen.music.Bv-Music
 
 import android.app.Application
 import android.content.pm.ApplicationInfo
-import com.zen.music.zenmusic.innertube.ZenInnertubeResolver
+import com.zen.music.Bv-Music.innertube.ZenInnertubeResolver
 
 /// Application-level init: starts the stream-extraction resolver's
 /// warm-up at process creation — earlier than

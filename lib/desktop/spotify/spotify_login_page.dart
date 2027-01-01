@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 import 'dart:convert';
@@ -11,8 +11,8 @@ import 'package:in_app_webview_flutter/flutter_inappwebview.dart';
 import 'package:go_router/go_router.dart';
 import 'package:path_provider/path_provider.dart';
 
-import 'package:zenmusic/desktop/spotify/spotify_auth.dart';
-import 'package:zenmusic/desktop/services/bottom_message.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_auth.dart';
+import 'package:Bv-Music/desktop/services/bottom_message.dart';
 
 class SpotifyLoginPage extends StatefulWidget {
   const SpotifyLoginPage({super.key});
@@ -410,7 +410,7 @@ class _SpotifyLoginPageState extends State<SpotifyLoginPage> {
                         const SizedBox(height: 8),
                         Text(
                           'Sign in exactly like on the website. When '
-                              'open.spotify.com shows you as signed in, ZenMusic '
+                              'open.spotify.com shows you as signed in, Bv-Music '
                               'captures the session automatically (the sp_dc '
                               'cookie, HttpOnly included) and closes the window.',
                           style: Theme.of(context).textTheme.bodyMedium,

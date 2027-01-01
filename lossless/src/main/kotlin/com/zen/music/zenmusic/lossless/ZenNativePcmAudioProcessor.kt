@@ -1,8 +1,8 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 @file:OptIn(androidx.media3.common.util.UnstableApi::class)
 
-package com.zen.music.zenmusic.lossless
+package com.zen.music.Bv-Music.lossless
 
 import androidx.media3.common.C
 import androidx.media3.common.audio.AudioProcessor

@@ -1,14 +1,14 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:zenmusic/desktop/screens/settings/player/native_eq_view.dart';
-import 'package:zenmusic/desktop/services/eq_models.dart';
-import 'package:zenmusic/desktop/services/native_equalizer.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
-import 'package:zenmusic/desktop/utils/zen_settings_kit.dart';
+import 'package:Bv-Music/desktop/screens/settings/player/native_eq_view.dart';
+import 'package:Bv-Music/desktop/services/eq_models.dart';
+import 'package:Bv-Music/desktop/services/native_equalizer.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/utils/zen_settings_kit.dart';
 
 class EqualizerPage extends StatefulWidget {
   const EqualizerPage({super.key});
@@ -191,7 +191,7 @@ class _Body extends StatelessWidget {
             const SizedBox(height: 20),
             Text(
               'Bands are the device equalizer — applies system-wide to '
-                  'ZenMusic playback while enabled.',
+                  'Bv-Music playback while enabled.',
               textAlign: TextAlign.center,
               style: Theme.of(context)
                   .textTheme

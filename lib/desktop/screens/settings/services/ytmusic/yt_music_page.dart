@@ -1,13 +1,13 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:zenmusic/desktop/screens/settings/services/ytmusic/cubit/ytmusic_cubit.dart';
-import 'package:zenmusic/desktop/screens/settings/widgets/setting_item.dart';
-import 'package:zenmusic/desktop/themes/text_styles.dart';
-import 'package:zenmusic/desktop/utils/bottom_modals.dart';
+import 'package:Bv-Music/desktop/screens/settings/services/ytmusic/cubit/ytmusic_cubit.dart';
+import 'package:Bv-Music/desktop/screens/settings/widgets/setting_item.dart';
+import 'package:Bv-Music/desktop/themes/text_styles.dart';
+import 'package:Bv-Music/desktop/utils/bottom_modals.dart';
 
 class YTMusicPage extends StatelessWidget {
   const YTMusicPage({super.key});

@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:convert';
 import 'dart:io';
@@ -1005,7 +1005,7 @@ class LyricsService {
 
   static const String _host = 'lrclib.net';
   static const String _ua =
-      'ZenMusic/16.10 (desktop; +https://github.com/vorlon-dev/Zen-music)';
+      'Bv-Music/16.10 (desktop; +https://github.com/vorlon-dev/Zen-music)';
 
   static HttpClient? _http;
   static Box? _box;

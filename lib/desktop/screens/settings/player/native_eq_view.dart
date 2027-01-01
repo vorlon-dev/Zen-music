@@ -1,13 +1,13 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // Equalizer UI: on/off switch, preset chips and 15 vertical band sliders.
 // Layout idea and presets follow LastWave
 // (https://github.com/Clash-Projects/LastWave-Native, GPL-3.0).
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'package:flutter/material.dart';
-import 'package:zenmusic/desktop/services/native_equalizer.dart';
-import 'package:zenmusic/desktop/utils/zen_settings_kit.dart';
+import 'package:Bv-Music/desktop/services/native_equalizer.dart';
+import 'package:Bv-Music/desktop/utils/zen_settings_kit.dart';
 
 class NativeEqView extends StatefulWidget {
   const NativeEqView({super.key});
@@ -183,7 +183,7 @@ class _NativeEqViewState extends State<NativeEqView> {
         padding: const EdgeInsets.only(top: 16),
         child: Text(
           'Boost or cut each frequency by up to 8 dB. Changes apply to '
-              'ZenMusic playback right away.',
+              'Bv-Music playback right away.',
           textAlign: TextAlign.center,
           style: tt.bodySmall?.copyWith(color: cs.onSurfaceVariant),
         ),

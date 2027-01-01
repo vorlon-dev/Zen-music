@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // Spring physics + timing for the "Apple" lyric animation: line spring,
 // word rise, per-letter swell on long held words, and the breathing dots

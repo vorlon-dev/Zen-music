@@ -1,16 +1,16 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // Track sheet: song info, per-song stream quality picker, save to playlist
 // and download. Opened from the player's (i) button.
 
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
-import 'package:zenmusic/desktop/lossless/lossless_quality.dart';
-import 'package:zenmusic/desktop/lossless/lossless_service.dart';
-import 'package:zenmusic/desktop/lossless/song_quality.dart';
-import 'package:zenmusic/desktop/services/download_manager.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
-import 'package:zenmusic/desktop/utils/bottom_modals.dart';
+import 'package:Bv-Music/desktop/lossless/lossless_quality.dart';
+import 'package:Bv-Music/desktop/lossless/lossless_service.dart';
+import 'package:Bv-Music/desktop/lossless/song_quality.dart';
+import 'package:Bv-Music/desktop/services/download_manager.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/utils/bottom_modals.dart';
 
 Future<void> showTrackSheet(BuildContext context, Map song) {
   return showModalBottomSheet<void>(

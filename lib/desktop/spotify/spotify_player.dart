@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 import 'dart:convert';
@@ -9,8 +9,8 @@ import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
-import 'package:zenmusic/desktop/spotify/spotify_auth.dart';
-import 'package:zenmusic/desktop/spotify/spotify_config.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_auth.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_config.dart';
 import 'package:http/http.dart' as http;
 
 class SpotifyResolvedTrack {
@@ -306,7 +306,7 @@ class SpotifyPlayer {
               'device_type': 'computer',
               'metadata': {},
               'model': 'web_player',
-              'name': 'ZenMusic Player',
+              'name': 'Bv-Music Player',
               'platform_identifier': SpotifyConfig.userAgent
                   .replaceAll('Mozilla/5.0 ', ''),
               'is_group': false,

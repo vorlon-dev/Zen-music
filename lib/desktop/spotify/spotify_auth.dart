@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 import 'dart:convert';
@@ -7,7 +7,7 @@ import 'package:crypto/crypto.dart';
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:http/http.dart' as http;
-import 'package:zenmusic/desktop/spotify/spotify_config.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_config.dart';
 
 class SpotifyAuth {
   SpotifyAuth._();

@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-package com.zen.music.zenmusic.addon
+package com.zen.music.Bv-Music.addon
 
 
 import android.util.Log
@@ -72,7 +72,7 @@ private data class TidalCandidateItem(
 }
 
 class LosslessMusicApi(okHttpClient: OkHttpClient = OkHttpClient()) {
-    // ZenMusic: pushed from Dart via zen/addon "configure". No Kotlin
+    // Bv-Music: pushed from Dart via zen/addon "configure". No Kotlin
     // settings layer — persistence lives Dart-side.
     @Volatile var addonUrl: String? = null
     @Volatile var addonEnabled: Boolean = false

@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -11,20 +11,20 @@ import 'package:get_it/get_it.dart';
 import 'package:provider/provider.dart';
 import 'package:loading_indicator_m3e/loading_indicator_m3e.dart';
 
-import 'package:zenmusic/desktop/core/widgets/section_item.dart';
-import 'package:zenmusic/desktop/core/widgets/smart_back_leading.dart';
-import 'package:zenmusic/desktop/core/extensions.dart';
-import 'package:zenmusic/desktop/screens/browse/cubit/browse_cubit.dart';
-import 'package:zenmusic/desktop/services/bottom_message.dart';
-import 'package:zenmusic/desktop/services/library.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
-import 'package:zenmusic/desktop/themes/colors.dart';
-import 'package:zenmusic/desktop/utils/adaptive_widgets/adaptive_widgets.dart';
-import 'package:zenmusic/desktop/utils/bottom_modals.dart';
-import 'package:zenmusic/desktop/utils/enhanced_image.dart';
-import 'package:zenmusic/desktop/utils/internet_guard.dart';
-import 'package:zenmusic/desktop/utils/smooth_scroll.dart';
-import 'package:zenmusic/desktop/ytmusic/ytmusic.dart';
+import 'package:Bv-Music/desktop/core/widgets/section_item.dart';
+import 'package:Bv-Music/desktop/core/widgets/smart_back_leading.dart';
+import 'package:Bv-Music/desktop/core/extensions.dart';
+import 'package:Bv-Music/desktop/screens/browse/cubit/browse_cubit.dart';
+import 'package:Bv-Music/desktop/services/bottom_message.dart';
+import 'package:Bv-Music/desktop/services/library.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/themes/colors.dart';
+import 'package:Bv-Music/desktop/utils/adaptive_widgets/adaptive_widgets.dart';
+import 'package:Bv-Music/desktop/utils/bottom_modals.dart';
+import 'package:Bv-Music/desktop/utils/enhanced_image.dart';
+import 'package:Bv-Music/desktop/utils/internet_guard.dart';
+import 'package:Bv-Music/desktop/utils/smooth_scroll.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytmusic.dart';
 
 class BrowsePage extends StatelessWidget {
   final Map<String, dynamic> endpoint;

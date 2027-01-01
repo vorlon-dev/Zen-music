@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:io';
 import 'dart:math';
@@ -9,7 +9,7 @@ import 'package:expandable_text/expandable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
-import 'package:zenmusic/desktop/ytmusic/ytmusic.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytmusic.dart';
 
 import '../../services/bottom_message.dart';
 import '../../themes/text_styles.dart';

@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 import 'dart:convert';
@@ -9,9 +9,9 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
-import 'package:zenmusic/desktop/spotify/spotify_auth.dart';
-import 'package:zenmusic/desktop/spotify/spotify_player.dart';
-import 'package:zenmusic/desktop/spotify/spotify_config.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_auth.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_player.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_config.dart';
 
 const String _kSpLicenseUrl =
     'https://gae2-spclient.spotify.com/widevine-license/v1/audio/license';

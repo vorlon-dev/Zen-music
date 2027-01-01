@@ -1,10 +1,10 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // Per-song stream quality choice. Overrides Settings -> Song quality for
 // ONE song; stored in the SETTINGS Hive box as {videoId: tierIndex}.
 
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:zenmusic/desktop/lossless/lossless_quality.dart';
+import 'package:Bv-Music/desktop/lossless/lossless_quality.dart';
 
 class SongQuality {
   SongQuality._();

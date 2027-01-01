@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 import 'dart:convert';
@@ -12,9 +12,9 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 
-import 'package:zenmusic/desktop/spotify/spotify_auth.dart';
-import 'package:zenmusic/desktop/spotify/spotify_player.dart';
-import 'package:zenmusic/desktop/spotify/spotify_config.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_auth.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_player.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_config.dart';
 
 class SpotifyDesktopEngine {
   SpotifyDesktopEngine._();
@@ -44,7 +44,7 @@ class SpotifyDesktopEngine {
 
   static const String _pageHtml = r'''
 <!DOCTYPE html>
-<html><head><title>ZenMusic</title></head><body><audio id="a"></audio><script>
+<html><head><title>Bv-Music</title></head><body><audio id="a"></audio><script>
 window.__sp4 = { phase: 'boot', lines: [], challenge: null,
                 licenseResponse: null, startResult: null,
                 state: {pos: 0, dur: 0, playing: false, ended: false} };
@@ -53,7 +53,7 @@ const A = document.getElementById('a');
 
 window.__zenTrackMeta = function(m) {
   try {
-    var t  = (m && m.title)   ? String(m.title)   : 'ZenMusic';
+    var t  = (m && m.title)   ? String(m.title)   : 'Bv-Music';
     var ar = (m && m.artist)  ? String(m.artist)  : '';
     var al = (m && m.album)   ? String(m.album)   : '';
     var aw = (m && m.artwork) ? String(m.artwork) : '';
@@ -456,7 +456,7 @@ setInterval(async () => {
   Future<void> _pushMediaSessionMeta(
       Webview wv, Map<String, dynamic> song) async {
     try {
-      final String title = (song['title'] ?? 'ZenMusic').toString();
+      final String title = (song['title'] ?? 'Bv-Music').toString();
       String artist = '';
       final artists = song['artists'];
       if (artists is List && artists.isNotEmpty) {

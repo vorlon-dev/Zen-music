@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/screens/player/widgets/lyrics_actions.dart';
+import 'package:Bv-Music/desktop/screens/player/widgets/lyrics_actions.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -9,13 +9,13 @@ import 'package:just_audio_background/just_audio_background.dart';
 import 'package:loading_indicator_m3e/loading_indicator_m3e.dart';
 import 'package:wakelock_plus/wakelock_plus.dart';
 
-import 'package:zenmusic/desktop/screens/player/synced_lyrics_view.dart';
-import 'package:zenmusic/desktop/screens/player/widgets/apple_mesh.dart';
-import 'package:zenmusic/desktop/services/appearance_prefs.dart';
-import 'package:zenmusic/desktop/services/lyrics_service.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
-import 'package:zenmusic/desktop/services/settings_manager.dart';
-import 'package:zenmusic/desktop/spotify/spotify_lyrics.dart';
+import 'package:Bv-Music/desktop/screens/player/synced_lyrics_view.dart';
+import 'package:Bv-Music/desktop/screens/player/widgets/apple_mesh.dart';
+import 'package:Bv-Music/desktop/services/appearance_prefs.dart';
+import 'package:Bv-Music/desktop/services/lyrics_service.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/services/settings_manager.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_lyrics.dart';
 
 class LyricsBox extends StatefulWidget {
   const LyricsBox({

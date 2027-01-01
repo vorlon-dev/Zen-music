@@ -5,7 +5,7 @@ import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:http/http.dart' as http;
-import 'package:zenmusic/desktop/services/lastfm_service.dart' show kLastfmApiKey;
+import 'package:Bv-Music/desktop/services/lastfm_service.dart' show kLastfmApiKey;
 
 String _artistOf(Map s) {
   final a = s['artists'] ?? s['artist'] ?? s['subtitle'];

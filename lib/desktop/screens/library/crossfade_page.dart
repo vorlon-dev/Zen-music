@@ -1,12 +1,12 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 
-import 'package:zenmusic/desktop/services/automix.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/services/automix.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
 
 class CrossfadePage extends StatefulWidget {
   const CrossfadePage({super.key});

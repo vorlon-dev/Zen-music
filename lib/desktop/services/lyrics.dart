@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import '../models/lyrics_model.dart';
 import 'lrcnet_api.dart';

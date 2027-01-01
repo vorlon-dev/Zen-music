@@ -1,7 +1,7 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:zenmusic/desktop/services/lyrics_service.dart';
+import 'package:Bv-Music/desktop/services/lyrics_service.dart';
 
 void main() {
   group('MetadataCleaner.clean titles', () {

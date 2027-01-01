@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 import 'dart:convert';
@@ -136,7 +136,7 @@ class LastfmService {
         req.response.headers.contentType = ContentType.html;
         req.response.write('<html><body style="font-family:sans-serif;'
             'text-align:center;padding-top:60px">'
-            '<h2>ZenMusic is connected to Last.fm</h2>'
+            '<h2>Bv-Music is connected to Last.fm</h2>'
             '<p>You can close this tab and return to the app.</p>'
             '</body></html>');
         await req.response.close();
@@ -190,7 +190,7 @@ class LastfmService {
     return 'Connected as ${_user.value}.';
   }
 
-  /// Disconnects ZenMusic. The session key also disappears from Last.fm's
+  /// Disconnects Bv-Music. The session key also disappears from Last.fm's
   /// side only when the user revokes the app in their Last.fm settings.
   Future<void> logout() async {
     _sessionKey = null;

@@ -1,12 +1,12 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-package com.zen.music.zenmusic.dsp.audio
+package com.zen.music.Bv-Music.dsp.audio
 
 import androidx.media3.common.C
 import androidx.media3.common.audio.AudioProcessor
-import com.zen.music.zenmusic.dsp.core.models.FilterType
-import com.zen.music.zenmusic.dsp.core.models.ParametricEQ
-import com.zen.music.zenmusic.dsp.core.models.ParametricEQBand
+import com.zen.music.Bv-Music.dsp.core.models.FilterType
+import com.zen.music.Bv-Music.dsp.core.models.ParametricEQ
+import com.zen.music.Bv-Music.dsp.core.models.ParametricEQBand
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue

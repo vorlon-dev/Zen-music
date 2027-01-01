@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/download_tagger.dart';
+import 'package:Bv-Music/desktop/services/download_tagger.dart';
 import 'dart:collection';
 import 'dart:io';
 import 'dart:typed_data';
@@ -14,7 +14,7 @@ import 'package:youtube_explode_dart/youtube_explode_dart.dart';
 import 'file_storage.dart';
 import 'settings_manager.dart';
 import 'yt_audio_stream.dart';
-import 'package:zenmusic/desktop/ytmusic/ytmusic.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytmusic.dart';
 
 Box _box = Hive.box('DOWNLOADS');
 

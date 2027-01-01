@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-package com.zen.music.zenmusic.innertube
+package com.zen.music.Bv-Music.innertube
 
 import android.content.Context
 import android.os.SystemClock
@@ -11,7 +11,7 @@ import com.music.innertube.models.WatchEndpoint
 import com.music.innertube.models.YouTubeClient
 import com.music.innertube.models.YouTubeLocale
 import com.music.innertube.models.response.PlayerResponse
-import com.zen.music.zenmusic.potoken.ZenPoTokenBridge
+import com.zen.music.Bv-Music.potoken.ZenPoTokenBridge
 import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope

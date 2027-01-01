@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // Bottom chrome + player in ONE component (phones only, solid surfaces — no
 // glass, no blur).
@@ -24,7 +24,7 @@ import 'package:get_it/get_it.dart';
 import 'package:just_audio_background/just_audio_background.dart'
     show MediaItem;
 
-import 'package:zenmusic/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
 
 const double kChromeCircle = 56;
 const double kChromeNavHeight = 64;

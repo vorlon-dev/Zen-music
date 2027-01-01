@@ -1,4 +1,4 @@
-// ZenMusic · six lyric styles: Prism (default), Classic karaoke, Bold card,
+// Bv-Music · six lyric styles: Prism (default), Classic karaoke, Bold card,
 // Glow, Typewriter, Calm. Persisted in Hive 'SETTINGS' (LYRIC_STYLE).
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';

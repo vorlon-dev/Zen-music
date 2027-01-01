@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:io';
 import 'dart:ui' show ImageFilter;
@@ -8,7 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
 
-import 'package:zenmusic/desktop/services/settings_manager.dart';
+import 'package:Bv-Music/desktop/services/settings_manager.dart';
 
 import 'liquid_backdrop.dart' show kZenGlassViewType;
 import 'liquid_bridge.dart';

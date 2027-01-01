@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // SP71 — Blowfish for the Deezer mirror probe (Kotlin port of
 // lib/desktop/lossless/blowfish.dart). The Deezer CDN encrypts every third
@@ -15,7 +15,7 @@
 // 0ACEAB0FC6A0A28D and 7CA110454A1A6E57 / 01A1D6D039776742 ->
 // 59C68245EB05282B) and against pycryptodome CBC.
 
-package com.zen.music.zenmusic.mirror
+package com.zen.music.Bv-Music.mirror
 
 // SP71: generated from lib/desktop/lossless/blowfish.dart (_pInit/_sInit)
 // by scripts/gen_blowfish_kt.py — do not edit by hand.

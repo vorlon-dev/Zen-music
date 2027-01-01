@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'dart:async';
 import 'dart:io' show Platform;
 
@@ -9,11 +9,11 @@ import 'package:go_router/go_router.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 
-import 'package:zenmusic/desktop/screens/youtube/yt_comments_sheet.dart';
-import 'package:zenmusic/desktop/screens/youtube/yt_ui.dart';
-import 'package:zenmusic/desktop/services/yt_video_engine.dart';
-import 'package:zenmusic/desktop/services/yt_audio_stream.dart' show ytExplode;
-import 'package:zenmusic/desktop/youtube/yt_browse.dart';
+import 'package:Bv-Music/desktop/screens/youtube/yt_comments_sheet.dart';
+import 'package:Bv-Music/desktop/screens/youtube/yt_ui.dart';
+import 'package:Bv-Music/desktop/services/yt_video_engine.dart';
+import 'package:Bv-Music/desktop/services/yt_audio_stream.dart' show ytExplode;
+import 'package:Bv-Music/desktop/youtube/yt_browse.dart';
 import 'package:youtube_explode_dart/youtube_explode_dart.dart' as yexp;
 
 class YtShortsFeed extends StatefulWidget {

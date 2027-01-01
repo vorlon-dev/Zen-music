@@ -1,10 +1,10 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-package com.zen.music.zenmusic.dsp.controller
+package com.zen.music.Bv-Music.dsp.controller
 
-import com.zen.music.zenmusic.dsp.core.models.FilterType
-import com.zen.music.zenmusic.dsp.core.models.ParametricEQBand
-import com.zen.music.zenmusic.dsp.core.models.SavedEQProfile
+import com.zen.music.Bv-Music.dsp.core.models.FilterType
+import com.zen.music.Bv-Music.dsp.core.models.ParametricEQBand
+import com.zen.music.Bv-Music.dsp.core.models.SavedEQProfile
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull

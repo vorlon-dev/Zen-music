@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-// ZenMusic — standalone YouTube *video* search (pure Dart, every platform).
+// Bv-Music — standalone YouTube *video* search (pure Dart, every platform).
 // Uses YouTube's public Innertube search endpoint with the "Videos" filter,
 // so results are real YouTube videos (covers, live, interviews, lyric
 // videos...), not only YouTube Music songs.

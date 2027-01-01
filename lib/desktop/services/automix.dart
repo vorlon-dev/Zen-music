@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // Automix: a DJ-style transition planner that sits on top of CrossfadeEngine.
 // Inspired by BitChord's Automix (GPL-3.0,

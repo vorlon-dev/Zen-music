@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 import 'dart:math' as math;
@@ -7,9 +7,9 @@ import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:just_audio/just_audio.dart' show ProcessingState;
 
-import 'package:zenmusic/desktop/services/jam_service.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
-import 'package:zenmusic/desktop/ytmusic/ytmusic.dart';
+import 'package:Bv-Music/desktop/services/jam_service.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytmusic.dart';
 
 class JamPlaybackSync {
   JamPlaybackSync._();

@@ -1,7 +1,7 @@
-// ZenMusic · Spatial audio ("6D" / "16D"): on-device orbiting-sound effect for headphones.
+// Bv-Music · Spatial audio ("6D" / "16D"): on-device orbiting-sound effect for headphones.
 @file:OptIn(androidx.media3.common.util.UnstableApi::class)
 
-package com.zen.music.zenmusic.lossless
+package com.zen.music.Bv-Music.lossless
 
 import androidx.media3.common.C
 import androidx.media3.common.audio.AudioProcessor

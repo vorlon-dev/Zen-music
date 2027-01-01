@@ -1,8 +1,8 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'package:flutter/material.dart';
 
-import 'package:zenmusic/desktop/lossless/lossless_quality.dart';
+import 'package:Bv-Music/desktop/lossless/lossless_quality.dart';
 
 class LosslessQualityPage extends StatefulWidget {
   const LosslessQualityPage({super.key});

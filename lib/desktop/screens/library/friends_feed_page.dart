@@ -1,10 +1,10 @@
-// ZenMusic · what your Last.fm friends are playing.
-import 'package:zenmusic/desktop/services/l10n.dart';
+// Bv-Music · what your Last.fm friends are playing.
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'package:zenmusic/desktop/services/lastfm_service.dart';
-import 'package:zenmusic/desktop/services/smart_mix_service.dart';
+import 'package:Bv-Music/desktop/services/lastfm_service.dart';
+import 'package:Bv-Music/desktop/services/smart_mix_service.dart';
 
 class FriendsFeedPage extends StatefulWidget {
   const FriendsFeedPage({super.key});

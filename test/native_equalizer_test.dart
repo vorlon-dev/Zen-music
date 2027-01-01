@@ -1,7 +1,7 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:zenmusic/desktop/services/native_equalizer.dart';
+import 'package:Bv-Music/desktop/services/native_equalizer.dart';
 
 void main() {
   group('NativeEqualizer layout', () {

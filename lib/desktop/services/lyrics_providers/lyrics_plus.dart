@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 // Ported from BitChord (GPL-3.0) https://github.com/kushagrasinghx/BitChord — LyricsPlus.kt
 
 import 'dart:async';

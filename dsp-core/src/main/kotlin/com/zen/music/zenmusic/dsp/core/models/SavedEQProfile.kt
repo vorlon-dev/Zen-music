@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-package com.zen.music.zenmusic.dsp.core.models
+package com.zen.music.Bv-Music.dsp.core.models
 
 import kotlinx.serialization.Serializable
 

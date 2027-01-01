@@ -1,12 +1,12 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-import 'package:zenmusic/desktop/screens/player/synced_lyrics_view.dart';
-import 'package:zenmusic/desktop/services/lyrics_service.dart';
+import 'package:Bv-Music/desktop/screens/player/synced_lyrics_view.dart';
+import 'package:Bv-Music/desktop/services/lyrics_service.dart';
 
 LyricWord _w(int ms, int dur, String text) =>
     LyricWord(timeMs: ms, durationMs: dur, text: text);

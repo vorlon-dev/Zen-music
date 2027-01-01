@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>ZenMusic</string>
+	<string>Bv-Music</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -15,7 +15,7 @@
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
-	<string>zenmusic</string>
+	<string>Bv-Music</string>
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
@@ -78,13 +78,13 @@
 		<true/>
 	</dict>
 	<key>NSLocalNetworkUsageDescription</key>
-	<string>ZenMusic uses the local network for Jam sessions and its built-in audio stream.</string>
+	<string>Bv-Music uses the local network for Jam sessions and its built-in audio stream.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>ZenMusic lets you pick images for playlist covers and wallpapers.</string>
+	<string>Bv-Music lets you pick images for playlist covers and wallpapers.</string>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSPhotoLibraryAddUsageDescription</key>
-	<string>ZenMusic can save album art and shared images to your photo library.</string>
+	<string>Bv-Music can save album art and shared images to your photo library.</string>
 	<key>LSApplicationQueriesSchemes</key>
 	<array>
 		<string>https</string>

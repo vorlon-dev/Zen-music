@@ -1,11 +1,11 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:pub_semver/pub_semver.dart';
-import 'package:zenmusic/desktop/services/update_service/models/update_info.dart';
+import 'package:Bv-Music/desktop/services/update_service/models/update_info.dart';
 
 class UpdateService {
   // Using GitHub Releases API for your repo

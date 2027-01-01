@@ -1,4 +1,4 @@
-// ZenMusic · "Romanize lyrics" setting: shows Hindi, Tamil, Telugu, Kannada,
+// Bv-Music · "Romanize lyrics" setting: shows Hindi, Tamil, Telugu, Kannada,
 // Malayalam, Bengali, Gujarati, Punjabi, Japanese kana, Korean and Russian
 // lyrics in Latin letters. Works offline. Lines that are already in Latin
 // letters are never touched.

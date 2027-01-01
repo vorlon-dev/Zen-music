@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-// ZenMusic — Seek bar picker page (opened from Settings > Personalization).
+// Bv-Music — Seek bar picker page (opened from Settings > Personalization).
 //
 // * Swipe (or use the arrow keys / chevrons) through all 7 ZenSlider styles
 //   in a live, interactive preview that looks like the real player.
@@ -13,7 +13,7 @@
 // Open it with:
 //   Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SeekBarPage()));
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'dart:async';
 import 'dart:ui' show FontFeature;
 
@@ -22,10 +22,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart'
     show HapticFeedback, LogicalKeyboardKey;
 
-import 'package:zenmusic/desktop/services/appearance_prefs.dart';
-import 'package:zenmusic/desktop/themes/text_styles.dart';
-import 'package:zenmusic/desktop/utils/adaptive_widgets/adaptive_widgets.dart';
-import 'package:zenmusic/desktop/utils/zen_slider.dart';
+import 'package:Bv-Music/desktop/services/appearance_prefs.dart';
+import 'package:Bv-Music/desktop/themes/text_styles.dart';
+import 'package:Bv-Music/desktop/utils/adaptive_widgets/adaptive_widgets.dart';
+import 'package:Bv-Music/desktop/utils/zen_slider.dart';
 
 // Icon table: change a name here if your fluentui_system_icons lacks one.
 class _I {

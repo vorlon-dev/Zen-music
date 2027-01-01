@@ -1,13 +1,13 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'package:bloc/bloc.dart';
 import 'package:hive/hive.dart';
 import 'package:meta/meta.dart';
 
-import 'package:zenmusic/desktop/ytmusic/ytmusic.dart';
-import 'package:zenmusic/desktop/services/jiosaavn_service.dart';
-import 'package:zenmusic/desktop/services/youtube_video_search.dart';
-import 'package:zenmusic/desktop/spotify/spotify_search.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytmusic.dart';
+import 'package:Bv-Music/desktop/services/jiosaavn_service.dart';
+import 'package:Bv-Music/desktop/services/youtube_video_search.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_search.dart';
 
 part 'search_state.dart';
 

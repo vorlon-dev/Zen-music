@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:io';
 
@@ -12,7 +12,7 @@ class LiquidGlassBridge {
 
   static final LiquidGlassBridge instance = LiquidGlassBridge._();
 
-  static const MethodChannel _channel = MethodChannel('zenmusic/liquid_glass');
+  static const MethodChannel _channel = MethodChannel('Bv-Music/liquid_glass');
 
   ZenGlassTier _tier = ZenGlassTier.unknown;
   bool _warmedUp = false;

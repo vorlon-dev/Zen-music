@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 import 'dart:convert';
@@ -28,12 +28,12 @@ import 'lastfm_service.dart';
 import 'mini_player_bridge.dart';
 import 'lyrics_overlay_bridge.dart';
 import '../backdrop/windows_backdrop_service.dart';
-import 'package:zenmusic/desktop/ytmusic/ytmusic.dart';
-import 'package:zenmusic/desktop/spotify/spotify_player.dart';
-import 'package:zenmusic/desktop/spotify/spotify_auth.dart';
-import 'package:zenmusic/desktop/spotify/spotify_config.dart';
-import 'package:zenmusic/desktop/spotify/spotify_desktop_engine.dart';
-import 'package:zenmusic/hive/zen_duration_adapter.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytmusic.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_player.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_auth.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_config.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_desktop_engine.dart';
+import 'package:Bv-Music/hive/zen_duration_adapter.dart';
 
 
 // Widevine license endpoint for web-player CENC audio. Consumed by the

@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-package com.zen.music.zenmusic.videoplayer
+package com.zen.music.Bv-Music.videoplayer
 
 import android.content.Context
 import io.flutter.plugin.common.BinaryMessenger

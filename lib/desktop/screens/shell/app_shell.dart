@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 import 'dart:io';
@@ -10,11 +10,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show ScrollDirection;
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
-import 'package:zenmusic/desktop/liquid/glass_panel.dart';
-import 'package:zenmusic/desktop/screens/player/player_page.dart';
-import 'package:zenmusic/desktop/services/download_manager.dart';
-import 'package:zenmusic/desktop/services/settings_manager.dart';
-import 'package:zenmusic/desktop/services/shell_overlays_bus.dart';
+import 'package:Bv-Music/desktop/liquid/glass_panel.dart';
+import 'package:Bv-Music/desktop/screens/player/player_page.dart';
+import 'package:Bv-Music/desktop/services/download_manager.dart';
+import 'package:Bv-Music/desktop/services/settings_manager.dart';
+import 'package:Bv-Music/desktop/services/shell_overlays_bus.dart';
 import 'widgets/bottom_player.dart';
 
 class AppShell extends StatefulWidget {

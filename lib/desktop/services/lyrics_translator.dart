@@ -1,4 +1,4 @@
-// ZenMusic · lyrics translation.
+// Bv-Music · lyrics translation.
 // Default: free Google Translate endpoint (no key).
 // Optional: any OpenAI-compatible API (set in Hive 'SETTINGS'):
 //   LYRICS_TR_API_URL  e.g. https://api.openai.com/v1/chat/completions

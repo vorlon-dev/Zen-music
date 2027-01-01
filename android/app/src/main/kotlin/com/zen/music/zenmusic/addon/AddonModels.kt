@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-package com.zen.music.zenmusic.addon
+package com.zen.music.Bv-Music.addon
 
 
 import kotlinx.serialization.SerialName

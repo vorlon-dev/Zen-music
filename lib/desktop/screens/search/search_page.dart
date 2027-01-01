@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -10,15 +10,15 @@ import 'package:fluentui_system_icons/fluentui_system_icons.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
-import 'package:zenmusic/desktop/screens/search/cubit/search_cubit.dart';
+import 'package:Bv-Music/desktop/screens/search/cubit/search_cubit.dart';
 // NOTE: adjust this path if your VideoWatchPage lives elsewhere.
-import 'package:zenmusic/desktop/screens/video/video_watch_page.dart';
-import 'package:zenmusic/desktop/ytmusic/ytmusic.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
-import 'package:zenmusic/desktop/utils/internet_guard.dart';
-import 'package:zenmusic/desktop/utils/smooth_scroll.dart';
-import 'package:zenmusic/desktop/utils/adaptive_widgets/adaptive_widgets.dart';
-import 'package:zenmusic/desktop/utils/bottom_modals.dart';
+import 'package:Bv-Music/desktop/screens/video/video_watch_page.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytmusic.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/utils/internet_guard.dart';
+import 'package:Bv-Music/desktop/utils/smooth_scroll.dart';
+import 'package:Bv-Music/desktop/utils/adaptive_widgets/adaptive_widgets.dart';
+import 'package:Bv-Music/desktop/utils/bottom_modals.dart';
 import 'package:loading_indicator_m3e/loading_indicator_m3e.dart';
 
 const double _kContentWidth = 960;

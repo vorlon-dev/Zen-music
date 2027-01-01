@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 import 'dart:io';
@@ -7,9 +7,9 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 
-import 'package:zenmusic/desktop/services/appearance_prefs.dart';
-import 'package:zenmusic/desktop/spotify/spotify_auth.dart';
-import 'package:zenmusic/desktop/spotify/spotify_canvas.dart';
+import 'package:Bv-Music/desktop/services/appearance_prefs.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_auth.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_canvas.dart';
 
 /// Resolves the visual a song should put on the wall. Injectable for
 /// tests; production uses Spotify canvas → null (caller falls back to

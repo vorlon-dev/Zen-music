@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'dart:async';
 
 import 'dart:math' as math;
@@ -12,14 +12,14 @@ import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:zenmusic/desktop/core/widgets/video_backdrop.dart';
-import 'package:zenmusic/desktop/services/media_player.dart'
+import 'package:Bv-Music/desktop/core/widgets/video_backdrop.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart'
     show MediaPlayer, ButtonState;
-import 'package:zenmusic/desktop/spotify/spotify_auth.dart';
-import 'package:zenmusic/desktop/spotify/spotify_canvas.dart';
-import 'package:zenmusic/desktop/utils/adaptive_widgets/progress_ring.dart';
-import 'package:zenmusic/desktop/utils/bottom_modals.dart';
-import 'package:zenmusic/desktop/ytmusic/ytmusic.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_auth.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_canvas.dart';
+import 'package:Bv-Music/desktop/utils/adaptive_widgets/progress_ring.dart';
+import 'package:Bv-Music/desktop/utils/bottom_modals.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytmusic.dart';
 
 
 class ArtistPage extends StatefulWidget {

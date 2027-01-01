@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // Echo-style mobile HOME page. Used ONLY when the mobile shell is active
 // (Android / iOS) — the desktop keeps lib/desktop/screens/home/home_page.dart
@@ -43,18 +43,18 @@ import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_audio_background/just_audio_background.dart' show MediaItem;
 
-import 'package:zenmusic/desktop/screens/home/cubit/home_cubit.dart';
-import 'package:zenmusic/desktop/services/bottom_message.dart';
-import 'package:zenmusic/desktop/services/l10n.dart';
-import 'package:zenmusic/desktop/services/media_player.dart'
+import 'package:Bv-Music/desktop/screens/home/cubit/home_cubit.dart';
+import 'package:Bv-Music/desktop/services/bottom_message.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart'
     show MediaPlayer, ButtonState;
-import 'package:zenmusic/desktop/utils/bottom_modals.dart';
-import 'package:zenmusic/desktop/utils/enhanced_image.dart';
-import 'package:zenmusic/desktop/utils/internet_guard.dart';
-import 'package:zenmusic/desktop/ytmusic/ytm_account_section.dart';
-import 'package:zenmusic/desktop/ytmusic/ytmusic.dart';
-import 'package:zenmusic/mobile/home/charts/chart_config.dart';
-import 'package:zenmusic/mobile/home/charts/musicmetrics_service.dart';
+import 'package:Bv-Music/desktop/utils/bottom_modals.dart';
+import 'package:Bv-Music/desktop/utils/enhanced_image.dart';
+import 'package:Bv-Music/desktop/utils/internet_guard.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytm_account_section.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytmusic.dart';
+import 'package:Bv-Music/mobile/home/charts/chart_config.dart';
+import 'package:Bv-Music/mobile/home/charts/musicmetrics_service.dart';
 
 // ── Echo dimensions ported from core/…/constants/Dimensions.kt ──────────────
 

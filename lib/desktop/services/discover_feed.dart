@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // Discover feed (mobile) — a Dart port of the "Music Flow" idea from
 // Echo Music (https://github.com/EchoMusicApp/Echo-Music, GPL-3.0):
@@ -15,7 +15,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:zenmusic/desktop/ytmusic/ytmusic.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytmusic.dart';
 
 enum FlowSource { nowPlaying, history, liked, catalog, offline }
 

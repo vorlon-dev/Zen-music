@@ -360,7 +360,7 @@ def main():
         "$schema": "zen-config/1",
         "meta": {
             "name": "Zen Music Universal Config",
-            "app": "ZenMusic",
+            "app": "Bv-Music",
             "repository": APP_REPO,
             "generatedAt": now.isoformat(),
             "generator": "tools/generate_config.py",

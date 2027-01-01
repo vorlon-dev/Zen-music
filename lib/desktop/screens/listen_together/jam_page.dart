@@ -1,14 +1,14 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:zenmusic/desktop/services/bottom_message.dart';
-import 'package:zenmusic/desktop/services/jam_service.dart';
+import 'package:Bv-Music/desktop/services/bottom_message.dart';
+import 'package:Bv-Music/desktop/services/jam_service.dart';
 
 class JamPage extends StatefulWidget {
   final String? initialCode;

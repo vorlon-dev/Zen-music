@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 import 'dart:convert';
@@ -124,7 +124,7 @@ class MiniPlayerBridge {
       _miniWindowId = window.windowId;
       final double dpr =
           PlatformDispatcher.instance.implicitView?.devicePixelRatio ?? 1.0;
-      await window.setTitle('ZenMusic Mini');
+      await window.setTitle('Bv-Music Mini');
       await window.setFrame(
         const Offset(0, 0) & Size(_barWidth * dpr, _barHeight * dpr),
       );

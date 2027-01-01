@@ -1,4 +1,4 @@
-// ZenMusic · extra lyric providers (Unison + Lyrics+). Never throw.
+// Bv-Music · extra lyric providers (Unison + Lyrics+). Never throw.
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;

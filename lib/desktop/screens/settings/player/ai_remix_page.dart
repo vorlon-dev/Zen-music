@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // SP-78 · AI Remix models page.
 //
@@ -14,11 +14,11 @@ import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:url_launcher/url_launcher.dart';
 
-import 'package:zenmusic/desktop/services/ai_remix_models.dart';
-import 'package:zenmusic/desktop/services/ai_tempo_source.dart';
-import 'package:zenmusic/desktop/services/l10n.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
-import 'package:zenmusic/desktop/services/beat_haptics.dart' show BpmCache;
+import 'package:Bv-Music/desktop/services/ai_remix_models.dart';
+import 'package:Bv-Music/desktop/services/ai_tempo_source.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/services/beat_haptics.dart' show BpmCache;
 
 class AiRemixPage extends StatefulWidget {
   const AiRemixPage({super.key});

@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -60,7 +60,7 @@ class _UnderDevelopmentNotice extends StatelessWidget {
             ),
             const SizedBox(height: 8),
             Text(
-              'ZenMusic is built by a solo developer. If you find the app '
+              'Bv-Music is built by a solo developer. If you find the app '
                   'useful, consider starring the repository — it fuels the '
                   'developer\'s motivation. Thanks for the support.',
               textAlign: TextAlign.center,

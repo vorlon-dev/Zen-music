@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 // Ported from BitChord (GPL-3.0) https://github.com/kushagrasinghx/BitChord — PaxSenix.kt
 
 import 'dart:convert';
@@ -37,7 +37,7 @@ class PaxSenix {
       'https://amp-api.music.apple.com/v1/catalog/us/search';
   static const int _minimumMatchScore = 10;
   static const String _ua =
-      'ZenMusic/16.10 (desktop; +https://github.com/vorlon-dev/Zen-music)';
+      'Bv-Music/16.10 (desktop; +https://github.com/vorlon-dev/Zen-music)';
 
   static const List<String> _idKeys = <String>[
     'id', 'trackId', 'track_id', 'realId',

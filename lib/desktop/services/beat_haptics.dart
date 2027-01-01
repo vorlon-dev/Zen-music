@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 import 'dart:convert';
@@ -10,8 +10,8 @@ import 'package:http/http.dart' as http;
 import 'package:just_audio_background/just_audio_background.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:zenmusic/desktop/services/appearance_prefs.dart';
-import 'package:zenmusic/desktop/services/media_player.dart'
+import 'package:Bv-Music/desktop/services/appearance_prefs.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart'
     show ButtonState, MediaPlayer;
 
 /// Vibration strength for each beat — maps to the platform's impact
@@ -80,7 +80,7 @@ class DeezerTempoSource implements TempoSource {
     final uri = Uri.parse('$base/search?q=$q&limit=5');
     try {
       final r = await _client
-          .get(uri, headers: {'User-Agent': 'ZenMusic/1.0'})
+          .get(uri, headers: {'User-Agent': 'Bv-Music/1.0'})
           .timeout(const Duration(seconds: 5));
       if (r.statusCode != 200) return null;
       final map = _tryDecode(r.body);

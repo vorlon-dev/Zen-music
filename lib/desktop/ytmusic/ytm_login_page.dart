@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 import 'dart:convert';
@@ -11,8 +11,8 @@ import 'package:go_router/go_router.dart';
 import 'package:in_app_webview_flutter/flutter_inappwebview.dart';
 import 'package:path_provider/path_provider.dart';
 
-import 'package:zenmusic/desktop/services/bottom_message.dart';
-import 'package:zenmusic/desktop/ytmusic/ytm_auth.dart';
+import 'package:Bv-Music/desktop/services/bottom_message.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytm_auth.dart';
 
 class YtmLoginPage extends StatefulWidget {
   const YtmLoginPage({super.key});
@@ -296,7 +296,7 @@ class _YtmLoginPageState extends State<YtmLoginPage> {
                         Text(
                           'Sign in with your Google account exactly like on '
                           'the website. When music.youtube.com shows you as '
-                          'signed in, ZenMusic captures the session '
+                          'signed in, Bv-Music captures the session '
                           'automatically and closes the window.',
                           style: Theme.of(context).textTheme.bodyMedium,
                           textAlign: TextAlign.center,

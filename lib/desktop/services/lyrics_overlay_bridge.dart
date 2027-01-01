@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 import 'dart:convert';
@@ -12,7 +12,7 @@ import 'package:flutter/widgets.dart' show runApp, WidgetsFlutterBinding;
 import '../screens/lyrics_overlay_page.dart';
 import '../utils/win32_window_utils.dart';
 import 'lyrics_service.dart';
-import 'package:zenmusic/desktop/spotify/spotify_lyrics.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_lyrics.dart';
 
 /// Track metadata mirrored into the overlay window.
 class OverlayTrack {
@@ -57,7 +57,7 @@ class LyricsOverlayBridge {
 
   /// FindWindow-friendly title — the Win32 topmost helper locates the
   /// overlay's HWND by this exact string.
-  static const String kOverlayWindowTitle = 'ZenMusic Lyrics';
+  static const String kOverlayWindowTitle = 'Bv-Music Lyrics';
 
   // Overlay geometry in logical pixels. The plugin's setFrame takes
   // PHYSICAL pixels, so the size is scaled by the display's

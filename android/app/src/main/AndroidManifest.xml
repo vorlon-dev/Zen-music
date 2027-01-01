@@ -1,4 +1,4 @@
-<!-- ZenMusic · vorlon-dev -->
+<!-- Bv-Music · vorlon-dev -->
 
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
@@ -28,7 +28,7 @@
         tools:ignore="ScopedStorage" />
 
     <application
-        android:label="zenmusic"
+        android:label="Bv-Music"
         android:name=".ZenApp"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
@@ -76,7 +76,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/zen_logo_1"
-            android:label="zenmusic"
+            android:label="Bv-Music"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -88,7 +88,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/zen_logo_2"
-            android:label="zenmusic"
+            android:label="Bv-Music"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -100,7 +100,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/zen_logo_3"
-            android:label="zenmusic"
+            android:label="Bv-Music"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -112,7 +112,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/zen_logo_4"
-            android:label="zenmusic"
+            android:label="Bv-Music"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -124,7 +124,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/zen_logo_5"
-            android:label="zenmusic"
+            android:label="Bv-Music"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -136,7 +136,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/zen_logo_6"
-            android:label="zenmusic"
+            android:label="Bv-Music"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -148,7 +148,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/zen_logo_7"
-            android:label="zenmusic"
+            android:label="Bv-Music"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -160,7 +160,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/zen_logo_8"
-            android:label="zenmusic"
+            android:label="Bv-Music"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -172,7 +172,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/zen_logo_9"
-            android:label="zenmusic"
+            android:label="Bv-Music"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -184,7 +184,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/zen_logo_10"
-            android:label="zenmusic"
+            android:label="Bv-Music"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -196,7 +196,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/zen_logo_11"
-            android:label="zenmusic"
+            android:label="Bv-Music"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -208,7 +208,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/zen_logo_12"
-            android:label="zenmusic"
+            android:label="Bv-Music"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -220,7 +220,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/zen_logo_13"
-            android:label="zenmusic"
+            android:label="Bv-Music"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -232,7 +232,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/zen_logo_14"
-            android:label="zenmusic"
+            android:label="Bv-Music"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -244,7 +244,7 @@
             android:enabled="false"
             android:exported="true"
             android:icon="@mipmap/zen_logo_15"
-            android:label="zenmusic"
+            android:label="Bv-Music"
             android:targetActivity=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN"/>
@@ -254,7 +254,7 @@
         <!-- Serves the downloaded APK to the system installer. -->
         <provider
             android:name="androidx.core.content.FileProvider"
-            android:authorities="com.zen.music.zenmusic.fileprovider"
+            android:authorities="com.zen.music.Bv-Music.fileprovider"
             android:exported="false"
             android:grantUriPermissions="true">
             <meta-data

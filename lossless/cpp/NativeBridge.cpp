@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 #include "AudioEngine.h"
 #include "DspProcessor.h"
@@ -35,7 +35,7 @@ default: return false;
 }  // namespace
 
 extern "C" JNIEXPORT jlong JNICALL
-Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeCreate(
+Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeCreate(
         JNIEnv*,
         jobject) {
     const auto pointer = reinterpret_cast<std::uintptr_t>(new (std::nothrow) AudioEngine());
@@ -43,7 +43,7 @@ Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeCreate(
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeDestroy(
+Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeDestroy(
         JNIEnv*,
 jobject,
 jlong handle) {
@@ -51,7 +51,7 @@ delete fromHandle(handle);
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
-        Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeStart(
+        Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeStart(
         JNIEnv*,
         jobject,
         jlong handle,
@@ -68,7 +68,7 @@ return JNI_FALSE;
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeStop(
+Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeStop(
         JNIEnv*,
 jobject,
 jlong handle) {
@@ -76,7 +76,7 @@ if (auto* engine = fromHandle(handle); engine != nullptr) engine->stop();
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
-        Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeIsRunning(
+        Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeIsRunning(
         JNIEnv*,
         jobject,
         jlong handle) {
@@ -85,7 +85,7 @@ return (engine != nullptr && engine->isRunning()) ? JNI_TRUE : JNI_FALSE;
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeFlushOutput(
+Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeFlushOutput(
         JNIEnv*,
 jobject,
 jlong handle) {
@@ -93,7 +93,7 @@ if (auto* engine = fromHandle(handle); engine != nullptr) engine->flushOutput();
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeSetPlaying(
+Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeSetPlaying(
         JNIEnv*,
 jobject,
 jlong handle,
@@ -104,7 +104,7 @@ engine->setPlaying(playing == JNI_TRUE);
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeSetOutputVolume(
+Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeSetOutputVolume(
         JNIEnv*,
 jobject,
 jlong handle,
@@ -115,7 +115,7 @@ engine->setOutputVolume(volume);
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeSetStudioMasterClarity(
+Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeSetStudioMasterClarity(
         JNIEnv*,
 jobject,
 jlong handle,
@@ -126,7 +126,7 @@ engine->setStudioMasterClarity(enabled == JNI_TRUE);
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeSetClarityWet(
+Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeSetClarityWet(
         JNIEnv*,
 jobject,
 jlong handle,
@@ -136,7 +136,7 @@ zen::audio::DspProcessor::broadcastClarityWet(wet);
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeSetClarityTrims(
+Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeSetClarityTrims(
         JNIEnv* env,
 jobject,
 jlong handle,
@@ -153,7 +153,7 @@ zen::audio::DspProcessor::broadcastClarityTrims(trims.data(), trims.size());
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeSetClarityPreset(
+Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeSetClarityPreset(
         JNIEnv*,
 jobject,
 jlong handle,
@@ -163,7 +163,7 @@ zen::audio::DspProcessor::broadcastClarityPreset(preset);
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeSetClarityAtmosBypass(
+Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeSetClarityAtmosBypass(
         JNIEnv*,
 jobject,
 jlong handle,
@@ -173,7 +173,7 @@ zen::audio::DspProcessor::broadcastClarityAtmosBypass(enabled == JNI_TRUE);
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeSetBitPerfect(
+Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeSetBitPerfect(
         JNIEnv*,
 jobject,
 jlong handle,
@@ -184,7 +184,7 @@ engine->setBitPerfect(enabled == JNI_TRUE);
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
-        Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeIsBitPerfect(
+        Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeIsBitPerfect(
         JNIEnv*,
         jobject,
         jlong handle) {
@@ -193,7 +193,7 @@ return (engine != nullptr && engine->isBitPerfect()) ? JNI_TRUE : JNI_FALSE;
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeSetEqualizer(
+Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeSetEqualizer(
         JNIEnv* env,
 jobject,
 jlong handle,
@@ -212,7 +212,7 @@ engine->setEqualizer(enabled == JNI_TRUE, gains.data(), gains.size());
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_zen_music_zenmusic_lossless_NativeAudioEngineKt_nativeBroadcastEqualizer(
+Java_com_zen_music_Bv-Music_lossless_NativeAudioEngineKt_nativeBroadcastEqualizer(
         JNIEnv* env,
 jobject,
 jboolean enabled,
@@ -229,7 +229,7 @@ zen::audio::DspProcessor::broadcastEqualizer(enabled == JNI_TRUE, gains.data(), 
 }
 
 extern "C" JNIEXPORT jboolean JNICALL
-        Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeConfigureMediaProcessor(
+        Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeConfigureMediaProcessor(
         JNIEnv*,
         jobject,
         jlong handle,
@@ -250,7 +250,7 @@ return JNI_FALSE;
 }
 
 extern "C" JNIEXPORT jint JNICALL
-        Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeProcessMediaPcm(
+        Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeProcessMediaPcm(
         JNIEnv* env,
         jobject,
         jlong handle,
@@ -313,7 +313,7 @@ return outputFrames <= static_cast<std::size_t>(std::numeric_limits<jint>::max()
 }
 
 extern "C" JNIEXPORT jint JNICALL
-        Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeFlushMediaProcessor(
+        Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeFlushMediaProcessor(
         JNIEnv* env,
         jobject,
         jlong handle,
@@ -351,7 +351,7 @@ return outputFrames <= static_cast<std::size_t>(std::numeric_limits<jint>::max()
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeResetMediaProcessor(
+Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeResetMediaProcessor(
         JNIEnv*,
 jobject,
 jlong handle) {
@@ -361,7 +361,7 @@ engine->resetMediaProcessor();
 }
 
 extern "C" JNIEXPORT jint JNICALL
-        Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeWritePcm(
+        Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeWritePcm(
         JNIEnv* env,
         jobject,
         jlong handle,
@@ -407,7 +407,7 @@ return static_cast<jint>(std::min<std::size_t>(
 }
 
 extern "C" JNIEXPORT jint JNICALL
-        Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeWriteProcessedPcm(
+        Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeWriteProcessedPcm(
         JNIEnv* env,
         jobject,
         jlong handle,
@@ -449,7 +449,7 @@ return static_cast<jint>(std::min<std::size_t>(
 }
 
 extern "C" JNIEXPORT void JNICALL
-Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeFlushResampler(
+Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeFlushResampler(
         JNIEnv*,
 jobject,
 jlong handle) {
@@ -457,7 +457,7 @@ if (auto* engine = fromHandle(handle); engine != nullptr) engine->flushResampler
 }
 
 extern "C" JNIEXPORT jint JNICALL
-        Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeOutputSampleRate(
+        Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeOutputSampleRate(
         JNIEnv*,
         jobject,
         jlong handle) {
@@ -466,7 +466,7 @@ return engine == nullptr ? 0 : engine->outputSampleRate();
 }
 
 extern "C" JNIEXPORT jlong JNICALL
-        Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeBufferedFrames(
+        Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeBufferedFrames(
         JNIEnv*,
         jobject,
         jlong handle) {
@@ -475,7 +475,7 @@ return engine == nullptr ? 0 : static_cast<jlong>(engine->bufferedFrames());
 }
 
 extern "C" JNIEXPORT jlong JNICALL
-        Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeUnderrunCount(
+        Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeUnderrunCount(
         JNIEnv*,
         jobject,
         jlong handle) {
@@ -484,7 +484,7 @@ return engine == nullptr ? 0 : static_cast<jlong>(engine->underrunCount());
 }
 
 extern "C" JNIEXPORT jlong JNICALL
-        Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeRenderedFrames(
+        Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeRenderedFrames(
         JNIEnv*,
         jobject,
         jlong handle) {
@@ -493,7 +493,7 @@ return engine == nullptr ? 0 : static_cast<jlong>(engine->renderedFrames());
 }
 
 extern "C" JNIEXPORT jint JNICALL
-        Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeRequestedSampleRate(
+        Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeRequestedSampleRate(
         JNIEnv*,
         jobject,
         jlong handle) {
@@ -502,7 +502,7 @@ return engine == nullptr ? 0 : engine->requestedSampleRate();
 }
 
 extern "C" JNIEXPORT jlong JNICALL
-        Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeStreamOpenCount(
+        Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeStreamOpenCount(
         JNIEnv*,
         jobject,
         jlong handle) {
@@ -511,7 +511,7 @@ return engine == nullptr ? 0 : static_cast<jlong>(engine->streamOpenCount());
 }
 
 extern "C" JNIEXPORT jlong JNICALL
-        Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeStreamRestartCount(
+        Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeStreamRestartCount(
         JNIEnv*,
         jobject,
         jlong handle) {
@@ -520,7 +520,7 @@ return engine == nullptr ? 0 : static_cast<jlong>(engine->streamRestartCount());
 }
 
 extern "C" JNIEXPORT jlong JNICALL
-        Java_com_zen_music_zenmusic_lossless_NativeAudioEngine_nativeRateAdaptationCount(
+        Java_com_zen_music_Bv-Music_lossless_NativeAudioEngine_nativeRateAdaptationCount(
         JNIEnv*,
         jobject,
         jlong handle) {

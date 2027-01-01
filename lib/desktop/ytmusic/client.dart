@@ -1,13 +1,13 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
-import 'package:zenmusic/desktop/ytmusic/helpers.dart';
-import 'package:zenmusic/desktop/ytmusic/modals/yt_config.dart';
+import 'package:Bv-Music/desktop/ytmusic/helpers.dart';
+import 'package:Bv-Music/desktop/ytmusic/modals/yt_config.dart';
 import 'package:http/http.dart';
 
-import 'package:zenmusic/desktop/ytmusic/ytm_auth.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytm_auth.dart';
 
 class YTClient {
   YTClient({required this.config, this.onIdUpdate}) {

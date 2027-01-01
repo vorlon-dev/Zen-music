@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'dart:async';
 import 'dart:io' show Platform;
 import 'dart:ui' as ui;
@@ -12,10 +12,10 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:media_kit/media_kit.dart';
 import 'package:media_kit_video/media_kit_video.dart';
 
-import 'package:zenmusic/desktop/core/widgets/section_item.dart';
-import 'package:zenmusic/desktop/services/innertubex_bridge.dart';
-import 'package:zenmusic/desktop/services/yt_video_engine.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/core/widgets/section_item.dart';
+import 'package:Bv-Music/desktop/services/innertubex_bridge.dart';
+import 'package:Bv-Music/desktop/services/yt_video_engine.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
 
 const Color _kRed = Color(0xFFFF0033);
 const Color _kBg = Color(0xFF0A0A0B);

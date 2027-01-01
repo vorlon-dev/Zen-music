@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // Multi-source lyrics resolution, modelled on BitChord's LyricsRepository
 // (GPL-3.0, https://github.com/kushagrasinghx/BitChord): every enabled

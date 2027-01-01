@@ -1,9 +1,9 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
-import 'package:zenmusic/desktop/services/settings_manager.dart';
+import 'package:Bv-Music/desktop/services/settings_manager.dart';
 
 extension DarkMode on BuildContext {
   /// is dark mode currently enabled?

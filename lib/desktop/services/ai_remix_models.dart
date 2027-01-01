@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // SP-78 · Offline AI remix models.
 //
@@ -216,7 +216,7 @@ class AiRemixModels {
       final request = http.Request('GET', Uri.parse(url))
         ..followRedirects = true
         ..maxRedirects = 5
-        ..headers['User-Agent'] = 'ZenMusic/1.0';
+        ..headers['User-Agent'] = 'Bv-Music/1.0';
       final response = await client.send(request).timeout(
             const Duration(minutes: 10),
           );

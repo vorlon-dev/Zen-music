@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // LastWave-style top bar: a tinted surface with rounded bottom corners, a
 // bold left-aligned title and round icon buttons on the right.

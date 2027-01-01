@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:convert';
 import 'dart:io';
@@ -38,7 +38,7 @@ class FileStorage {
           .get('APP_FOLDER', defaultValue: FileStorage.defaultPath));
     } else if (Platform.isWindows) {
       directory = Directory(
-          path.join((await getDownloadsDirectory())!.path, 'ZenMusic'));
+          path.join((await getDownloadsDirectory())!.path, 'Bv-Music'));
     } else {
       directory = await getApplicationDocumentsDirectory();
     }
@@ -61,7 +61,7 @@ class FileStorage {
           '/Echo');
     } else if (Platform.isWindows) {
       directory = Directory(
-          path.join((await getDownloadsDirectory())!.path, 'ZenMusic'));
+          path.join((await getDownloadsDirectory())!.path, 'Bv-Music'));
     } else {
       directory = await getApplicationDocumentsDirectory();
     }

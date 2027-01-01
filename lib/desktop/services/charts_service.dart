@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:convert';
 import 'dart:developer';
@@ -6,7 +6,7 @@ import 'dart:developer';
 import 'package:http/http.dart' as http;
 import 'package:html/parser.dart' show parse;
 import 'package:html/dom.dart';
-import 'package:zenmusic/desktop/services/chart_model.dart';
+import 'package:Bv-Music/desktop/services/chart_model.dart';
 
 class ChartsService {
 

@@ -1,12 +1,12 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-package com.zen.music.zenmusic.dsp.controller
+package com.zen.music.Bv-Music.dsp.controller
 
 import androidx.media3.common.audio.AudioProcessor
-import com.zen.music.zenmusic.dsp.audio.AutomixDuckAudioProcessor
-import com.zen.music.zenmusic.dsp.audio.CustomEqualizerAudioProcessor
-import com.zen.music.zenmusic.dsp.audio.StereoWidenerAudioProcessor
-import com.zen.music.zenmusic.dsp.core.models.SavedEQProfile
+import com.zen.music.Bv-Music.dsp.audio.AutomixDuckAudioProcessor
+import com.zen.music.Bv-Music.dsp.audio.CustomEqualizerAudioProcessor
+import com.zen.music.Bv-Music.dsp.audio.StereoWidenerAudioProcessor
+import com.zen.music.Bv-Music.dsp.core.models.SavedEQProfile
 import kotlinx.coroutines.flow.StateFlow
 
 data class PlayerDspProcessors(

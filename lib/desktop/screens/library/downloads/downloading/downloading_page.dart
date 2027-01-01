@@ -1,12 +1,12 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import 'package:zenmusic/desktop/screens/library/downloads/downloading/cubit/downloading_cubit.dart';
-import 'package:zenmusic/desktop/screens/library/downloads/downloading/widgets/downloading_section_tile.dart';
-import 'package:zenmusic/desktop/screens/library/downloads/downloading/widgets/downloading_song_tile.dart';
+import 'package:Bv-Music/desktop/screens/library/downloads/downloading/cubit/downloading_cubit.dart';
+import 'package:Bv-Music/desktop/screens/library/downloads/downloading/widgets/downloading_section_tile.dart';
+import 'package:Bv-Music/desktop/screens/library/downloads/downloading/widgets/downloading_song_tile.dart';
 
 class DownloadingPage extends StatelessWidget {
   const DownloadingPage({super.key});

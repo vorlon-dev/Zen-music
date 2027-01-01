@@ -1,8 +1,8 @@
-// ZenMusic · the only control shown over the lyrics: the Sing (mic) button.
+// Bv-Music · the only control shown over the lyrics: the Sing (mic) button.
 // Translation, style and animation live in Settings > Appearance > Lyrics.
 import 'package:flutter/material.dart';
 
-import 'package:zenmusic/desktop/services/sing_mode.dart';
+import 'package:Bv-Music/desktop/services/sing_mode.dart';
 
 class LyricsActions extends StatelessWidget {
   const LyricsActions({super.key});

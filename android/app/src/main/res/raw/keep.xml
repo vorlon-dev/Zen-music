@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- ZenMusic · vorlon-dev -->
+<!-- Bv-Music · vorlon-dev -->
 
-<!-- ZenMusic · vorlon-dev -->
+<!-- Bv-Music · vorlon-dev -->
 <!-- Resource shrinking must not remove the Material 3 colors that
      Material3Tokens.kt looks up by name via Resources.getIdentifier(). -->
 <resources xmlns:tools="http://schemas.android.com/tools"

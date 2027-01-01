@@ -1,8 +1,8 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'package:flutter/material.dart';
 
-import 'package:zenmusic/desktop/services/appearance_prefs.dart';
+import 'package:Bv-Music/desktop/services/appearance_prefs.dart';
 
 class ZenLogo {
   ZenLogo._();

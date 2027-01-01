@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 // Settings building blocks — colored icon tiles + one big rounded card per
 // group (same look as the Settings page).
 // Put in: lib/desktop/utils/zen_metro_kit.dart

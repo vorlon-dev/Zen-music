@@ -1,9 +1,9 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'package:flutter/material.dart';
 
-import 'package:zenmusic/desktop/services/lyrics_overlay_bridge.dart';
-import 'package:zenmusic/desktop/services/lyrics_translator.dart';
+import 'package:Bv-Music/desktop/services/lyrics_overlay_bridge.dart';
+import 'package:Bv-Music/desktop/services/lyrics_translator.dart';
 
 const Color _kBg = Color(0xFF121216);
 const Color _kSurface = Color(0xFF1B1B21);
@@ -27,7 +27,7 @@ class LyricsOverlayApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      title: 'ZenMusic Lyrics',
+      title: 'Bv-Music Lyrics',
       theme: ThemeData(
         brightness: Brightness.dark,
         scaffoldBackgroundColor: _kBg,

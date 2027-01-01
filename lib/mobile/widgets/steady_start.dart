@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // "Steady start" ticks — the idea comes from Mornye's SteadyStartTicks
 // (github.com/mornyeapp/Mornye, lib/theme/app_motion.dart, GPL/LGPL).

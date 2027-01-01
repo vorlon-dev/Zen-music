@@ -1,9 +1,9 @@
-// ZenMusic · pieces of the "Apple Music · Mesh" player skin:
+// Bv-Music · pieces of the "Apple Music · Mesh" player skin:
 //  - AppleMeshBackdrop: a drifting colour mesh taken from the artwork
 //  - AppleLyricStrip:   the line being sung, lit word by word, above the bar
 //  - HeldCrossfade:     fades a layer in/out but keeps it mounted
 //  - NowLyricsFeed:     lets any skin see the current song's lyrics
-import 'package:zenmusic/desktop/services/lyrics_romanizer.dart';
+import 'package:Bv-Music/desktop/services/lyrics_romanizer.dart';
 import 'dart:async';
 import 'dart:math' as math;
 
@@ -11,8 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:palette_generator/palette_generator.dart';
 
-import 'package:zenmusic/desktop/services/lyrics_service.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/services/lyrics_service.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
 
 /// Published by LyricsBox whenever lyrics for the current song are loaded.
 class NowLyricsFeed {

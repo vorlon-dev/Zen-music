@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 // VideoClient.comments is marked @Deprecated upstream ("will not be
 // supported anymore") but it is the ONLY comments API this vendored 3.1.0
@@ -6,11 +6,11 @@
 // the upstream web-client removal, not a dead endpoint here.
 // ignore_for_file: deprecated_member_use
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:youtube_explode_dart/youtube_explode_dart.dart' as yexp;
 
-import 'package:zenmusic/desktop/services/yt_audio_stream.dart' show ytExplode;
+import 'package:Bv-Music/desktop/services/yt_audio_stream.dart' show ytExplode;
 
 /// Same accent as yt_ui.kYtRed — duplicated (not imported) so the sheet
 /// never pulls the UI kit into the watch page import graph.

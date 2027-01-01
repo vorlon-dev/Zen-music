@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:convert';
 import 'dart:io';
@@ -21,7 +21,7 @@ class BetterLyrics {
   BetterLyrics._();
 
   static const String _ua =
-      'ZenMusic/16.10 (desktop; +https://github.com/vorlon-dev/Zen-music)';
+      'Bv-Music/16.10 (desktop; +https://github.com/vorlon-dev/Zen-music)';
 
   static const List<String> _bases = <String>[
     'https://lyrics-api.boidu.dev/getLyrics',

@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'dart:ui';
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -10,8 +10,8 @@ import 'package:get_it/get_it.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 
-import 'package:zenmusic/desktop/services/media_player.dart';
-import 'package:zenmusic/desktop/utils/song_thumbnail.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/utils/song_thumbnail.dart';
 
 /// Queue drawer — Material 3 Expressive cards on a frosted "liquid" slab
 /// (same recipe as the rest of the app: one blur, opaque-ish tint, no

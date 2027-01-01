@@ -1,4 +1,4 @@
-// ZenMusic · Sing mode (Android): vocal removal with an adjustable voice level.
+// Bv-Music · Sing mode (Android): vocal removal with an adjustable voice level.
 import 'dart:io' show Platform;
 
 import 'package:flutter/foundation.dart';

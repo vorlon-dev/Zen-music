@@ -1,7 +1,7 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:zenmusic/desktop/utils/enhanced_image.dart';
+import 'package:Bv-Music/desktop/utils/enhanced_image.dart';
 
 void main() {
   const modern = 'https://lh3.googleusercontent.com/abc=w120-h120-p-k-no-nu';

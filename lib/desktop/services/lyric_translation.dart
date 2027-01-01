@@ -1,4 +1,4 @@
-// ZenMusic · shared state for "show translation under lyrics".
+// Bv-Music · shared state for "show translation under lyrics".
 import 'package:flutter/foundation.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 

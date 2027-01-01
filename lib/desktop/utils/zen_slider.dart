@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-// ZenMusic — 22 seek-slider styles in ONE file, switchable from Settings.
+// Bv-Music — 22 seek-slider styles in ONE file, switchable from Settings.
 //
 //   ZenSlider(
 //     style: ZenSliderStyle.fromName(savedName),   // persist `style.name`

@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 #include <flutter/dart_project.h>
 #include <flutter/flutter_view_controller.h>
@@ -78,7 +78,7 @@ L" --disable-backgrounding-occluded-windows"
 L" --disable-renderer-backgrounding"
 L" --disable-background-timer-throttling");
 
-// ZENMUSIC: hide every WebView2 window the moment it is created — before
+// Bv-Music: hide every WebView2 window the moment it is created — before
 // the first paint. This is what eliminates the ~4s white rectangle that
 // Dart-side masking used to leave on screen.
 InstallZenCbtHook();
@@ -88,7 +88,7 @@ flutter::DartProject project(L"data");
 std::vector<std::string> command_line_arguments = GetCommandLineArguments();
 project.set_dart_entrypoint_arguments(std::move(command_line_arguments));
 
-// ZENMUSIC: disable Impeller — its OpenGL backend fails pipeline linking
+// Bv-Music: disable Impeller — its OpenGL backend fails pipeline linking
 // on some GPUs (blank player screen, eventual crash). Skia is the stable
 // fallback. Baked in.
 project.set_impeller_switch(flutter::ImpellerSwitch::Disabled);
@@ -96,7 +96,7 @@ project.set_impeller_switch(flutter::ImpellerSwitch::Disabled);
 FlutterWindow window(project);
 Win32Window::Point origin(10, 10);
 Win32Window::Size size(1280, 720);
-if (!window.Create(L"ZenMusic", origin, size)) {
+if (!window.Create(L"Bv-Music", origin, size)) {
 UninstallZenCbtHook();
 return EXIT_FAILURE;
 }

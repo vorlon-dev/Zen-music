@@ -1,9 +1,9 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'package:flutter/material.dart';
 
-import 'package:zenmusic/desktop/backdrop/windows_backdrop_service.dart';
+import 'package:Bv-Music/desktop/backdrop/windows_backdrop_service.dart';
 
 class BackdropPage extends StatefulWidget {
   const BackdropPage({super.key});

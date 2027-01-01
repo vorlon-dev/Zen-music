@@ -1,13 +1,13 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:expandable_text/expandable_text.dart';
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 
-import 'package:zenmusic/desktop/core/extensions.dart';
-import 'package:zenmusic/desktop/services/download_manager.dart';
-import 'package:zenmusic/desktop/utils/adaptive_widgets/listtile.dart';
+import 'package:Bv-Music/desktop/core/extensions.dart';
+import 'package:Bv-Music/desktop/services/download_manager.dart';
+import 'package:Bv-Music/desktop/utils/adaptive_widgets/listtile.dart';
 
 class DownloadingSongTile extends StatelessWidget {
   const DownloadingSongTile({required this.song, super.key});

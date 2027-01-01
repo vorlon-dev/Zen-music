@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 // Settings — Metrolist-style: large collapsing title, search pill,
 // grouped rounded cards. Lazy + light for low-end devices.
 
@@ -6,34 +6,34 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart' show ValueListenable;
 import 'package:flutter/material.dart';
-import 'package:zenmusic/mobile/widgets/defer_until_settled.dart';
+import 'package:Bv-Music/mobile/widgets/defer_until_settled.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:zenmusic/desktop/core/widgets/brand_logos.dart';
-import 'package:zenmusic/desktop/lossless/lossless_quality.dart';
-import 'package:zenmusic/desktop/lossless/lossless_quality_page.dart';
-import 'package:zenmusic/desktop/screens/library/backdrop_page.dart';
-import 'package:zenmusic/desktop/screens/library/crossfade_page.dart';
-import 'package:zenmusic/desktop/screens/library/friends_feed_page.dart';
-import 'package:zenmusic/desktop/screens/library/lastfm_page.dart';
-import 'package:zenmusic/desktop/screens/offline/offline_cache_page.dart';
-import 'package:zenmusic/desktop/screens/player/player_skins.dart';
-import 'package:zenmusic/desktop/screens/settings/cubit/settings_system_cubit.dart';
-import 'package:zenmusic/desktop/screens/settings/lyric_sources_page.dart';
-import 'package:zenmusic/desktop/screens/settings/seek_bar_page.dart';
-import 'package:zenmusic/desktop/services/appearance_prefs.dart';
-import 'package:zenmusic/desktop/services/l10n.dart';
-import 'package:zenmusic/desktop/services/lyrics_overlay_bridge.dart';
-import 'package:zenmusic/desktop/services/mini_player_bridge.dart';
-import 'package:zenmusic/desktop/spotify/spotify_auth.dart';
-import 'package:zenmusic/desktop/utils/adaptive_widgets/adaptive_widgets.dart';
-import 'package:zenmusic/desktop/utils/zen_icons.dart';
-import 'package:zenmusic/desktop/utils/zen_settings_kit.dart';
-import 'package:zenmusic/desktop/utils/zen_slider.dart';
-import 'package:zenmusic/desktop/ytmusic/ytm_auth.dart';
+import 'package:Bv-Music/desktop/core/widgets/brand_logos.dart';
+import 'package:Bv-Music/desktop/lossless/lossless_quality.dart';
+import 'package:Bv-Music/desktop/lossless/lossless_quality_page.dart';
+import 'package:Bv-Music/desktop/screens/library/backdrop_page.dart';
+import 'package:Bv-Music/desktop/screens/library/crossfade_page.dart';
+import 'package:Bv-Music/desktop/screens/library/friends_feed_page.dart';
+import 'package:Bv-Music/desktop/screens/library/lastfm_page.dart';
+import 'package:Bv-Music/desktop/screens/offline/offline_cache_page.dart';
+import 'package:Bv-Music/desktop/screens/player/player_skins.dart';
+import 'package:Bv-Music/desktop/screens/settings/cubit/settings_system_cubit.dart';
+import 'package:Bv-Music/desktop/screens/settings/lyric_sources_page.dart';
+import 'package:Bv-Music/desktop/screens/settings/seek_bar_page.dart';
+import 'package:Bv-Music/desktop/services/appearance_prefs.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/lyrics_overlay_bridge.dart';
+import 'package:Bv-Music/desktop/services/mini_player_bridge.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_auth.dart';
+import 'package:Bv-Music/desktop/utils/adaptive_widgets/adaptive_widgets.dart';
+import 'package:Bv-Music/desktop/utils/zen_icons.dart';
+import 'package:Bv-Music/desktop/utils/zen_settings_kit.dart';
+import 'package:Bv-Music/desktop/utils/zen_slider.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytm_auth.dart';
 
 const _repoUrl = 'https://github.com/vorlon-dev/Zen-music';
 
@@ -296,12 +296,12 @@ List<_Group> _buildGroups(BuildContext context) {
           keywords: const ['bug', 'issue', 'feedback', 'help'],
           external: true,
           onTap: () => _openUrl('$_repoUrl/issues/new')),
-      _Item(Icons.ios_share_rounded, 'Share ZenMusic'.tr,
+      _Item(Icons.ios_share_rounded, 'Share Bv-Music'.tr,
           subtitle: 'Send the download link to a friend'.tr,
           keywords: const ['share', 'invite', 'friend'],
           chevron: false,
           onTap: () => SharePlus.instance.share(ShareParams(
-            text: 'ZenMusic – YouTube Music and Spotify in one player: '
+            text: 'Bv-Music – YouTube Music and Spotify in one player: '
                 '$_repoUrl/releases',
           ))),
     ]),

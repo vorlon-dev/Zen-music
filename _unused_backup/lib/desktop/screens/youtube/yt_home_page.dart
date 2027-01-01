@@ -1,14 +1,14 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:zenmusic/desktop/screens/youtube/yt_shorts_feed.dart';
-import 'package:zenmusic/desktop/screens/youtube/yt_ui.dart';
-import 'package:zenmusic/desktop/youtube/yt_browse.dart';
+import 'package:Bv-Music/desktop/screens/youtube/yt_shorts_feed.dart';
+import 'package:Bv-Music/desktop/screens/youtube/yt_ui.dart';
+import 'package:Bv-Music/desktop/youtube/yt_browse.dart';
 
 class YtHomePage extends StatefulWidget {
   const YtHomePage({super.key});

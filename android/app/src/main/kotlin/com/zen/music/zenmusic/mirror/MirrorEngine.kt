@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // SP71 — the Kotlin mirror engine (Android hot-standby).
 //
@@ -31,7 +31,7 @@
 // FLAC itself. The arbiter rate-limits this to once per 10 minutes so it
 // stays a true emergency path.
 
-package com.zen.music.zenmusic.mirror
+package com.zen.music.Bv-Music.mirror
 
 import android.util.Log
 import org.json.JSONArray
@@ -740,7 +740,7 @@ object MirrorEngine {
     private fun baseHeaders(): Map<String, String> = buildMap {
         put("X-API-Key", apiKey)
         put("Accept", "application/json")
-        put("User-Agent", "ZenMusic/1.0 (lossless mirror)")
+        put("User-Agent", "Bv-Music/1.0 (lossless mirror)")
     }
 
     private fun httpGet(

@@ -1,7 +1,7 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'package:flutter/material.dart';
-import 'package:zenmusic/desktop/core/extensions.dart';
+import 'package:Bv-Music/desktop/core/extensions.dart';
 
 class ColorIcon extends StatelessWidget {
   const ColorIcon({

@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 // Ported from BitChord (GPL-3.0) https://github.com/kushagrasinghx/BitChord — Genius.kt
 
 import 'dart:convert';
@@ -20,7 +20,7 @@ import 'lyric_doc.dart';
 class Genius {
   Genius._();
 
-  static const String _agent = 'ZenMusic (https://github.com/vorlon-dev/Zen-music)';
+  static const String _agent = 'Bv-Music (https://github.com/vorlon-dev/Zen-music)';
 
   static final RegExp _titleSeparator = RegExp(r'\s*[-–—:]\s*');
   static final RegExp _decorative = RegExp(r'[♪♫★☆【】《》「」~_]');

@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-package com.zen.music.zenmusic
+package com.zen.music.Bv-Music
 
 
 import android.app.WallpaperManager
@@ -95,7 +95,7 @@ object ZenWallPlugin {
         conn.connectTimeout = 8000
         conn.readTimeout = 8000
         conn.instanceFollowRedirects = true
-        conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) ZenMusic")
+        conn.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android) Bv-Music")
         conn.inputStream.use { BitmapFactory.decodeStream(it) }
     } catch (e: Exception) {
         null

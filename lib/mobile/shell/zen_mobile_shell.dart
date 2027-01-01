@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // Mobile shell with a "floating button" bottom bar.
 // A glowing circle rises out of a pill bar and springs to the active tab.
@@ -30,15 +30,15 @@ import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 import 'package:just_audio_background/just_audio_background.dart' show MediaItem;
 
-import 'package:zenmusic/mobile/widgets/steady_start.dart';
-import 'package:zenmusic/mobile/shell/zen_chrome.dart';
-import 'package:zenmusic/desktop/liquid/glass_panel.dart';
-import 'package:zenmusic/desktop/screens/player/player_page.dart';
-import 'package:zenmusic/desktop/services/settings_manager.dart';
-import 'package:zenmusic/desktop/screens/shell/widgets/echo_bottom_player.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
-import 'package:zenmusic/desktop/services/shell_overlays_bus.dart';
-import 'package:zenmusic/desktop/utils/song_thumbnail.dart';
+import 'package:Bv-Music/mobile/widgets/steady_start.dart';
+import 'package:Bv-Music/mobile/shell/zen_chrome.dart';
+import 'package:Bv-Music/desktop/liquid/glass_panel.dart';
+import 'package:Bv-Music/desktop/screens/player/player_page.dart';
+import 'package:Bv-Music/desktop/services/settings_manager.dart';
+import 'package:Bv-Music/desktop/screens/shell/widgets/echo_bottom_player.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/services/shell_overlays_bus.dart';
+import 'package:Bv-Music/desktop/utils/song_thumbnail.dart';
 
 // Settings (branch 4) lives behind the Home header's gear, not in the dock.
 const List<int> kZenMobileBranchOrder = [0, 1, 3]; // Home, Search, Saved

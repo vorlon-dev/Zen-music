@@ -1,13 +1,13 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/lyrics_romanizer.dart';
-import 'package:zenmusic/desktop/services/l10n.dart';
-import 'package:zenmusic/desktop/services/lyric_motion.dart';
-import 'package:zenmusic/desktop/services/lyric_styles.dart';
-import 'package:zenmusic/desktop/services/lyric_translation.dart';
-import 'package:zenmusic/desktop/services/sing_mode.dart';
-import 'package:zenmusic/desktop/services/spatial_audio.dart';
-import 'package:zenmusic/desktop/services/audio_vibe.dart';
+import 'package:Bv-Music/desktop/services/lyrics_romanizer.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/lyric_motion.dart';
+import 'package:Bv-Music/desktop/services/lyric_styles.dart';
+import 'package:Bv-Music/desktop/services/lyric_translation.dart';
+import 'package:Bv-Music/desktop/services/sing_mode.dart';
+import 'package:Bv-Music/desktop/services/spatial_audio.dart';
+import 'package:Bv-Music/desktop/services/audio_vibe.dart';
 import 'dart:async';
 import 'dart:io';
 
@@ -21,34 +21,34 @@ import 'package:just_audio_media_kit/just_audio_media_kit.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
 
-import 'package:zenmusic/desktop/core/app_theme.dart';
-import 'package:zenmusic/desktop/liquid/glass_panel.dart' show kUsePackageGlass;
-import 'package:zenmusic/desktop/liquid/liquid_backdrop.dart';
-import 'package:zenmusic/desktop/liquid/liquid_bridge.dart';
-import 'package:zenmusic/desktop/liquid/liquid_theme.dart';
-import 'package:zenmusic/desktop/material3/m3_bridge.dart';
-import 'package:zenmusic/desktop/material3/m3_palette.dart';
-import 'package:zenmusic/desktop/material3/m3_theme.dart';
+import 'package:Bv-Music/desktop/core/app_theme.dart';
+import 'package:Bv-Music/desktop/liquid/glass_panel.dart' show kUsePackageGlass;
+import 'package:Bv-Music/desktop/liquid/liquid_backdrop.dart';
+import 'package:Bv-Music/desktop/liquid/liquid_bridge.dart';
+import 'package:Bv-Music/desktop/liquid/liquid_theme.dart';
+import 'package:Bv-Music/desktop/material3/m3_bridge.dart';
+import 'package:Bv-Music/desktop/material3/m3_palette.dart';
+import 'package:Bv-Music/desktop/material3/m3_theme.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart';
-import 'package:zenmusic/desktop/services/download_manager.dart';
-import 'package:zenmusic/desktop/services/file_storage.dart';
-import 'package:zenmusic/desktop/services/jam_service.dart';
-import 'package:zenmusic/desktop/services/library.dart';
-import 'package:zenmusic/desktop/services/lyrics.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
-import 'package:zenmusic/desktop/services/settings_manager.dart';
-import 'package:zenmusic/desktop/services/yt_audio_stream.dart';
-import 'package:zenmusic/desktop/utils/router.dart';
-import 'package:zenmusic/desktop/ytmusic/ytmusic.dart';
-import 'package:zenmusic/desktop/ytmusic/modals/yt_config.dart';
-import 'package:zenmusic/desktop/services/appearance_prefs.dart';
-import 'package:zenmusic/desktop/services/beat_haptics.dart';
-import 'package:zenmusic/desktop/services/ai_tempo_source.dart';
-import 'package:zenmusic/desktop/services/zen_wall_service.dart';
-import 'package:zenmusic/desktop/spotify/spotify_auth.dart';
-import 'package:zenmusic/desktop/spotify/spotify_desktop_engine.dart';
-import 'package:zenmusic/desktop/spotify/sp4_probe.dart';
-import 'package:zenmusic/hive/zen_duration_adapter.dart';
+import 'package:Bv-Music/desktop/services/download_manager.dart';
+import 'package:Bv-Music/desktop/services/file_storage.dart';
+import 'package:Bv-Music/desktop/services/jam_service.dart';
+import 'package:Bv-Music/desktop/services/library.dart';
+import 'package:Bv-Music/desktop/services/lyrics.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/services/settings_manager.dart';
+import 'package:Bv-Music/desktop/services/yt_audio_stream.dart';
+import 'package:Bv-Music/desktop/utils/router.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytmusic.dart';
+import 'package:Bv-Music/desktop/ytmusic/modals/yt_config.dart';
+import 'package:Bv-Music/desktop/services/appearance_prefs.dart';
+import 'package:Bv-Music/desktop/services/beat_haptics.dart';
+import 'package:Bv-Music/desktop/services/ai_tempo_source.dart';
+import 'package:Bv-Music/desktop/services/zen_wall_service.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_auth.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_desktop_engine.dart';
+import 'package:Bv-Music/desktop/spotify/sp4_probe.dart';
+import 'package:Bv-Music/hive/zen_duration_adapter.dart';
 
 const bool kSp4SpikeEnabled = false;
 
@@ -75,7 +75,7 @@ Future<void> main(List<String> args) async {
   if (Platform.isWindows || Platform.isLinux || Platform.isMacOS) {
     JustAudioMediaKit.ensureInitialized();
     JustAudioMediaKit.bufferSize = 8 * 1024 * 1024;
-    JustAudioMediaKit.title = 'ZenMusic';
+    JustAudioMediaKit.title = 'Bv-Music';
     JustAudioMediaKit.prefetchPlaylist = true;
     JustAudioMediaKit.pitch = true;
   }
@@ -222,7 +222,7 @@ class ZenDesktopApp extends StatelessWidget {
         LogicalKeySet(LogicalKeyboardKey.select): const ActivateIntent(),
       },
       child: MaterialApp.router(
-        title: 'ZenMusic Desktop',
+        title: 'Bv-Music Desktop',
         debugShowCheckedModeBanner: false,
         routerConfig: router,
         themeMode: settings.themeMode,

@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-package com.zen.music.zenmusic.liquid
+package com.zen.music.Bv-Music.liquid
 
 
 import android.app.Activity
@@ -15,7 +15,7 @@ object ZenLiquidGlassEngine {
     const val VIEW_TYPE = "zen_liquid_glass"
 
     /** MethodChannel name — must match LiquidGlassBridge in Dart. */
-    const val CHANNEL = "zenmusic/liquid_glass"
+    const val CHANNEL = "Bv-Music/liquid_glass"
 
     @Volatile var enabled: Boolean = false
         private set

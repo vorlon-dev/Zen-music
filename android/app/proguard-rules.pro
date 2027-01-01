@@ -1,4 +1,4 @@
-# ZenMusic · vorlon-dev
+# Bv-Music · vorlon-dev
 #
 # R8 rules for release builds.
 #
@@ -21,7 +21,7 @@
 -keepattributes Signature, InnerClasses, EnclosingMethod, *Annotation*
 
 # ── 1. App code (called from native code and method channels) ────────────
--keep class com.zen.music.zenmusic.** { *; }
+-keep class com.zen.music.Bv-Music.** { *; }
 
 # JNI bindings anywhere must keep their native methods.
 -keepclasseswithmembernames class * {
@@ -72,11 +72,11 @@
 -keepclasseswithmembers class kotlinx.serialization.json.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
--keep,includedescriptorclasses class com.zen.music.zenmusic.**$$serializer { *; }
--keepclassmembers class com.zen.music.zenmusic.** {
+-keep,includedescriptorclasses class com.zen.music.Bv-Music.**$$serializer { *; }
+-keepclassmembers class com.zen.music.Bv-Music.** {
     *** Companion;
 }
--keepclasseswithmembers class com.zen.music.zenmusic.** {
+-keepclasseswithmembers class com.zen.music.Bv-Music.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
 

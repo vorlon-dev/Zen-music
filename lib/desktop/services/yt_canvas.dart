@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // YouTube canvas: when Spotify has no canvas for a song (or the user is not
 // signed in to Spotify), the song's own YouTube / YouTube Music VIDEO plays
@@ -8,8 +8,8 @@ import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 
-import 'package:zenmusic/desktop/services/innertubex_bridge.dart';
-import 'package:zenmusic/desktop/ytmusic/ytmusic.dart';
+import 'package:Bv-Music/desktop/services/innertubex_bridge.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytmusic.dart';
 
 class YtCanvasResult {
   const YtCanvasResult({

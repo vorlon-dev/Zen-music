@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 plugins {
   id("com.android.library")
@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-  namespace = "com.zen.music.zenmusic.dsp.audio"
+  namespace = "com.zen.music.Bv-Music.dsp.audio"
   // Aligned with the app module (37 — the receive_sharing_intent
   // override comment there applies here too).
   compileSdk = 37

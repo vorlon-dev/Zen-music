@@ -229,14 +229,14 @@ class _DiwaliWelcomeDialogState extends State<DiwaliWelcomeDialog> with TickerPr
                         _stagger(
                           0.20,
                           Text(
-                            'Welcome to ZenMusic. May your life be as bright as a diya and every day sound as beautiful as your favourite song.',
+                            'Welcome to Bv-Music. May your life be as bright as a diya and every day sound as beautiful as your favourite song.',
                             textAlign: TextAlign.center,
                             style: TextStyle(color: Colors.white.withValues(alpha: 0.88), fontSize: 14.5, height: 1.45),
                           ),
                         ),
                         const SizedBox(height: 14),
                         _stagger(0.30, _point('🎶', 'Enjoy the app', 'Put on your favourite songs, light a diya, and let the festival mood flow.')),
-                        _stagger(0.40, _point('👨‍👩‍👧‍👦', 'Share with family & friends', 'If ZenMusic makes you smile, send it to your loved ones this Diwali.')),
+                        _stagger(0.40, _point('👨‍👩‍👧‍👦', 'Share with family & friends', 'If Bv-Music makes you smile, send it to your loved ones this Diwali.')),
                         _stagger(0.50, _point('🪔', 'Light a diya for someone', 'Buy a diya from a small street seller, so their home can glow this Diwali too. Shy to post about it on social media or can\'t buy one? That\'s okay, a kind thought is enough.')),
                         const SizedBox(height: 10),
                         _stagger(
@@ -304,7 +304,7 @@ class _DiwaliWelcomeDialogState extends State<DiwaliWelcomeDialog> with TickerPr
                         _stagger(
                           0.70,
                           Text(
-                            'About me: I\'m Pratam, an indie developer from Goa, building ZenMusic on my own. '
+                            'About me: I\'m Pratam, an indie developer from Goa, building Bv-Music on my own. '
                             'The app is still under development, so thank you for your patience, feedback and love. 🙏',
                             textAlign: TextAlign.center,
                             style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 12.5, height: 1.45),
@@ -319,7 +319,7 @@ class _DiwaliWelcomeDialogState extends State<DiwaliWelcomeDialog> with TickerPr
                                 style: _outlineStyle,
                                 onPressed: () => SharePlus.instance.share(ShareParams(
                                     text:
-                                        'Happy Diwali! 🪔 Try ZenMusic, a music player made by an indie dev from Goa.\n$_repoUrl')),
+                                        'Happy Diwali! 🪔 Try Bv-Music, a music player made by an indie dev from Goa.\n$_repoUrl')),
                                 icon: const Icon(Icons.share_rounded, size: 18),
                                 label: const Text('Share'),
                               ),

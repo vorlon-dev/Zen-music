@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 import 'dart:io';
@@ -6,8 +6,8 @@ import 'dart:io';
 import 'package:flutter/widgets.dart';
 import 'package:smtc_windows/smtc_windows.dart';
 
-/// Buttons ZenMusic reacts to. Translated from smtc_windows's PressedButton
-/// here, so no other ZenMusic file ever needs the package import.
+/// Buttons Bv-Music reacts to. Translated from smtc_windows's PressedButton
+/// here, so no other Bv-Music file ever needs the package import.
 enum SmtcButton { play, pause, next, previous, stop }
 
 /// One track's worth of OS-overlay metadata.
@@ -79,7 +79,7 @@ class SmtcBridge {
           rewindEnabled: false,
           stopEnabled: true,
         ),
-        metadata: const MusicMetadata(title: 'ZenMusic'),
+        metadata: const MusicMetadata(title: 'Bv-Music'),
       );
       _pressSub = smtc.buttonPressStream.listen((PressedButton b) {
         final SmtcButton? ours = switch (b) {
@@ -122,7 +122,7 @@ class SmtcBridge {
   void updateTrack(SmtcTrack track) {
     _fire(() async {
       await _smtc!.updateMetadata(MusicMetadata(
-        title: track.title.isEmpty ? 'ZenMusic' : track.title,
+        title: track.title.isEmpty ? 'Bv-Music' : track.title,
         artist: track.artist,
         album: track.album,
       ));

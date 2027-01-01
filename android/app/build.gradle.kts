@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import java.util.Properties
 
@@ -18,7 +18,7 @@ val keystoreProps = Properties().apply {
 }
 
 android {
-    namespace = "com.zen.music.zenmusic"
+    namespace = "com.zen.music.Bv-Music"
     // Pinned above Flutter's default so every plugin compiles against the
     // same (newest) SDK level.
     compileSdk = 37
@@ -56,7 +56,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.zen.music.zenmusic"
+        applicationId = "com.zen.music.Bv-Music"
         minSdk = 24
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode

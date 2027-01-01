@@ -1,4 +1,4 @@
-# ZenMusic · iOS Beta build (unsigned IPA)
+# Bv-Music · iOS Beta build (unsigned IPA)
 #
 # Builds the committed ios/ project on GitHub's free macOS runners, so no Mac or iPhone is needed to
 # produce the file. The IPA is UNSIGNED on purpose: users sign it themselves
@@ -72,14 +72,14 @@ jobs:
           fi
           mkdir -p release Payload
           cp -R build/ios/iphoneos/Runner.app Payload/Runner.app
-          zip -qry "release/zenmusic-${VER}-ios-unsigned.ipa" Payload
+          zip -qry "release/Bv-Music-${VER}-ios-unsigned.ipa" Payload
           ls -lh release
           echo "ver=${VER}" >> "$GITHUB_OUTPUT"
 
       - name: Upload IPA (workflow artifact)
         uses: actions/upload-artifact@v4
         with:
-          name: zenmusic-ios-unsigned-${{ steps.pack.outputs.ver }}
+          name: Bv-Music-ios-unsigned-${{ steps.pack.outputs.ver }}
           path: release/*.ipa
           if-no-files-found: error
 

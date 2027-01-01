@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 plugins {
     id("com.android.library")
@@ -6,7 +6,7 @@ plugins {
 }
 
 android {
-    namespace = "com.zen.music.zenmusic.lossless"
+    namespace = "com.zen.music.Bv-Music.lossless"
     compileSdk = 37
 
     defaultConfig {

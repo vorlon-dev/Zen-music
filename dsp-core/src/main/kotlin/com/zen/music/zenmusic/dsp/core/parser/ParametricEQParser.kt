@@ -1,10 +1,10 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-package com.zen.music.zenmusic.dsp.core.parser
+package com.zen.music.Bv-Music.dsp.core.parser
 
-import com.zen.music.zenmusic.dsp.core.models.FilterType
-import com.zen.music.zenmusic.dsp.core.models.ParametricEQ
-import com.zen.music.zenmusic.dsp.core.models.ParametricEQBand
+import com.zen.music.Bv-Music.dsp.core.models.FilterType
+import com.zen.music.Bv-Music.dsp.core.models.ParametricEQ
+import com.zen.music.Bv-Music.dsp.core.models.ParametricEQBand
 import java.io.File
 
 object ParametricEQParser {

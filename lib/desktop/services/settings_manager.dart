@@ -1,9 +1,9 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'package:flutter/material.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
-import 'package:zenmusic/desktop/liquid/liquid_bridge.dart';
+import 'package:Bv-Music/desktop/liquid/liquid_bridge.dart';
 
 
 Box _box = Hive.box('SETTINGS');

@@ -1,6 +1,6 @@
-# Contributing to ZenMusic
+# Contributing to Bv-Music
 
-Thank you for your interest in contributing to ZenMusic! This document provides guidelines and information for contributors.
+Thank you for your interest in contributing to Bv-Music! This document provides guidelines and information for contributors.
 
 ## Table of Contents
 
@@ -51,7 +51,7 @@ We are committed to providing a welcoming and inspiring community for all. We pl
 - Git
 - Basic knowledge of Dart and Flutter development
 
-ZenMusic targets **Android only**.
+Bv-Music targets **Android only**.
 
 ### Fork and Clone
 
@@ -95,7 +95,7 @@ If no keystore is configured, release builds fall back to debug signing so the b
 
 ## Handling Sensitive Information
 
-When contributing to ZenMusic, it's crucial to handle sensitive information properly.
+When contributing to Bv-Music, it's crucial to handle sensitive information properly.
 
 ### Files That Should Never Be Committed
 
@@ -343,7 +343,7 @@ Contributors will be recognized in:
 - Release notes
 - GitHub contributors page
 
-Thank you for contributing to ZenMusic!
+Thank you for contributing to Bv-Music!
 
 ---
 

@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // Cross-verification of the self-contained Blowfish against vectors
 // generated with pycryptodome (CBC, key '58ahf>to4|)ehoec', IV 0001020304
@@ -9,7 +9,7 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:zenmusic/desktop/lossless/blowfish.dart';
+import 'package:Bv-Music/desktop/lossless/blowfish.dart';
 
 Uint8List _hexBytes(String hex) {
   final out = Uint8List(hex.length ~/ 2);

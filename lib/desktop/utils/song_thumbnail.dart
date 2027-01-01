@@ -1,8 +1,8 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:zenmusic/desktop/utils/enhanced_image.dart';
+import 'package:Bv-Music/desktop/utils/enhanced_image.dart';
 
 class SongThumbnail extends StatefulWidget {
   final Map song;

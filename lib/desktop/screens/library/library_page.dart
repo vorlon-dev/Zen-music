@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 // Library page — Metrolist-style gradient cover tiles, light on low-end devices.
 
 import 'dart:collection';
@@ -9,14 +9,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
-import 'package:zenmusic/desktop/screens/library/cubit/library_cubit.dart';
-import 'package:zenmusic/desktop/services/l10n.dart';
-import 'package:zenmusic/desktop/services/library.dart';
-import 'package:zenmusic/desktop/themes/text_styles.dart';
-import 'package:zenmusic/desktop/utils/adaptive_widgets/adaptive_widgets.dart';
-import 'package:zenmusic/desktop/utils/bottom_modals.dart';
-import 'package:zenmusic/desktop/utils/internet_guard.dart';
-import 'package:zenmusic/desktop/utils/playlist_thumbnail.dart';
+import 'package:Bv-Music/desktop/screens/library/cubit/library_cubit.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/library.dart';
+import 'package:Bv-Music/desktop/themes/text_styles.dart';
+import 'package:Bv-Music/desktop/utils/adaptive_widgets/adaptive_widgets.dart';
+import 'package:Bv-Music/desktop/utils/bottom_modals.dart';
+import 'package:Bv-Music/desktop/utils/internet_guard.dart';
+import 'package:Bv-Music/desktop/utils/playlist_thumbnail.dart';
 
 /// Put the 6 webp files in this folder and list it in pubspec.yaml:
 ///   flutter:

@@ -83,7 +83,7 @@ Desktop.ini
 /dsp-core/build/
 /audio-dsp/build/
 
-# ZenMusic native engine (:lossless module — build + CMake caches)
+# Bv-Music native engine (:lossless module — build + CMake caches)
 /lossless/build/
 /lossless/.cxx/
 

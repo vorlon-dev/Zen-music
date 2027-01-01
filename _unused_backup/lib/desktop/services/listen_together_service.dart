@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 import 'dart:convert';
@@ -13,7 +13,7 @@ import 'package:just_audio_background/just_audio_background.dart';
 import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
-import 'package:zenmusic/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
 
 class ListenTogetherService {
   ListenTogetherService._();
@@ -23,7 +23,7 @@ class ListenTogetherService {
   static bool debugLogs = true;
 
   static const _wsUrl = 'wss://zen-listen-together.antideploy.com/ws';
-  static const _clientVersion = 'ZenMusic/1.0';
+  static const _clientVersion = 'Bv-Music/1.0';
   static const _pingInterval = Duration(seconds: 1); // ping/pong every second
   static const _livenessTimeoutMs = 12000; // no inbound frame this long -> reconnect
   static const _maxReconnectAttempts = 5;

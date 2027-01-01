@@ -1,9 +1,9 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'package:flutter/material.dart';
 import 'package:flutter_markdown_plus/flutter_markdown_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:zenmusic/desktop/services/update_service/models/update_info.dart';
+import 'package:Bv-Music/desktop/services/update_service/models/update_info.dart';
 
 class UpdateDialog extends StatelessWidget {
   final UpdateInfo info;

@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -9,11 +9,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:get_it/get_it.dart';
 
-import 'package:zenmusic/desktop/core/extensions.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
-import 'package:zenmusic/desktop/utils/adaptive_widgets/buttons.dart';
-import 'package:zenmusic/desktop/utils/modals_extra.dart';
-import 'package:zenmusic/desktop/utils/playlist_thumbnail.dart';
+import 'package:Bv-Music/desktop/core/extensions.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/utils/adaptive_widgets/buttons.dart';
+import 'package:Bv-Music/desktop/utils/modals_extra.dart';
+import 'package:Bv-Music/desktop/utils/playlist_thumbnail.dart';
 
 class DownloadPlaylistHeader extends StatelessWidget {
   const DownloadPlaylistHeader({

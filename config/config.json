@@ -2,7 +2,7 @@
   "$schema": "zen-config/1",
   "meta": {
     "name": "Zen Music Universal Config",
-    "app": "ZenMusic",
+    "app": "Bv-Music",
     "repository": "https://github.com/vorlon-dev/Zen-music",
     "generatedAt": "2026-11-25T15:25:21.412338+00:00",
     "generator": "tools/generate_config.py",

@@ -2,10 +2,10 @@ package com.ryanheise.just_audio;
 import androidx.media3.common.audio.AudioProcessor;
 import androidx.media3.exoplayer.audio.AudioSink;
 import androidx.media3.exoplayer.audio.DefaultAudioSink;
-import com.zen.music.zenmusic.lossless.NativeAudioEngine;
-import com.zen.music.zenmusic.lossless.ZenNativePcmAudioProcessor;
-import com.zen.music.zenmusic.lossless.VocalRemoverAudioProcessor;
-import com.zen.music.zenmusic.lossless.SpatialAudioProcessor;
+import com.zen.music.Bv-Music.lossless.NativeAudioEngine;
+import com.zen.music.Bv-Music.lossless.ZenNativePcmAudioProcessor;
+import com.zen.music.Bv-Music.lossless.VocalRemoverAudioProcessor;
+import com.zen.music.Bv-Music.lossless.SpatialAudioProcessor;
 import android.content.Context;
 import android.media.audiofx.AudioEffect;
 import android.media.audiofx.Equalizer;
@@ -76,7 +76,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Random;
 
-// ZenMusic DRM patch (Spotify playback, Option B): just_audio's public API
+// Bv-Music DRM patch (Spotify playback, Option B): just_audio's public API
 // has no DRM parameter, so the Dart side passes DRM config inside the
 // headers map under the marker key "x-zen-drm" — JSON:
 // {"licenseUri": String, "headers": {..license request headers..}}.
@@ -657,7 +657,7 @@ public class AudioPlayer implements MethodCallHandler, Player.Listener, Metadata
         String id = (String)map.get("id");
         switch ((String)map.get("type")) {
             case "progressive": {
-                // ZenMusic DRM patch: pop the "x-zen-drm" marker from the headers
+                // Bv-Music DRM patch: pop the "x-zen-drm" marker from the headers
                 // (see class comment) and apply it as a Widevine DrmConfiguration
                 // on the MediaItem. Absent marker = upstream behaviour.
                 Map<String, String> progressiveHeaders = castToStringMap(mapGet(map, "headers"));

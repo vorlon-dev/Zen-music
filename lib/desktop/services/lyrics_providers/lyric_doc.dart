@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // Shared contract for the extra lyric providers (ported from BitChord,
 // GPL-3.0: https://github.com/kushagrasinghx/BitChord).

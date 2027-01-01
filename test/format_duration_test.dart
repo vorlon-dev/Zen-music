@@ -1,7 +1,7 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:zenmusic/desktop/utils/format_duration.dart';
+import 'package:Bv-Music/desktop/utils/format_duration.dart';
 
 void main() {
   group('formatDuration', () {

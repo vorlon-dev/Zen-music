@@ -1,4 +1,4 @@
-// ZenMusic · offline romanizer (pure Dart, no Flutter imports).
+// Bv-Music · offline romanizer (pure Dart, no Flutter imports).
 // Hindi/Marathi (Devanagari), Bengali, Punjabi, Gujarati, Odia, Tamil, Telugu,
 // Kannada, Malayalam, Japanese kana, Korean Hangul and Russian/Cyrillic.
 // Kanji, Arabic and Chinese are left as they are (they need a dictionary).

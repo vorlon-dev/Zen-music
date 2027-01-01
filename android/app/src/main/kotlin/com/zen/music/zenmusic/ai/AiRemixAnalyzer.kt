@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // SP-78 · Offline AI remix analyzer (Android).
 //
@@ -14,7 +14,7 @@
 // Everything runs on a background thread; the channel handler posts the
 // result back to the platform thread (same pattern as zen/dsp).
 
-package com.zen.music.zenmusic.ai
+package com.zen.music.Bv-Music.ai
 
 import android.media.AudioFormat
 import android.media.MediaCodec

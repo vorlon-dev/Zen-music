@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="assets/banners/zenmusic-banner.png" alt="ZenMusic" width="100%" />
+<img src="assets/banners/Bv-Music-banner.png" alt="Bv-Music" width="100%" />
 
 <p><b>A modern music player for Android and Windows with ad-free streaming, word-by-word synced lyrics, lossless audio, offline downloads and player skins.</b></p>
 
@@ -18,12 +18,12 @@
 
 <br/>
 
-[**Website**](https://zenmusic-d6t.pages.dev/) · [**Download**](#download-now) · [**Features**](#features) · [**Build**](#building-from-source) · [**Troubleshooting**](#troubleshooting) · [**Contribute**](#contributing) · [**Legal**](#legal)
+[**Website**](https://Bv-Music-d6t.pages.dev/) · [**Download**](#download-now) · [**Features**](#features) · [**Build**](#building-from-source) · [**Troubleshooting**](#troubleshooting) · [**Contribute**](#contributing) · [**Legal**](#legal)
 
 </div>
 
 > [!IMPORTANT]
-> ZenMusic is still in development. Features may change and you may run into bugs. Updates are delivered through GitHub Releases.
+> Bv-Music is still in development. Features may change and you may run into bugs. Updates are delivered through GitHub Releases.
 >
 > The **Windows desktop version is available as an installer**: core playback, search, browsing, lyrics, the queue, Spotify integration (login, playback, playlist import) and lossless quality streaming are working.
 
@@ -61,7 +61,7 @@
 
 ## About
 
-**ZenMusic** is a Flutter-based music player that brings several streaming sources into one clean, fast interface. It pulls from **JioSaavn**, **YouTube Music** and **Spotify**, and wraps them in a polished player with synced lyrics, offline downloads, multiple player skins, and a Listen Together mode for syncing playback with friends.
+**Bv-Music** is a Flutter-based music player that brings several streaming sources into one clean, fast interface. It pulls from **JioSaavn**, **YouTube Music** and **Spotify**, and wraps them in a polished player with synced lyrics, offline downloads, multiple player skins, and a Listen Together mode for syncing playback with friends.
 
 It runs on **Android** (phone and tablet) and **Windows** (a full desktop experience with its own Spotify engine and a responsive layout).
 
@@ -239,7 +239,7 @@ Lyrics are fetched from the sources you enable in **Settings → Lyric sources**
 
 #### Canvas
 
-When a song has a Spotify canvas it plays behind the player. If it doesn't (or you aren't signed in to Spotify), ZenMusic finds the song's music video on YouTube and loops a muted 20-second clip from the middle of the song, up to 1080p.
+When a song has a Spotify canvas it plays behind the player. If it doesn't (or you aren't signed in to Spotify), Bv-Music finds the song's music video on YouTube and loops a muted 20-second clip from the middle of the song, up to 1080p.
 
 #### Listen Together
 
@@ -284,17 +284,17 @@ Pick a skin from **Settings → Appearance → Player screen**: **Classic**, **A
   <tr>
     <td align="center">
       <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/vorlon-dev/Zen-music/">
-        <img src="assets/badges/obtainium.svg" alt="Add ZenMusic to Obtainium" height="100">
+        <img src="assets/badges/obtainium.svg" alt="Add Bv-Music to Obtainium" height="100">
       </a>
     </td>
     <td align="center">
       <a href="https://github.com/vorlon-dev/Zen-music/releases/latest">
-        <img src="assets/badges/github-stable.svg" alt="Get the stable ZenMusic release on GitHub" height="100">
+        <img src="assets/badges/github-stable.svg" alt="Get the stable Bv-Music release on GitHub" height="100">
       </a>
     </td>
     <td align="center">
       <a href="https://github.com/vorlon-dev/Zen-music/releases/latest">
-        <img src="assets/badges/ios-ipa.svg" alt="Download the ZenMusic iOS IPA" height="100">
+        <img src="assets/badges/ios-ipa.svg" alt="Download the Bv-Music iOS IPA" height="100">
       </a>
     </td>
   </tr>
@@ -328,7 +328,7 @@ Pick a skin from **Settings → Appearance → Player screen**: **Classic**, **A
   <tr>
     <td align="center">
       <a href="https://github.com/vorlon-dev/Zen-music/releases/tag/nightly">
-        <img src="assets/badges/github-nightly.svg" alt="Get the ZenMusic nightly build on GitHub" height="120">
+        <img src="assets/badges/github-nightly.svg" alt="Get the Bv-Music nightly build on GitHub" height="120">
       </a>
     </td>
   </tr>
@@ -348,17 +348,17 @@ Pick a skin from **Settings → Appearance → Player screen**: **Classic**, **A
 1. Open the [latest release](https://github.com/vorlon-dev/Zen-music/releases/latest) on your phone.
 2. Download the APK that matches your device. If unsure, use the universal APK; otherwise pick your ABI (usually `arm64-v8a`).
 3. Open the file and allow **Install unknown apps** for your browser or file manager when prompted.
-4. Launch ZenMusic.
+4. Launch Bv-Music.
 
 **Tip:** Add the repository to [Obtainium](https://github.com/ImranR98/Obtainium) using the badge above to get automatic update notifications.
 
 ### iOS (beta)<a id="ios-beta"></a>
 
-ZenMusic for iOS is an **unsigned IPA** (`zenmusic-<version>-ios-unsigned.ipa`) attached to every release. Apple doesn't allow installing unsigned apps directly, so you sign it yourself with a free Apple ID by **sideloading**.
+Bv-Music for iOS is an **unsigned IPA** (`Bv-Music-<version>-ios-unsigned.ipa`) attached to every release. Apple doesn't allow installing unsigned apps directly, so you sign it yourself with a free Apple ID by **sideloading**.
 
 1. Open the [latest release](https://github.com/vorlon-dev/Zen-music/releases/latest) and download the `.ipa` file (use the **GitHub (iOS)** badge above).
 2. Install it with one of the sideloaders below.
-3. On your iPhone open **Settings → General → VPN & Device Management**, trust your Apple ID profile, then launch ZenMusic.
+3. On your iPhone open **Settings → General → VPN & Device Management**, trust your Apple ID profile, then launch Bv-Music.
 4. On iOS 16 and newer, also turn on **Settings → Privacy & Security → Developer Mode** (the phone restarts once).
 
 **Video tutorial:** [How to sideload an IPA on iPhone](https://youtu.be/dtWCNXoNQR8)
@@ -378,19 +378,19 @@ ZenMusic for iOS is an **unsigned IPA** (`zenmusic-<version>-ios-unsigned.ipa`) 
 1. Download the `.exe` installer from the [latest release](https://github.com/vorlon-dev/Zen-music/releases/latest).
 2. Run the installer and follow the prompts.
 3. If Windows SmartScreen warns about an unrecognized app, choose **More info → Run anyway**.
-4. Launch ZenMusic from the Start menu.
+4. Launch Bv-Music from the Start menu.
 
 <div align="center"><img src="assets/divider.svg" alt="" width="720" /></div>
 
 <div align="center">
 
-<a id="building-from-source"></a><img src="assets/banners/building-from-source.svg" alt="Build ZenMusic from source" width="720" />
+<a id="building-from-source"></a><img src="assets/banners/building-from-source.svg" alt="Build Bv-Music from source" width="720" />
 
-<img src="assets/build-terminal.svg" alt="Build ZenMusic from source" width="720" />
+<img src="assets/build-terminal.svg" alt="Build Bv-Music from source" width="720" />
 
 </div>
 
-ZenMusic targets **Android and Windows**.
+Bv-Music targets **Android and Windows**.
 
 ### Prerequisites
 
@@ -575,13 +575,13 @@ Open the Visual Studio Installer and make sure the **Desktop development with C+
 
 ## FAQ
 
-**Is ZenMusic free?**
+**Is Bv-Music free?**
 Yes. It is open source under GPL-3.0.
 
 **Does it work on iOS, macOS or Linux?**
 iOS has a beta: an unsigned IPA is attached to each release and installed by [sideloading](#ios-beta). Some Android-only features are missing on iOS. macOS and Linux are not supported.
 
-**Does ZenMusic host music?**
+**Does Bv-Music host music?**
 No. It acts as a client for publicly available APIs. All content is served by the respective platforms.
 
 **Do I need a Spotify account?**
@@ -657,7 +657,7 @@ on-device beat tracker (ONNX + native analysis) is not ported.
 
 ## Support the Project
 
-ZenMusic is free and open source, and it is built in spare time. If you enjoy it and want to help keep it improving, you can buy me a chai. It is completely optional, and starring the repo or sharing the app helps just as much.
+Bv-Music is free and open source, and it is built in spare time. If you enjoy it and want to help keep it improving, you can buy me a chai. It is completely optional, and starring the repo or sharing the app helps just as much.
 
 <a href="https://www.buymeachai.in/pratam" target="_blank">
   <img src="https://img.shields.io/badge/UPI-Buy%20Me%20A%20Chai-FF813F?style=for-the-badge&logo=googlepay&logoColor=white" alt="UPI (Buy Me A Chai)" height="34" />
@@ -671,7 +671,7 @@ ZenMusic is free and open source, and it is built in spare time. If you enjoy it
 
 <img src="assets/banners/special-thanks.svg" alt="Special Thanks" width="720" />
 
-<h3>ZenMusic stands on the shoulders of incredible open-source work.</h3>
+<h3>Bv-Music stands on the shoulders of incredible open-source work.</h3>
 
 <h3>Main Inspirations</h3>
 
@@ -758,11 +758,11 @@ ZenMusic is free and open source, and it is built in spare time. If you enjoy it
 
 ### ⚠️ Disclaimer & Legal Notice
 
-ZenMusic is created strictly for **educational and research purposes only**.
+Bv-Music is created strictly for **educational and research purposes only**.
 
 - **No Affiliation:** This application is not affiliated with, authorized, endorsed by, or in any way officially connected with YouTube, Google LLC, JioSaavn, Spotify, or any of their subsidiaries or affiliates. All product names, logos, and brands are property of their respective owners.
 - **No Hosting or Storage:** We do not host, upload, distribute, or store any audio, video, or copyrighted media files on our servers. The app acts strictly as a client that accesses publicly available APIs. All content is served directly by the respective platforms.
-- **User Responsibility:** By using this software, you agree that you are solely responsible for your actions. The developers of ZenMusic are not responsible for any misuse, copyright infringement, or Terms of Service violations committed by the end user.
+- **User Responsibility:** By using this software, you agree that you are solely responsible for your actions. The developers of Bv-Music are not responsible for any misuse, copyright infringement, or Terms of Service violations committed by the end user.
 - **"AS IS" Warranty:** This software is provided "AS IS", without warranty of any kind, express or implied. The developers hold no liability for any legal issues, damages, or data loss that may arise from using this software.
 
 If you do not agree with these terms, please do not download or use the application.

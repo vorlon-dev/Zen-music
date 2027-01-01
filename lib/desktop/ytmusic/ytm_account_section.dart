@@ -1,12 +1,12 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'package:flutter/material.dart';
 import 'package:get_it/get_it.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:zenmusic/desktop/core/widgets/section_item.dart';
-import 'package:zenmusic/desktop/utils/adaptive_widgets/adaptive_widgets.dart';
-import 'package:zenmusic/desktop/ytmusic/ytmusic.dart'; // YTMusic + YtmAuth
+import 'package:Bv-Music/desktop/core/widgets/section_item.dart';
+import 'package:Bv-Music/desktop/utils/adaptive_widgets/adaptive_widgets.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytmusic.dart'; // YTMusic + YtmAuth
 
 class YtmAccountSection extends StatefulWidget {
   const YtmAccountSection({super.key});

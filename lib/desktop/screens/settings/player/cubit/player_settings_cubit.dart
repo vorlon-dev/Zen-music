@@ -1,15 +1,15 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'package:bloc/bloc.dart';
 import 'package:flutter/foundation.dart';
 import 'package:get_it/get_it.dart';
 
-import 'package:zenmusic/desktop/services/appearance_prefs.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
-import 'package:zenmusic/desktop/services/settings_manager.dart';
-import 'package:zenmusic/desktop/services/sing_mode.dart';
-import 'package:zenmusic/desktop/services/spatial_audio.dart';
-import 'package:zenmusic/desktop/services/audio_vibe.dart';
+import 'package:Bv-Music/desktop/services/appearance_prefs.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/services/settings_manager.dart';
+import 'package:Bv-Music/desktop/services/sing_mode.dart';
+import 'package:Bv-Music/desktop/services/spatial_audio.dart';
+import 'package:Bv-Music/desktop/services/audio_vibe.dart';
 
 part 'player_settings_state.dart';
 

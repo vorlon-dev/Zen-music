@@ -1,12 +1,12 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:youtube_explode_dart/youtube_explode_dart.dart' as yexp;
 
-import 'package:zenmusic/desktop/screens/youtube/yt_ui.dart';
-import 'package:zenmusic/desktop/services/yt_audio_stream.dart' show ytExplode;
+import 'package:Bv-Music/desktop/screens/youtube/yt_ui.dart';
+import 'package:Bv-Music/desktop/services/yt_audio_stream.dart' show ytExplode;
 
 class YtChannelPage extends StatefulWidget {
   const YtChannelPage({super.key, required this.channelId, this.title});

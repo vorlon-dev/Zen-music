@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 //
 // Apple Music-style full-screen lyrics (phones only): a drifting colour mesh
 // from the artwork, compact now-playing header, big bold synced lines and a
@@ -12,11 +12,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 
-import 'package:zenmusic/desktop/screens/player/synced_lyrics_view.dart';
-import 'package:zenmusic/desktop/screens/player/widgets/apple_mesh.dart';
-import 'package:zenmusic/desktop/services/lyrics_service.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
-import 'package:zenmusic/mobile/widgets/steady_start.dart';
+import 'package:Bv-Music/desktop/screens/player/synced_lyrics_view.dart';
+import 'package:Bv-Music/desktop/screens/player/widgets/apple_mesh.dart';
+import 'package:Bv-Music/desktop/services/lyrics_service.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
+import 'package:Bv-Music/mobile/widgets/steady_start.dart';
 
 /// Opens the lyrics screen above everything (shell, dock, mini player).
 Future<void> showAppleLyrics(BuildContext context) {

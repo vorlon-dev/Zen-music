@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/core/utils/bg_json.dart';
+import 'package:Bv-Music/desktop/core/utils/bg_json.dart';
 import 'dart:async';
 import 'dart:convert';
 
@@ -8,8 +8,8 @@ import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:get_it/get_it.dart';
 import 'package:http/http.dart' as http;
 
-import 'package:zenmusic/desktop/services/youtube_video_search.dart';
-import 'package:zenmusic/desktop/ytmusic/ytmusic.dart';
+import 'package:Bv-Music/desktop/services/youtube_video_search.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytmusic.dart';
 
 
 /// One video-shaped entry harvested from any YouTube browse surface.

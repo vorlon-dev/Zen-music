@@ -1,12 +1,12 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:youtube_explode_dart/youtube_explode_dart.dart' as yexp;
 
-import 'package:zenmusic/desktop/screens/video/video_watch_page.dart';
-import 'package:zenmusic/desktop/youtube/yt_browse.dart';
+import 'package:Bv-Music/desktop/screens/video/video_watch_page.dart';
+import 'package:Bv-Music/desktop/youtube/yt_browse.dart';
 
 /// The one brand accent the YouTube section is allowed to hardcode.
 const Color kYtRed = Color(0xFFFF0033);

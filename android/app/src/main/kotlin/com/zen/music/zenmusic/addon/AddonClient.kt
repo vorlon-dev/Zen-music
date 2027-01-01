@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-package com.zen.music.zenmusic.addon
+package com.zen.music.Bv-Music.addon
 
 import android.util.Log
 import kotlinx.coroutines.Dispatchers
@@ -132,10 +132,10 @@ class AddonClient(
             val reqBuilder = Request.Builder().url(url).get()
             if (isDownload) {
                 reqBuilder.header("X-LW-Intent", "download")
-                reqBuilder.header("User-Agent", "ZenMusic-Downloader/1.0")
+                reqBuilder.header("User-Agent", "Bv-Music-Downloader/1.0")
             } else {
                 reqBuilder.header("X-LW-Intent", "stream")
-                reqBuilder.header("User-Agent", "ZenMusic-Player/1.0")
+                reqBuilder.header("User-Agent", "Bv-Music-Player/1.0")
             }
             signRequest(url, "GET", reqBuilder)
             val req = reqBuilder.build()

@@ -1,25 +1,25 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/l10n.dart';
-import 'package:zenmusic/desktop/screens/home/smart_mix_card.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/screens/home/smart_mix_card.dart';
 import 'dart:io';
 
 import 'package:expressive_refresh/expressive_refresh.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
-import 'package:zenmusic/desktop/screens/home/cubit/home_cubit.dart';
-import 'package:zenmusic/desktop/core/widgets/section_item.dart';
-import 'package:zenmusic/desktop/core/widgets/zen_top_bar.dart';
-import 'package:zenmusic/desktop/utils/internet_guard.dart';
-import 'package:zenmusic/desktop/utils/smooth_scroll.dart';
+import 'package:Bv-Music/desktop/screens/home/cubit/home_cubit.dart';
+import 'package:Bv-Music/desktop/core/widgets/section_item.dart';
+import 'package:Bv-Music/desktop/core/widgets/zen_top_bar.dart';
+import 'package:Bv-Music/desktop/utils/internet_guard.dart';
+import 'package:Bv-Music/desktop/utils/smooth_scroll.dart';
 import 'package:loading_indicator_m3e/loading_indicator_m3e.dart';
 import 'package:hive_flutter/hive_flutter.dart';
-import 'package:zenmusic/desktop/ytmusic/ytmusic.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytmusic.dart';
 import '../../utils/adaptive_widgets/adaptive_widgets.dart';
 import 'package:get_it/get_it.dart';
-import 'package:zenmusic/desktop/spotify/spotify_home_section.dart';
-import 'package:zenmusic/desktop/ytmusic/ytm_account_section.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_home_section.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytm_account_section.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -117,7 +117,7 @@ class _HomePageState extends State<_HomePage> {
       onInternetRestored: context.read<HomeCubit>().fetch,
       child: Scaffold(
         appBar: ZenTopBar(
-          title: 'ZenMusic',
+          title: 'Bv-Music',
           actions: [
             ZenTopBarAction(
               icon: Icons.groups_rounded,

@@ -1,12 +1,12 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'dart:async' show StreamSubscription;
 import 'package:audio_session/audio_session.dart'
     show AudioDevice, AudioSession;
 import 'dart:io' show Platform;
 import 'dart:math' as math;
-import 'package:zenmusic/desktop/screens/player/widgets/apple_mesh.dart';
+import 'package:Bv-Music/desktop/screens/player/widgets/apple_mesh.dart';
 import 'dart:ui' show FontFeature, ImageFilter;
 import 'package:flutter/physics.dart' show SpringDescription, SpringSimulation;
 
@@ -20,12 +20,12 @@ import 'package:just_audio_background/just_audio_background.dart'
     show MediaItem;
 import 'package:just_audio/just_audio.dart' show LoopMode;
 
-import 'package:zenmusic/desktop/screens/settings/player/equalizer_page.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
-import 'package:zenmusic/desktop/services/mini_player_bridge.dart';
-import 'package:zenmusic/desktop/utils/bottom_modals.dart';
-import 'package:zenmusic/desktop/utils/zen_icons.dart';
-import 'package:zenmusic/desktop/utils/zen_settings_kit.dart';
+import 'package:Bv-Music/desktop/screens/settings/player/equalizer_page.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/services/mini_player_bridge.dart';
+import 'package:Bv-Music/desktop/utils/bottom_modals.dart';
+import 'package:Bv-Music/desktop/utils/zen_icons.dart';
+import 'package:Bv-Music/desktop/utils/zen_settings_kit.dart';
 
 
 enum PlayerSkin {

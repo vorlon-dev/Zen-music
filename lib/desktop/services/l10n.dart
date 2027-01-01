@@ -1,4 +1,4 @@
-// ZenMusic · app translations. Use:  Text('Home'.tr)
+// Bv-Music · app translations. Use:  Text('Home'.tr)
 // 10 languages for the core UI strings; anything not listed stays English.
 // To translate more screens: wrap their strings with .tr and add the English
 // text as a new entry at the END of _keys plus one value at the end of each list.

@@ -1,13 +1,13 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-package com.zen.music.zenmusic.dsp.audio
+package com.zen.music.Bv-Music.dsp.audio
 
 import androidx.media3.common.C
 import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.util.UnstableApi
-import com.zen.music.zenmusic.dsp.core.BiquadFilter
-import com.zen.music.zenmusic.dsp.core.models.ParametricEQ
-import com.zen.music.zenmusic.dsp.core.models.ParametricEQBand
+import com.zen.music.Bv-Music.dsp.core.BiquadFilter
+import com.zen.music.Bv-Music.dsp.core.models.ParametricEQ
+import com.zen.music.Bv-Music.dsp.core.models.ParametricEQBand
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import kotlin.math.pow

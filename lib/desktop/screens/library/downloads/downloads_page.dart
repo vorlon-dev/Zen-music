@@ -1,17 +1,17 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
-import 'package:zenmusic/desktop/screens/library/downloads/cubit/downloads_cubit.dart';
-import 'package:zenmusic/desktop/services/download_manager.dart';
-import 'package:zenmusic/desktop/themes/colors.dart';
-import 'package:zenmusic/desktop/utils/adaptive_widgets/adaptive_widgets.dart';
-import 'package:zenmusic/desktop/core/extensions.dart';
-import 'package:zenmusic/desktop/utils/modals_extra.dart';
-import 'package:zenmusic/desktop/utils/playlist_thumbnail.dart';
+import 'package:Bv-Music/desktop/screens/library/downloads/cubit/downloads_cubit.dart';
+import 'package:Bv-Music/desktop/services/download_manager.dart';
+import 'package:Bv-Music/desktop/themes/colors.dart';
+import 'package:Bv-Music/desktop/utils/adaptive_widgets/adaptive_widgets.dart';
+import 'package:Bv-Music/desktop/core/extensions.dart';
+import 'package:Bv-Music/desktop/utils/modals_extra.dart';
+import 'package:Bv-Music/desktop/utils/playlist_thumbnail.dart';
 
 class DownloadsPage extends StatelessWidget {
   const DownloadsPage({super.key});

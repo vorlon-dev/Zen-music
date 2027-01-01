@@ -47,7 +47,7 @@ android {
 
     defaultConfig {
         // Matches the app and :lossless. The upstream 16 was never in
-        // effect for ZenMusic — the device floor is 24.
+        // effect for Bv-Music — the device floor is 24.
         minSdk = 24
     }
 

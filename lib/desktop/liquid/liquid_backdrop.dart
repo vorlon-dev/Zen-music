@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:io';
 import 'dart:math' as math;
@@ -6,7 +6,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 
-import 'package:zenmusic/desktop/liquid/liquid_bridge.dart';
+import 'package:Bv-Music/desktop/liquid/liquid_bridge.dart';
 
 /// Platform-view type shared with ZenLiquidGlassViewFactory (Android).
 /// Still used by the small glass SURFACE panels (glass_panel.dart).

@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-// ZenMusic — shared building blocks for settings screens.
+// Bv-Music — shared building blocks for settings screens.
 //
 // Look: inset grouped lists like the host platform's own Settings app.
 // One surface tone, hairline dividers, one icon colour (muted neutral),
@@ -9,7 +9,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import 'package:zenmusic/desktop/utils/zen_icons.dart';
+import 'package:Bv-Music/desktop/utils/zen_icons.dart';
 
 const double _kRadius = 24; // outer corners of a group
 const double _kInner = 6; // corners between rows

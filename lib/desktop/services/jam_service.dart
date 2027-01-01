@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 import 'dart:convert';
@@ -9,8 +9,8 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:web_socket_channel/io.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
-import 'package:zenmusic/desktop/services/jam_playback_sync.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/services/jam_playback_sync.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
 
 
 /// Hosted Jam server (same one the reference clients talk to).

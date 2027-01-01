@@ -1,7 +1,7 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-import 'package:zenmusic/mobile/lyrics/apple_lyrics_page.dart';
-import 'package:zenmusic/desktop/services/l10n.dart';
+import 'package:Bv-Music/mobile/lyrics/apple_lyrics_page.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
 import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
@@ -23,34 +23,34 @@ import 'package:provider/provider.dart';
 import 'package:text_scroll/text_scroll.dart';
 import 'package:palette_generator/palette_generator.dart';
 
-import 'package:zenmusic/desktop/backdrop/windows_backdrop.dart';
-import 'package:zenmusic/desktop/backdrop/windows_backdrop_service.dart';
-import 'package:zenmusic/desktop/core/widgets/square_artwork.dart';
-import 'package:zenmusic/desktop/core/widgets/video_backdrop.dart';
-import 'package:zenmusic/desktop/screens/player/widgets/animated_gradient_bg.dart';
-import 'package:zenmusic/desktop/screens/player/widgets/lyrics_box.dart';
-import 'package:zenmusic/desktop/screens/player/widgets/queue_list.dart';
-import 'package:zenmusic/desktop/screens/player/widgets/swipe_artwork_stack.dart';
-import 'package:zenmusic/desktop/screens/player/player_skins.dart';
-import 'package:zenmusic/desktop/services/appearance_prefs.dart';
-import 'package:zenmusic/desktop/services/innertubex_bridge.dart';
-import 'package:zenmusic/desktop/services/yt_canvas.dart';
-import 'package:zenmusic/desktop/services/media_player.dart';
-import 'package:zenmusic/desktop/services/shell_overlays_bus.dart';
-import 'package:zenmusic/desktop/instagram_canvas/instagram_canvas.dart';
-import 'package:zenmusic/desktop/spotify/spotify_auth.dart';
-import 'package:zenmusic/desktop/spotify/spotify_canvas.dart';
-import 'package:zenmusic/desktop/themes/colors.dart';
-import 'package:zenmusic/desktop/themes/dark.dart';
-import 'package:zenmusic/desktop/utils/adaptive_widgets/adaptive_widgets.dart';
-import 'package:zenmusic/desktop/utils/bottom_modals.dart';
-import 'package:zenmusic/desktop/utils/zen_slider.dart';
-import 'package:zenmusic/desktop/ytmusic/ytmusic.dart';
-import 'package:zenmusic/desktop/lossless/lossless_quality.dart';
+import 'package:Bv-Music/desktop/backdrop/windows_backdrop.dart';
+import 'package:Bv-Music/desktop/backdrop/windows_backdrop_service.dart';
+import 'package:Bv-Music/desktop/core/widgets/square_artwork.dart';
+import 'package:Bv-Music/desktop/core/widgets/video_backdrop.dart';
+import 'package:Bv-Music/desktop/screens/player/widgets/animated_gradient_bg.dart';
+import 'package:Bv-Music/desktop/screens/player/widgets/lyrics_box.dart';
+import 'package:Bv-Music/desktop/screens/player/widgets/queue_list.dart';
+import 'package:Bv-Music/desktop/screens/player/widgets/swipe_artwork_stack.dart';
+import 'package:Bv-Music/desktop/screens/player/player_skins.dart';
+import 'package:Bv-Music/desktop/services/appearance_prefs.dart';
+import 'package:Bv-Music/desktop/services/innertubex_bridge.dart';
+import 'package:Bv-Music/desktop/services/yt_canvas.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/services/shell_overlays_bus.dart';
+import 'package:Bv-Music/desktop/instagram_canvas/instagram_canvas.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_auth.dart';
+import 'package:Bv-Music/desktop/spotify/spotify_canvas.dart';
+import 'package:Bv-Music/desktop/themes/colors.dart';
+import 'package:Bv-Music/desktop/themes/dark.dart';
+import 'package:Bv-Music/desktop/utils/adaptive_widgets/adaptive_widgets.dart';
+import 'package:Bv-Music/desktop/utils/bottom_modals.dart';
+import 'package:Bv-Music/desktop/utils/zen_slider.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytmusic.dart';
+import 'package:Bv-Music/desktop/lossless/lossless_quality.dart';
 // TODO: change this file name if your service file is named differently.
-import 'package:zenmusic/desktop/lossless/lossless_service.dart';
-import 'package:zenmusic/mobile/widgets/echo_motion.dart';
-import 'package:zenmusic/desktop/utils/track_sheet.dart';
+import 'package:Bv-Music/desktop/lossless/lossless_service.dart';
+import 'package:Bv-Music/mobile/widgets/echo_motion.dart';
+import 'package:Bv-Music/desktop/utils/track_sheet.dart';
 
 class _Ic {
   _Ic._();

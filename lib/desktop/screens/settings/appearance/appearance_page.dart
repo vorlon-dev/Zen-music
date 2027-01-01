@@ -1,26 +1,26 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 // Appearance — colored icon tiles + one card per section (uses zen_metro_kit.dart).
 
 import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:zenmusic/desktop/backdrop/windows_backdrop_service.dart';
-import 'package:zenmusic/desktop/screens/library/crossfade_page.dart';
-import 'package:zenmusic/desktop/screens/player/player_skins.dart';
-import 'package:zenmusic/desktop/screens/settings/appearance/cubit/appearance_cubit.dart';
-import 'package:zenmusic/desktop/services/appearance_prefs.dart';
-import 'package:zenmusic/desktop/services/l10n.dart';
-import 'package:zenmusic/desktop/services/lyric_motion.dart';
-import 'package:zenmusic/desktop/services/lyric_styles.dart';
-import 'package:zenmusic/desktop/services/lyric_translation.dart';
-import 'package:zenmusic/desktop/services/lyrics_overlay_bridge.dart';
-import 'package:zenmusic/desktop/services/lyrics_romanizer.dart';
-import 'package:zenmusic/desktop/services/lyrics_translator.dart';
-import 'package:zenmusic/desktop/services/mini_player_bridge.dart';
-import 'package:zenmusic/desktop/utils/zen_icons.dart';
-import 'package:zenmusic/desktop/utils/zen_metro_kit.dart';
-import 'package:zenmusic/desktop/utils/zen_slider.dart';
+import 'package:Bv-Music/desktop/backdrop/windows_backdrop_service.dart';
+import 'package:Bv-Music/desktop/screens/library/crossfade_page.dart';
+import 'package:Bv-Music/desktop/screens/player/player_skins.dart';
+import 'package:Bv-Music/desktop/screens/settings/appearance/cubit/appearance_cubit.dart';
+import 'package:Bv-Music/desktop/services/appearance_prefs.dart';
+import 'package:Bv-Music/desktop/services/l10n.dart';
+import 'package:Bv-Music/desktop/services/lyric_motion.dart';
+import 'package:Bv-Music/desktop/services/lyric_styles.dart';
+import 'package:Bv-Music/desktop/services/lyric_translation.dart';
+import 'package:Bv-Music/desktop/services/lyrics_overlay_bridge.dart';
+import 'package:Bv-Music/desktop/services/lyrics_romanizer.dart';
+import 'package:Bv-Music/desktop/services/lyrics_translator.dart';
+import 'package:Bv-Music/desktop/services/mini_player_bridge.dart';
+import 'package:Bv-Music/desktop/utils/zen_icons.dart';
+import 'package:Bv-Music/desktop/utils/zen_metro_kit.dart';
+import 'package:Bv-Music/desktop/utils/zen_slider.dart';
 
 class AppearancePage extends StatelessWidget {
   const AppearancePage({super.key});

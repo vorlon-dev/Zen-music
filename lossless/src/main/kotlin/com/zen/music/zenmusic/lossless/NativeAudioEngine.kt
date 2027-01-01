@@ -1,6 +1,6 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
-package com.zen.music.zenmusic.lossless
+package com.zen.music.Bv-Music.lossless
 
 import android.util.Log
 import java.io.Closeable

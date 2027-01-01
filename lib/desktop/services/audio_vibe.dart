@@ -1,4 +1,4 @@
-// ZenMusic · Sound vibes (Android): "Slowed + Reverb" and "Nightcore" one-tap presets.
+// Bv-Music · Sound vibes (Android): "Slowed + Reverb" and "Nightcore" one-tap presets.
 import 'dart:async';
 import 'dart:io' show Platform;
 
@@ -7,7 +7,7 @@ import 'package:flutter/services.dart';
 import 'package:get_it/get_it.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 
-import 'package:zenmusic/desktop/services/media_player.dart';
+import 'package:Bv-Music/desktop/services/media_player.dart';
 
 class AudioVibe {
   AudioVibe._();

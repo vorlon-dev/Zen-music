@@ -1,4 +1,4 @@
-// ZenMusic · vorlon-dev
+// Bv-Music · vorlon-dev
 
 import 'dart:async';
 import 'dart:convert';
@@ -11,10 +11,10 @@ import 'package:just_audio/just_audio.dart';
 // same as media_player.dart; the background plugin itself is never used.
 import 'package:just_audio_background/just_audio_background.dart';
 
-import 'package:zenmusic/desktop/lossless/lossless_quality.dart';
-import 'package:zenmusic/desktop/lossless/mirror_arbiter.dart';
-import 'package:zenmusic/desktop/lossless/mirror_source.dart';
-import 'package:zenmusic/desktop/ytmusic/ytmusic.dart';
+import 'package:Bv-Music/desktop/lossless/lossless_quality.dart';
+import 'package:Bv-Music/desktop/lossless/mirror_arbiter.dart';
+import 'package:Bv-Music/desktop/lossless/mirror_source.dart';
+import 'package:Bv-Music/desktop/ytmusic/ytmusic.dart';
 
 class LosslessService {
   LosslessService._();
@@ -358,7 +358,7 @@ class LosslessService {
       await _acquireSlot();
       held = true;
       client = HttpClient()..connectionTimeout = _connectTimeout;
-      client.userAgent = 'ZenMusic/1.0 (lossless)';
+      client.userAgent = 'Bv-Music/1.0 (lossless)';
       final request = await client
           .getUrl(Uri.parse('$endpoint?id=$videoId'))
           .timeout(_ioTimeout);
